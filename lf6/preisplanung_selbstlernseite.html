@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Preisplanung &ndash; Selbstlernseite</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--ink:#1a1a2e;--bg:#f5f0e8;--light:#faf7f2;--teal:#2d6e7e;--teal-l:#e4f0f3;
+--gold:#b8860b;--gold-l:#fdf6dc;--red:#c84b31;--red-l:#fdecea;--green:#2e7d32;--green-l:#e8f5e9;
+--border:#d4c8a8;--shadow:0 2px 8px rgba(26,26,46,.1);--r:6px;}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.7;}
+header{background:var(--ink);color:#fff;padding:1.7rem 1.5rem 1.4rem;text-align:center;}
+header .bc{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;margin-bottom:.4rem;}
+header h1{font-size:1.7rem;font-weight:normal;margin-bottom:.3rem;}
+header .desc{font-family:'Trebuchet MS',sans-serif;font-size:.83rem;color:#b0c0d8;max-width:640px;margin:0 auto;}
+.ps{background:#0d1124;padding:.5rem 1.5rem;display:flex;align-items:center;gap:.8rem;}
+.ps .lbl{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;white-space:nowrap;}
+.pb{flex:1;background:#2a3050;border-radius:99px;height:5px;}
+.pb-fill{height:100%;background:var(--teal);border-radius:99px;width:0;transition:width .4s;}
+.pb-pct{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;min-width:3.4rem;text-align:right;}
+nav.tabs{background:#fff;border-bottom:2px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:50;}
+nav.tabs::-webkit-scrollbar{display:none;}
+nav.tabs button{flex:0 0 auto;background:none;border:none;padding:.62rem .85rem;font-family:'Trebuchet MS',sans-serif;font-size:.76rem;font-weight:600;color:#666;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+nav.tabs button.active,nav.tabs button:hover{color:var(--teal);border-bottom-color:var(--teal);}
+nav.tabs button.done::after{content:' \2713';color:var(--green);font-size:.7rem;}
+main{max-width:900px;margin:0 auto;padding:1.4rem 1rem 3rem;}
+.tab-panel{display:none;scroll-margin-top:50px;}.tab-panel.active{display:block;}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1.4rem;margin-bottom:1rem;box-shadow:var(--shadow);scroll-margin-top:50px;}
+.card h2{font-size:1.02rem;color:var(--teal);margin-bottom:.6rem;}
+.card p,.card li{font-size:.92rem;line-height:1.72;margin-bottom:.3rem;}
+.card ul{padding-left:1.2rem;margin:.3rem 0;}
+.def-box{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:.75rem 1rem;margin:.6rem 0;font-size:.92rem;}
+.info-gold{background:var(--gold-l);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.info-teal{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.info-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0;}
+.gbox{border-radius:var(--r);padding:.85rem 1rem;border:2px solid;}
+.gbox .gt{font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:.3rem;}
+.gbox p{font-size:.86rem;margin:0;}
+table.t{width:100%;border-collapse:collapse;font-size:.86rem;margin:.6rem 0;}
+table.t th{background:var(--ink);color:#fff;font-family:'Trebuchet MS',sans-serif;font-size:.78rem;padding:.45rem .6rem;text-align:left;}
+table.t td{padding:.45rem .6rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;overflow-wrap:break-word;}
+table.t tr:nth-child(even) td{background:var(--light);}
+.formel{background:var(--ink);color:#e8f0fe;border-radius:var(--r);padding:.75rem 1rem;margin:.6rem 0;text-align:center;font-size:.92rem;}
+.formel .ft{font-family:'Trebuchet MS',sans-serif;font-size:.7rem;color:#8ca0be;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;}
+.formelbox{background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.7rem 1rem;margin-bottom:.8rem;font-family:'Trebuchet MS',sans-serif;font-size:.87rem;line-height:1.8;}
+.schritte{display:flex;flex-direction:column;gap:.45rem;margin-top:.5rem;}
+.schritt{display:flex;gap:.7rem;align-items:flex-start;background:var(--light);border:1px solid var(--border);border-radius:var(--r);padding:.6rem .8rem;font-size:.89rem;}
+.sn{background:var(--teal);color:#fff;width:1.55rem;height:1.55rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:.8rem;flex-shrink:0;}
+/* Simulation */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.check-btn{font-family:'Trebuchet MS',sans-serif;font-size:.8rem;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:4px;padding:.35rem .8rem;cursor:pointer;}
+.check-btn.grau{background:#777;}.check-btn.grau:hover{background:#5f5f5f;}
+
+
+/* Glossar */
+.gl{border-bottom:1.5px dotted var(--teal);cursor:help;color:inherit;}
+.gl::after{content:'?';font-family:'Trebuchet MS',sans-serif;font-size:.62em;font-weight:700;color:#fff;background:var(--teal);border-radius:50%;width:1.05em;height:1.05em;display:inline-flex;align-items:center;justify-content:center;vertical-align:super;margin-left:.15em;line-height:1;}
+.gl.aktiv{background:var(--gold-l);border-bottom-color:var(--gold);}
+.gl.aktiv::after{background:var(--gold);}
+.gl-tip{position:absolute;display:none;z-index:200;background:#fff;border:2px solid var(--teal);border-radius:var(--r);padding:.7rem .85rem .75rem;box-shadow:0 4px 16px rgba(26,26,46,.22);font-family:Georgia,serif;}
+.gl-tip strong{display:block;font-family:'Trebuchet MS',sans-serif;font-size:.85rem;color:var(--teal);margin-bottom:.3rem;padding-right:1.2rem;}
+.gl-tip p{font-size:.85rem;line-height:1.6;margin:0;color:var(--ink);}
+.gl-tip .gl-x{position:absolute;top:.35rem;right:.45rem;width:1.15rem;height:1.15rem;border:1px solid var(--teal);border-radius:3px;color:var(--teal);font-family:'Trebuchet MS',sans-serif;font-size:.72rem;line-height:1.05rem;text-align:center;cursor:pointer;}
+/* Aufgaben */
+.rechen-block{background:var(--light);border:1.5px solid var(--teal);border-radius:var(--r);padding:.95rem 1.1rem;margin-bottom:.85rem;}
+.rechen-title{font-family:'Trebuchet MS',sans-serif;font-size:.9rem;font-weight:700;color:var(--teal);margin-bottom:.3rem;}
+.rechen-kontext{font-size:.88rem;line-height:1.62;margin-bottom:.6rem;color:#333;overflow-wrap:break-word;}
+.rechen-row{margin-bottom:.6rem;}
+.rechen-frage{font-size:.88rem;font-weight:600;margin-bottom:.3rem;overflow-wrap:break-word;}
+.rechen-inline{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;}
+.rechen-inp{border:1.5px solid var(--border);border-radius:4px;padding:.3rem .5rem;font-size:.88rem;width:125px;font-family:Georgia,serif;text-align:right;}
+.rechen-inp.ok{border-color:var(--green);background:var(--green-l);}
+.rechen-inp.nok{border-color:var(--red);background:var(--red-l);}
+.rechen-unit{font-size:.83rem;color:#666;min-width:1.2rem;}
+.rechen-check{font-family:'Trebuchet MS',sans-serif;font-size:.78rem;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:4px;padding:.32rem .78rem;cursor:pointer;}
+.rechen-check:hover{background:#235a68;}
+.rechen-fb{font-size:.83rem;margin-top:.3rem;padding:.38rem .65rem;border-radius:4px;line-height:1.5;display:none;overflow-wrap:break-word;}
+.rechen-fb.show{display:block;}
+.rechen-fb.ok{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.rechen-fb.nok{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+.zu-block,.aufg-block{background:var(--light);border:1px solid var(--border);border-radius:var(--r);padding:.75rem .95rem;margin-bottom:.5rem;scroll-margin-top:50px;}
+.zu-nr,.aufg-nr{font-family:'Trebuchet MS',sans-serif;font-size:.72rem;font-weight:700;color:var(--teal);margin-bottom:.22rem;}
+.zu-text{font-size:.91rem;margin-bottom:.45rem;line-height:1.6;overflow-wrap:break-word;}
+.zu-sel{background:#fff;border:1.5px solid var(--border);border-radius:4px;padding:.32rem .55rem;font-size:.87rem;width:100%;max-width:300px;}
+.zu-sel.ok{border-color:var(--green);background:var(--green-l);}
+.zu-sel.nok{border-color:var(--red);background:var(--red-l);}
+.zu-fb{font-size:.84rem;margin-top:.35rem;line-height:1.55;display:none;padding:.42rem .7rem;border-radius:4px;overflow-wrap:break-word;}
+.zu-fb.show{display:block;}
+.zu-fb.ok{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.zu-fb.nok{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+.aufg-frage{font-size:.91rem;margin-bottom:.45rem;line-height:1.6;overflow-wrap:break-word;hyphens:auto;font-weight:600;}
+.aufg-opts{display:flex;flex-direction:column;gap:.28rem;}
+.aufg-btn{width:100%;white-space:normal;overflow-wrap:break-word;hyphens:auto;background:#fff;border:1.5px solid var(--border);border-radius:4px;padding:.5rem .8rem;font-size:.87rem;font-family:Georgia,serif;text-align:left;cursor:pointer;line-height:1.5;}
+.aufg-btn:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);}
+.aufg-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:600;}
+.aufg-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.aufg-btn:disabled{cursor:default;opacity:.92;}
+.aufg-fb{margin-top:.45rem;padding:.45rem .75rem;border-radius:4px;font-size:.85rem;line-height:1.6;display:none;overflow-wrap:break-word;}
+.aufg-fb.show{display:block;}
+.aufg-fb.correct{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.aufg-fb.wrong{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+.quiz-block{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--shadow);scroll-margin-top:50px;}
+.quiz-nr{font-family:'Trebuchet MS',sans-serif;font-size:.74rem;color:var(--teal);font-weight:700;margin-bottom:.25rem;}
+.quiz-frage{font-size:.94rem;font-weight:600;margin-bottom:.65rem;line-height:1.6;overflow-wrap:break-word;hyphens:auto;}
+.mc-opts{display:flex;flex-direction:column;gap:.3rem;}
+.mc-btn{width:100%;white-space:normal;overflow-wrap:break-word;hyphens:auto;background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.5rem .82rem;font-size:.88rem;font-family:Georgia,serif;text-align:left;cursor:pointer;line-height:1.5;}
+.mc-btn:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);}
+.mc-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:600;}
+.mc-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.mc-btn:disabled{cursor:default;opacity:.92;}
+.fb-box{margin-top:.5rem;padding:.55rem .82rem;border-radius:var(--r);font-size:.85rem;line-height:1.6;display:none;overflow-wrap:break-word;}
+.fb-box.show{display:block;}
+.fb-box.correct{background:var(--green-l);border-left:4px solid var(--green);color:#1b5e20;}
+.fb-box.wrong{background:var(--red-l);border-left:4px solid var(--red);color:#b71c1c;}
+.result-card{background:#fff;border:2px solid var(--teal);border-radius:var(--r);padding:1.4rem;text-align:center;}
+.result-score{font-size:1.32rem;color:#555;font-family:'Trebuchet MS',sans-serif;}
+.result-note{font-size:2.3rem;font-weight:700;color:var(--teal);margin:.3rem 0;}
+.tab-nav{display:flex;justify-content:space-between;margin-top:1.3rem;border-top:1px solid var(--border);padding-top:.85rem;gap:.5rem;}
+.btn-nav{font-family:'Trebuchet MS',sans-serif;font-size:.79rem;font-weight:700;padding:.42rem .85rem;border-radius:4px;border:1.5px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer;}
+.btn-nav:hover{background:var(--teal);color:#fff;}
+.btn-nav.primary{background:var(--teal);color:#fff;}
+@media print{nav.tabs,.ps,.tab-nav{display:none!important;}.tab-panel{display:block!important;}
+.gl::after{display:none;}.gl-tip{display:none!important;}
+.card{box-shadow:none!important;break-inside:avoid;}body{background:#fff!important;}@page{margin:1.5cm;}}
+@media(max-width:600px){.grid2{grid-template-columns:1fr;}header h1{font-size:1.33rem;}
+main{padding:1rem .7rem 2.5rem;}.aufg-btn,.mc-btn{font-size:.86rem;padding:.5rem .65rem;}}
+
+.stufen{display:flex;align-items:stretch;gap:.3rem;margin:.7rem 0;flex-wrap:wrap;}
+.stufe{flex:1;min-width:110px;background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.5rem .45rem;text-align:center;}
+.stufe.akt{background:var(--teal-l);border-color:var(--teal);border-width:2.5px;}
+.st{display:block;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:.78rem;color:#555;}
+.stufe.akt .st{color:var(--teal);}
+.sf{display:block;font-size:.73rem;color:#777;margin-top:.1rem;}
+.spf{align-self:center;color:var(--border);font-weight:700;}
+table.kalk{width:100%;max-width:520px;border-collapse:collapse;font-family:'Trebuchet MS',sans-serif;font-size:.87rem;margin:.6rem 0;}
+table.kalk td{padding:.3rem .6rem;border-bottom:1px solid #e6ddc4;}
+table.kalk td.k1{font-size:.78rem;color:#888;font-style:italic;}
+table.kalk td.num{text-align:right;font-variant-numeric:tabular-nums;}
+table.kalk tr.ab td{color:#b0483a;}
+table.kalk tr.zu td{color:#2e7d32;}
+table.kalk tr.s td{font-weight:700;background:var(--teal-l);border-bottom:1.5px solid var(--teal);}
+table.kalk tr.f td{font-weight:700;background:var(--ink);color:#fff;}
+table.kalk tr.f td.k1{color:#b0c0d8;}
+table.t tr.sum td{background:var(--teal-l);border-top:2px solid var(--teal);}
+.bgbar{display:flex;align-items:center;gap:.7rem;background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.5rem .8rem;margin-bottom:.8rem;}
+.bgbar .bgl{font-family:'Trebuchet MS',sans-serif;font-size:.76rem;color:#666;white-space:nowrap;}
+.bgtrack{flex:1;background:#e8e0cc;border-radius:99px;height:6px;}
+.bgfill{height:100%;background:var(--teal);border-radius:99px;width:0;transition:width .35s;}
+.bgpct{font-family:'Trebuchet MS',sans-serif;font-size:.76rem;font-weight:700;color:var(--teal);min-width:3.4rem;text-align:right;}
+</style>
+</head>
+<body>
+<header>
+<div class="bc">Einzelhandel &rsaquo; Lernfeld 6: Waren beschaffen &rsaquo; Beschaffungsplanung</div>
+<h1>Preisplanung</h1>
+<p class="desc">Bezugskalkulation &bull; Angebotsvergleich &bull; Rabatt, Skonto und Bezugskosten &bull; mit Rechenaufgaben</p>
+</header>
+<div class="ps"><span class="lbl">Quiz-Fortschritt:</span>
+<div class="pb"><div class="pb-fill" id="pb-fill"></div></div>
+<span class="pb-pct" id="pb-pct">0 / 12</span></div>
+<nav class="tabs">
+<button class="active" data-tab="grundlagen">1 &ndash; Grundlagen</button>
+<button data-tab="kalkulation">2 &ndash; Bezugskalkulation</button>
+<button data-tab="vergleich">3 &ndash; Angebotsvergleich</button>
+<button data-tab="skonto">4 &ndash; Skonto pr&uuml;fen</button>
+<button data-tab="zuordnung">5 &ndash; Zuordnung</button>
+<button data-tab="begriffe">6 &ndash; Fachbegriffe</button><button data-tab="quiz">7 &ndash; Quiz</button>
+</nav>
+<main>
+
+<section class="tab-panel active" id="tab-grundlagen">
+<div class="card">
+<h2>Wo stehen wir?</h2>
+<p>Die <span class="gl" data-gl="beschaffung">Beschaffungsplanung</span> l&auml;uft in f&uuml;nf Stufen ab. Die Preisplanung ist die vierte:</p>
+<div class="stufen"><div class="stufe"><span class="st">Bedarfsplanung</span><span class="sf">Welche Waren?</span></div><span class="spf">&rarr;</span><div class="stufe"><span class="st">Mengenplanung</span><span class="sf">Wie viel?</span></div><span class="spf">&rarr;</span><div class="stufe"><span class="st">Zeitplanung</span><span class="sf">Wann?</span></div><span class="spf">&rarr;</span><div class="stufe akt"><span class="st">Preisplanung</span><span class="sf">Zu welchem Preis?</span></div><span class="spf">&rarr;</span><div class="stufe"><span class="st">Bezugsquellen</span><span class="sf">Von wem?</span></div></div>
+<div class="def-box">Grundsatz der Preisplanung: Die Ware soll <strong>so preisg&uuml;nstig wie m&ouml;glich</strong> eingekauft werden &ndash; ohne dass Qualit&auml;t und Liefersicherheit darunter leiden.</div>
+</div>
+
+<div class="card">
+<h2>Wovon h&auml;ngt der Einkaufspreis ab?</h2>
+<table class="t">
+<thead><tr><th>Einflussgr&ouml;&szlig;e</th><th>Wirkung auf den Preis</th></tr></thead>
+<tbody>
+<tr><td><strong>Kaufzeitpunkt</strong></td><td>Vorsaison, Messetermine und Aktionen bringen oft deutliche Nachl&auml;sse. Wer in der Hochsaison nachbestellt, zahlt mehr.</td></tr>
+<tr><td><strong>Qualit&auml;t der Ware</strong></td><td>H&ouml;here Qualit&auml;t kostet mehr &ndash; senkt aber Reklamationen und st&auml;rkt das Image des Gesch&auml;fts.</td></tr>
+<tr><td><strong>Hersteller</strong></td><td>Bekannte Marken verlangen h&ouml;here Preise, sind daf&uuml;r leichter verk&auml;uflich. Handelsmarken sind g&uuml;nstiger.</td></tr>
+<tr><td><strong><span class="gl" data-gl="lieferbed">Lieferungsbedingungen</span></strong></td><td>Wer die Fracht &uuml;bernimmt, entscheidet &uuml;ber die H&ouml;he der <span class="gl" data-gl="bezugskosten">Bezugskosten</span> &ndash; und damit &uuml;ber den Endpreis.</td></tr>
+<tr><td><strong><span class="gl" data-gl="zahlungsbed">Zahlungsbedingungen</span></strong></td><td>Ein l&auml;ngeres Zahlungsziel und ein hoher <span class="gl" data-gl="skonto">Skontosatz</span> senken den tats&auml;chlichen Preis sp&uuml;rbar.</td></tr>
+<tr><td><strong>Bestellmenge</strong></td><td>Gr&ouml;&szlig;ere Mengen bringen bessere <span class="gl" data-gl="kondition">Konditionen</span> &ndash; erh&ouml;hen aber die Lagerkosten.</td></tr>
+</tbody></table>
+<div class="info-red"><strong>Achtung, h&auml;ufiger Denkfehler:</strong> Der niedrigste Listenpreis ist nicht automatisch das beste Angebot. Erst nach Abzug von Rabatt und Skonto und nach Hinzurechnung der Bezugskosten zeigt sich, was die Ware wirklich kostet.</div>
+</div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>Kurzaufgaben &ndash; Grundlagen</h2>
+<div id="aufg-grundlagen"></div></div>
+<div class="tab-nav"><span></span><button class="btn-nav primary" data-goto="kalkulation">Weiter: Bezugskalkulation &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-kalkulation">
+<div class="card">
+<h2>Vom Listenpreis zum Bezugspreis</h2>
+<p>Die Bezugskalkulation rechnet aus, was die Ware wirklich kostet. Vier Rechenschritte:</p>
+<table class="kalk">
+<tr><td><span class="gl" data-gl="lep">Listeneinkaufspreis</span></td><td class="k1">Katalogpreis des Lieferers</td></tr>
+<tr class="ab"><td>&minus; <span class="gl" data-gl="rabatt">Liefererrabatt</span></td><td class="k1">z. B. Mengenrabatt</td></tr>
+<tr class="s"><td>= <span class="gl" data-gl="zep">Zieleinkaufspreis</span></td><td class="k1">Rechnungsbetrag</td></tr>
+<tr class="ab"><td>&minus; Liefererskonto</td><td class="k1">vom Zieleinkaufspreis!</td></tr>
+<tr class="s"><td>= <span class="gl" data-gl="bep">Bareinkaufspreis</span></td><td class="k1">Zahlbetrag an den Lieferer</td></tr>
+<tr class="zu"><td>+ <span class="gl" data-gl="bezugskosten">Bezugskosten</span></td><td class="k1">Fracht, <span class="gl" data-gl="rollgeld">Rollgeld</span>, Versicherung</td></tr>
+<tr class="f"><td>= <span class="gl" data-gl="bezugspreis">Bezugspreis</span></td><td class="k1">Einstandspreis</td></tr>
+</table>
+<div class="info-gold"><strong>Zwei Merkpunkte:</strong><br>
+1. Das Skonto wird <strong>nicht</strong> vom Listenpreis berechnet, sondern vom bereits rabattierten Zieleinkaufspreis.<br>
+2. Rabatt und Skonto werden <strong>abgezogen</strong>, die Bezugskosten <strong>addiert</strong> &ndash; sie sind zus&auml;tzliche Ausgaben, keine Nachl&auml;sse.</div>
+</div>
+
+<div class="card">
+<h2>Durchgerechnetes Beispiel</h2>
+<p style="font-size:.9rem;">Ein Schreibwarengesch&auml;ft bestellt Schulranzen zum Listenpreis von <strong>2.000,00 EUR</strong>. Der Lieferer gew&auml;hrt <strong>20 % Rabatt</strong> und <strong>3 % Skonto</strong>. Die Fracht betr&auml;gt <strong>64,00 EUR</strong>.</p>
+<table class="kalk">
+<tr><td>Listeneinkaufspreis</td><td class="num">2.000,00</td></tr>
+<tr class="ab"><td>&minus; 20 % Rabatt</td><td class="num">400,00</td></tr>
+<tr class="s"><td>= Zieleinkaufspreis</td><td class="num">1.600,00</td></tr>
+<tr class="ab"><td>&minus; 3 % Skonto</td><td class="num">48,00</td></tr>
+<tr class="s"><td>= Bareinkaufspreis</td><td class="num">1.552,00</td></tr>
+<tr class="zu"><td>+ Bezugskosten</td><td class="num">64,00</td></tr>
+<tr class="f"><td>= Bezugspreis</td><td class="num">1.616,00</td></tr>
+</table>
+<div class="info-teal"><strong>Probe:</strong> 3 % Skonto von 1.600,00 EUR sind 48,00 EUR &ndash; nicht 60,00 EUR. H&auml;tte man vom Listenpreis gerechnet, w&auml;re der Bezugspreis um 12,00 EUR zu niedrig ausgefallen.</div>
+</div>
+
+<div class="card">
+<h2>Rechenaufgaben</h2>
+<p style="font-size:.86rem;color:#666;margin-bottom:.5rem;">Gib das Ergebnis ohne Tausenderpunkte ein. Komma oder Punkt sind zul&auml;ssig.</p>
+<div id="rechen-kalkulation"></div></div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>Kurzaufgaben &ndash; Bezugskalkulation</h2>
+<div id="aufg-kalkulation"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="grundlagen">&larr; Grundlagen</button>
+<button class="btn-nav primary" data-goto="vergleich">Weiter: Angebotsvergleich &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-vergleich">
+<div class="card">
+<h2>Zwei Seiten des Vergleichs</h2>
+<div class="grid2">
+<div class="gbox" style="border-color:#1565c0;background:#e3f2fd;">
+<div class="gt" style="color:#1565c0;"><span class="gl" data-gl="quantitativ">Quantitativ</span></div>
+<p style="font-size:.87rem;">Was sich <strong>rechnen</strong> l&auml;sst:</p>
+<ul style="font-size:.85rem;padding-left:1.1rem;margin-top:.3rem;">
+<li>Listenpreis und Rabatte</li><li>Skontosatz und Zahlungsziel</li>
+<li>Bezugskosten</li><li>Mindestabnahmemengen</li></ul>
+<p style="margin-top:.4rem;font-size:.84rem;"><strong>Ergebnis:</strong> der Bezugspreis</p></div>
+<div class="gbox" style="border-color:#e65100;background:#fff3e0;">
+<div class="gt" style="color:#e65100;"><span class="gl" data-gl="qualitativ">Qualitativ</span></div>
+<p style="font-size:.87rem;">Was sich <strong>nicht rechnen</strong> l&auml;sst:</p>
+<ul style="font-size:.85rem;padding-left:1.1rem;margin-top:.3rem;">
+<li>Zuverl&auml;ssigkeit und Termintreue</li><li>Warenqualit&auml;t und Reklamationsquote</li>
+<li>Service, Beratung, <span class="gl" data-gl="kulanz">Kulanz</span></li><li>Umwelt- und Sozialstandards</li></ul>
+<p style="margin-top:.4rem;font-size:.84rem;"><strong>Ergebnis:</strong> ein Werturteil</p></div>
+</div>
+<div class="info-gold">Beide Seiten geh&ouml;ren zusammen. Der billigste Lieferer n&uuml;tzt nichts, wenn er sechs Wochen zu sp&auml;t liefert &ndash; dann fehlt die Ware im Regal und der Umsatz ist verloren.</div>
+</div>
+
+<div class="card">
+<h2>Rechenaufgabe: Drei Angebote</h2>
+<div id="rechen-vergleich"></div>
+<div class="info-teal" style="margin-top:.6rem;"><strong>Zum Weiterdenken:</strong> Angebot C ist rechnerisch das g&uuml;nstigste. Angenommen, C liefert erst in 14 Tagen, A dagegen in 3 Tagen. W&uuml;rdest du trotzdem bei C bestellen? Und wie w&auml;re es, wenn die Winterware in zwei Wochen ins Schaufenster soll?</div>
+</div>
+
+<div class="card">
+<h2>Nutzwertanalyse &ndash; wenn mehrere Kriterien z&auml;hlen</h2>
+<p>Bei der <span class="gl" data-gl="nutzwert">Nutzwertanalyse</span> bekommt jedes Kriterium eine <strong>Gewichtung</strong> und jedes Angebot eine <strong>Punktzahl</strong> von 1 bis 10.</p>
+<table class="t">
+<thead><tr><th>Kriterium</th><th class="z">Gewicht</th><th class="z">Lieferer Nord</th><th class="z">Lieferer S&uuml;d</th></tr></thead>
+<tbody>
+<tr><td>Bezugspreis</td><td class="z">40 %</td><td class="z">9 &rarr; 3,6</td><td class="z">6 &rarr; 2,4</td></tr>
+<tr><td>Lieferzeit</td><td class="z">30 %</td><td class="z">4 &rarr; 1,2</td><td class="z">9 &rarr; 2,7</td></tr>
+<tr><td>Qualit&auml;t</td><td class="z">20 %</td><td class="z">6 &rarr; 1,2</td><td class="z">8 &rarr; 1,6</td></tr>
+<tr><td>Service</td><td class="z">10 %</td><td class="z">5 &rarr; 0,5</td><td class="z">7 &rarr; 0,7</td></tr>
+<tr class="sum"><td><strong>Nutzwert</strong></td><td class="z">100 %</td><td class="z"><strong>6,5</strong></td><td class="z"><strong>7,4</strong></td></tr>
+</tbody></table>
+<div class="info-green"><strong>Ergebnis:</strong> Lieferer S&uuml;d gewinnt mit 7,4 zu 6,5 &ndash; obwohl er beim Preis schlechter abschneidet. Der Grund: Lieferzeit und Qualit&auml;t zusammen wiegen mehr als der Preisvorteil.<br><br>
+<strong>Wichtig:</strong> Verschiebt man die Gewichtung &ndash; etwa Preis auf 70 % &ndash; kann das Ergebnis kippen. Deshalb muss die Gewichtung <em>vor</em> der Bewertung festgelegt werden.</div>
+</div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>Kurzaufgaben &ndash; Angebotsvergleich</h2>
+<div id="aufg-vergleich"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="kalkulation">&larr; Bezugskalkulation</button>
+<button class="btn-nav primary" data-goto="skonto">Weiter: Skonto pr&uuml;fen &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-skonto">
+<div class="card">
+<h2>Skonto &ndash; der teuerste Verzicht im Handel</h2>
+<div class="def-box"><span class="gl" data-gl="skonto">Skonto</span> ist ein Preisnachlass daf&uuml;r, dass schnell gezahlt wird &ndash; typisch 2 bis 3 % bei Zahlung binnen 8 bis 14 Tagen.</div>
+<p>Auf den ersten Blick wirken 2 % wenig. Rechnet man sie aber auf ein Jahr hoch, zeigt sich die wahre Gr&ouml;&szlig;enordnung:</p>
+<div class="formel"><div class="ft">Jahreszinssatz des Skontos</div>
+Skontosatz &divide; (100 &minus; Skontosatz) &times; 360 &divide; Zinstage &times; 100</div>
+<div class="info-gold"><strong>Zinstage</strong> = Zahlungsziel &minus; Skontofrist. Der Nenner lautet (100 &minus; Skontosatz), weil nur der bereits verminderte Betrag finanziert werden muss.</div>
+<table class="t">
+<thead><tr><th>Kondition</th><th class="z">Zinstage</th><th class="z">Jahreszins</th></tr></thead>
+<tbody>
+<tr><td>2 % / 10 Tage, 30 Tage netto</td><td class="z">20</td><td class="z"><strong>36,7 %</strong></td></tr>
+<tr><td>3 % / 10 Tage, 30 Tage netto</td><td class="z">20</td><td class="z"><strong>55,7 %</strong></td></tr>
+<tr><td>2 % / 14 Tage, 60 Tage netto</td><td class="z">46</td><td class="z"><strong>16,0 %</strong></td></tr>
+<tr><td>3 % / 8 Tage, 30 Tage netto</td><td class="z">22</td><td class="z"><strong>50,6 %</strong></td></tr>
+</tbody></table>
+<div class="info-green"><strong>Entscheidungsregel:</strong> Liegt der Jahreszinssatz des Skontos <em>&uuml;ber</em> dem Zinssatz des <span class="gl" data-gl="kontokorrent">Kontokorrentkredits</span>, lohnt sich sogar die Kreditaufnahme, um das Skonto zu nutzen. Das ist fast immer der Fall.</div>
+<div class="info-red"><strong>Voraussetzung ist <span class="gl" data-gl="liquiditaet">Liquidit&auml;t</span>:</strong> Wer nicht zahlen kann, kann auch kein Skonto ziehen. Deshalb planen H&auml;ndler ihre Zahlungen so, dass Skontofristen eingehalten werden k&ouml;nnen.</div>
+</div>
+
+<div class="card">
+<h2>Rechenaufgabe</h2>
+<div id="rechen-skonto"></div></div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>Kurzaufgaben &ndash; Skonto und Konditionen</h2>
+<div id="aufg-skonto"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="vergleich">&larr; Angebotsvergleich</button>
+<button class="btn-nav primary" data-goto="zuordnung">Weiter: Zuordnung &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-zuordnung">
+<div class="card">
+<h2>Zuordnungs&uuml;bung &ndash; 12 Begriffe</h2>
+<p style="font-size:.87rem;color:#666;margin-bottom:.7rem;">Welcher Begriff passt zu welcher Beschreibung?</p>
+<div id="zu-container"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="skonto">&larr; Skonto pr&uuml;fen</button>
+<button class="btn-nav primary" data-goto="begriffe">Weiter: Fachbegriffe &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-begriffe">
+<div class="card">
+<h2>Fachbegriffe wiederholen &ndash; 18 Fragen</h2>
+<p style="font-size:.88rem;color:#555;">Hier kommen alle Begriffe noch einmal dran, die auf dieser Seite als antippbare Erkl&auml;rung hinterlegt sind. Wenn du unsicher bist: Die Begriffe stehen in den Kapiteln unterstrichen im Text &ndash; ein Tipp darauf zeigt die Erkl&auml;rung.</p>
+<div class="bgbar"><span class="bgl">Bearbeitet:</span>
+<div class="bgtrack"><div class="bgfill" id="bg-fill"></div></div>
+<span class="bgpct" id="bg-pct">0 / 18</span></div>
+<div id="bg-container"></div></div>
+<div class="card" id="bg-result" style="display:none;">
+<h2 style="text-align:center;">Ergebnis Fachbegriffe</h2>
+<div class="result-card"><div class="result-score" id="bg-score">&ndash;</div>
+<p id="bg-txt" style="font-size:.94rem;color:#444;margin-top:.4rem;"></p></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="zuordnung">&larr; Zuordnung</button>
+<button class="btn-nav primary" data-goto="quiz">Weiter: Quiz &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-quiz">
+<div class="card"><h2>Abschlussquiz &ndash; 12 Fragen</h2><div id="quiz-container"></div></div>
+<div class="card" id="result-card" style="display:none;">
+<h2 style="text-align:center;">Dein Ergebnis</h2>
+<div class="result-card"><div class="result-score" id="res-score">&ndash;</div>
+<div class="result-note" id="res-note">&ndash;</div>
+<p id="res-txt" style="font-size:.94rem;color:#444;"></p></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="begriffe">&larr; Fachbegriffe</button><span></span></div>
+</section>
+
+</main>
+<script>
+(function(){
+"use strict";
+var AUFG={"grundlagen": [{"q": "An welcher Stelle der Beschaffungsplanung steht die Preisplanung?", "opts": ["Nach Bedarfs-, Mengen- und Zeitplanung, vor der Bezugsquellenermittlung", "Ganz am Anfang, noch vor der Bedarfsplanung - diese Aussage ist unzutreffend", "Erst nach dem Wareneingang im Lager", "Sie gehoert nicht zur Beschaffungsplanung"], "ok": 0, "ex": "Die Beschaffungsplanung laeuft in fuenf Stufen: Bedarfsplanung, Mengenplanung, Zeitplanung, Preisplanung, Bezugsquellenermittlung. Erst wenn klar ist, was, wie viel und wann gebraucht wird, kann ueber den Preis entschieden werden."}, {"q": "Wovon haengt die Hoehe des Einkaufspreises NICHT unmittelbar ab?", "opts": ["Vom Kaufzeitpunkt und der Qualitaet der Ware", "Von den Liefer- und Zahlungsbedingungen", "Vom Hersteller und dessen Marktstellung", "Von der Anzahl der Kassen im Verkaufsraum"], "ok": 3, "ex": "Kaufzeitpunkt, Qualitaet, Hersteller, Liefer- und Zahlungsbedingungen bestimmen den Preis. Die Ausstattung des Verkaufsraums hat damit nichts zu tun."}, {"q": "Warum ist der niedrigste Listenpreis nicht automatisch das guenstigste Angebot?", "opts": ["Weil Listenpreise gesetzlich nicht verbindlich sind", "Weil Rabatte, Skonto und Bezugskosten den tatsaechlichen Preis veraendern", "Weil der Listenpreis immer die Umsatzsteuer enthaelt was in dieser Form nicht gilt", "Weil jeder Lieferer denselben Listenpreis verlangt"], "ok": 1, "ex": "Entscheidend ist nicht der Listenpreis, sondern der Bezugspreis. Ein hoher Listenpreis mit hohem Rabatt kann guenstiger sein als ein niedriger Listenpreis ohne Nachlass."}, {"q": "Welche Rolle spielt der Kaufzeitpunkt fuer den Einkaufspreis?", "opts": ["Er ist ohne Bedeutung, Preise sind ganzjaehrig gleich - das trifft nicht zu", "Nur bei Lebensmitteln, sonst nicht", "Saison, Messetermine und Aktionen koennen den Preis deutlich senken", "Er bestimmt allein die Bestellmenge"], "ok": 2, "ex": "Wer ausserhalb der Saison, zu Messeterminen oder bei Aktionen des Herstellers kauft, erhaelt oft deutlich bessere Konditionen. Vorsaisonrabatte sind im Handel ueblich."}, {"q": "Das Ziel guenstiger Einkauf steht in Spannung zu welchem anderen Ziel?", "opts": ["Zur Sicherung von Qualitaet und Lieferbereitschaft", "Zur gesetzlichen Buchfuehrungspflicht - das trifft nicht zu", "Zur Gestaltung des Schaufensters", "Zur Hoehe der Ladenmiete"], "ok": 0, "ex": "Der billigste Lieferer ist nicht immer der beste. Schlechte Qualitaet fuehrt zu Reklamationen, lange Lieferzeiten zu Fehlmengen. Preis ist nur ein Kriterium unter mehreren."}], "kalkulation": [{"q": "Wie heisst das Ergebnis der Bezugskalkulation?", "opts": ["Listeneinkaufspreis - das trifft nicht zu", "Barverkaufspreis", "Bezugspreis oder Einstandspreis", "Zieleinkaufspreis"], "ok": 2, "ex": "Der Bezugspreis - auch Einstandspreis genannt - ist der Betrag, den die Ware den Haendler tatsaechlich kostet, bis sie im Lager liegt. Er ist die Grundlage jeder weiteren Kalkulation."}, {"q": "In welcher Reihenfolge werden Rabatt und Skonto abgezogen?", "opts": ["Erst Skonto, dann Rabatt", "Erst Rabatt, dann Skonto", "Beide gleichzeitig vom Listenpreis", "Die Reihenfolge ist beliebig"], "ok": 1, "ex": "Zuerst der Rabatt vom Listeneinkaufspreis, das ergibt den Zieleinkaufspreis. Davon dann das Skonto - denn Skonto wird immer vom bereits rabattierten Rechnungsbetrag berechnet."}, {"q": "Warum werden die Bezugskosten addiert statt abgezogen?", "opts": ["Weil sie Nachlaesse des Lieferers darstellen was in dieser Form nicht gilt", "Weil sie die Umsatzsteuer enthalten", "Weil sie erst im Folgejahr anfallen", "Weil sie zusaetzliche Ausgaben sind, bis die Ware im Lager liegt"], "ok": 3, "ex": "Fracht, Verpackung, Rollgeld und Versicherung sind Kosten, die zum Warenpreis hinzukommen. Rabatt und Skonto mindern dagegen den Preis - deshalb werden sie abgezogen."}, {"q": "Ein Lieferer gewaehrt 20 Prozent Rabatt auf 55,00 EUR. Wie hoch ist der Zieleinkaufspreis?", "opts": ["44,00 EUR", "11,00 EUR", "66,00 EUR", "35,00 EUR"], "ok": 0, "ex": "55,00 EUR minus 20 Prozent (11,00 EUR) = 44,00 EUR. Achtung: Der Rabattbetrag selbst ist nicht der Zieleinkaufspreis."}, {"q": "Was gehoert NICHT zu den Bezugskosten?", "opts": ["Frachtkosten des Spediteurs", "Transportversicherung", "Das gewaehrte Liefererskonto", "Rollgeld fuer die Anlieferung"], "ok": 2, "ex": "Skonto ist ein Preisnachlass und wird abgezogen. Fracht, Verpackung, Rollgeld und Versicherung sind dagegen Bezugskosten und werden hinzugerechnet."}], "vergleich": [{"q": "Was wird beim quantitativen Angebotsvergleich verglichen?", "opts": ["Die Freundlichkeit der Aussendienstmitarbeiter", "Der Bezugspreis der einzelnen Angebote", "Das Image des Herstellers am Markt", "Die Gestaltung des Katalogs"], "ok": 1, "ex": "Der quantitative Vergleich rechnet: Aus jedem Angebot wird der Bezugspreis ermittelt und verglichen. Alles Nicht-Rechenbare gehoert zum qualitativen Vergleich."}, {"q": "Welches Kriterium gehoert zum qualitativen Angebotsvergleich?", "opts": ["Die Zuverlaessigkeit und Lieferbereitschaft des Lieferers", "Der Skontosatz in Prozent", "Die Hoehe des Mengenrabatts", "Die Frachtkosten je Sendung - diese Aussage ist unzutreffend"], "ok": 0, "ex": "Zuverlaessigkeit, Qualitaet, Service, Kulanz und Umweltstandards lassen sich nicht in den Bezugspreis einrechnen - sie werden gesondert beurteilt."}, {"q": "Zwei Angebote haben denselben Bezugspreis. Wonach entscheidest du?", "opts": ["Nach dem hoeheren Listenpreis - diese Aussage ist unzutreffend", "Nach dem hoeheren Rabattsatz", "Nach dem Zufallsprinzip", "Nach den qualitativen Kriterien wie Lieferzeit und Service"], "ok": 3, "ex": "Wenn die Zahlen gleich sind, geben die weichen Faktoren den Ausschlag: Lieferzeit, Zuverlaessigkeit, Umtauschregelungen, Beratung und bisherige Erfahrungen."}, {"q": "Warum kann ein Angebot mit hoeherem Bezugspreis trotzdem den Zuschlag bekommen?", "opts": ["Weil hohe Preise gesetzlich bevorzugt werden - diese Aussage ist unzutreffend - so ist das nicht ", "Weil der Bezugspreis keine Aussagekraft hat", "Weil kuerzere Lieferzeit oder bessere Qualitaet den Mehrpreis aufwiegen koennen", "Weil teure Ware sich besser verkauft"], "ok": 2, "ex": "Ein Lieferer, der zwei Tage statt drei Wochen braucht, verhindert Fehlmengen. Der eingesparte Umsatzverlust kann den hoeheren Bezugspreis mehr als ausgleichen."}, {"q": "Was ist der Vorteil einer Nutzwertanalyse beim Angebotsvergleich?", "opts": ["Sie ersetzt die Berechnung des Bezugspreises vollstaendig", "Sie macht die Gewichtung der Kriterien nachvollziehbar", "Sie ist gesetzlich fuer jeden Einkauf vorgeschrieben", "Sie senkt automatisch den Einkaufspreis"], "ok": 1, "ex": "Jedes Kriterium bekommt eine Gewichtung und eine Punktzahl. So wird sichtbar, warum ein Angebot gewonnen hat - und die Entscheidung laesst sich spaeter begruenden."}], "skonto": [{"q": "Was ist Skonto?", "opts": ["Ein Mengennachlass ab einer bestimmten Bestellmenge - das trifft nicht zu", "Ein Zuschlag fuer besonders schnelle Lieferung", "Eine Gebuehr fuer die Rechnungsstellung", "Ein Preisnachlass fuer Zahlung innerhalb einer kurzen Frist"], "ok": 3, "ex": "Skonto ist ein Barzahlungsrabatt. Wer innerhalb der Skontofrist zahlt, darf einen Prozentsatz vom Rechnungsbetrag abziehen."}, {"q": "Wovon wird das Skonto berechnet?", "opts": ["Vom Listeneinkaufspreis vor Rabattabzug", "Vom Bezugspreis einschliesslich Bezugskosten", "Vom Zieleinkaufspreis, also nach Rabattabzug", "Vom spaeteren Verkaufspreis"], "ok": 2, "ex": "Skonto wird immer vom Rechnungsbetrag berechnet - und der steht nach Abzug des Rabatts fest. Wer vom Listenpreis rechnet, erhaelt einen zu hohen Skontobetrag."}, {"q": "Warum lohnt sich die Skontoausnutzung fast immer?", "opts": ["Weil der Jahreszinssatz des Skontos meist weit ueber dem Kreditzins liegt", "Weil Skonto steuerlich absetzbar ist", "Weil der Lieferer sonst die Lieferung verweigert was in dieser Form nicht gilt", "Weil dadurch der Rabatt steigt"], "ok": 0, "ex": "Zwei Prozent Skonto bei 20 Tagen Zinsgewinn entsprechen rund 36 Prozent im Jahr. Kein Bankkredit ist so teuer - deshalb lohnt sich sogar die Kreditaufnahme dafuer."}, {"q": "Rechnung 3.000 EUR, 3 Prozent Skonto. Wie hoch ist der Zahlbetrag?", "opts": ["90 EUR", "2.910 EUR", "2.700 EUR", "3.090 EUR"], "ok": 1, "ex": "3 Prozent von 3.000 EUR sind 90 EUR Skonto. Zahlbetrag = 3.000 - 90 = 2.910 EUR."}, {"q": "Was gehoert zu den Zahlungsbedingungen?", "opts": ["Die Uebernahme der Frachtkosten", "Der Erfuellungsort der Lieferung", "Die Verpackungsart der Ware", "Zahlungsziel und Skontofrist"], "ok": 3, "ex": "Zahlungsbedingungen regeln wann und wie gezahlt wird: Zahlungsziel, Skonto, Vorauszahlung, Ratenzahlung. Fracht und Erfuellungsort sind Lieferungsbedingungen."}]};var QUIZ=[{"id": "q1", "frage": "Welche Stufe der Beschaffungsplanung folgt auf die Preisplanung?", "opts": ["Bezugsquellenermittlung", "Bedarfsplanung - das trifft nicht zu", "Mengenplanung", "Zeitplanung"], "correct": 0, "loes": "Die Reihenfolge lautet: Bedarf, Menge, Zeit, Preis, Bezugsquellen. Die Bezugsquellenermittlung schliesst die Planung ab."}, {"id": "q2", "frage": "Wie lautet das Schema der Bezugskalkulation richtig?", "opts": ["Listeneinkaufspreis - Skonto - Rabatt + Bezugskosten", "Listeneinkaufspreis + Rabatt + Skonto - Bezugskosten", "Listeneinkaufspreis - Rabatt - Skonto + Bezugskosten", "Listeneinkaufspreis - Rabatt + Skonto - Bezugskosten"], "correct": 2, "loes": "Erst Rabatt abziehen (ergibt Zieleinkaufspreis), dann Skonto abziehen (ergibt Bareinkaufspreis), dann Bezugskosten addieren (ergibt Bezugspreis)."}, {"id": "q3", "frage": "Listeneinkaufspreis 800 EUR, 15 Prozent Rabatt. Wie hoch ist der Zieleinkaufspreis?", "opts": ["120 EUR", "680 EUR", "920 EUR", "785 EUR"], "correct": 1, "loes": "15 Prozent von 800 EUR sind 120 EUR Rabatt. 800 - 120 = 680 EUR Zieleinkaufspreis."}, {"id": "q4", "frage": "Zieleinkaufspreis 680 EUR, 2 Prozent Skonto, Bezugskosten 34 EUR. Wie hoch ist der Bezugspreis?", "opts": ["646,00 EUR", "714,00 EUR", "680,40 EUR", "700,40 EUR"], "correct": 3, "loes": "Skonto 2 % von 680 = 13,60 EUR. Bareinkaufspreis 666,40 EUR. Plus 34 EUR Bezugskosten = 700,40 EUR."}, {"id": "q5", "frage": "Was gehoert zu den Bezugskosten?", "opts": ["Fracht, Rollgeld und Transportversicherung", "Rabatt und Skonto", "Der Verkaufspreis im Laden - das trifft nicht zu", "Die Ladenmiete"], "correct": 0, "loes": "Bezugskosten sind alle Kosten, bis die Ware im Lager liegt. Sie werden addiert, waehrend Rabatt und Skonto abgezogen werden."}, {"id": "q6", "frage": "Welches Kriterium gehoert zum qualitativen Angebotsvergleich?", "opts": ["Der Skontosatz", "Der Rabattsatz", "Die Zuverlaessigkeit des Lieferers", "Die Frachtkosten - das trifft nicht zu"], "correct": 2, "loes": "Alles, was sich nicht in den Bezugspreis einrechnen laesst - Zuverlaessigkeit, Qualitaet, Service, Kulanz - gehoert zum qualitativen Vergleich."}, {"id": "q7", "frage": "Wovon wird das Skonto berechnet?", "opts": ["Vom Bezugspreis", "Vom Zieleinkaufspreis", "Vom Listeneinkaufspreis", "Vom Verkaufspreis"], "correct": 1, "loes": "Skonto wird vom Rechnungsbetrag berechnet, also vom bereits rabattierten Zieleinkaufspreis."}, {"id": "q8", "frage": "Warum kann ein Angebot mit hoeherem Listenpreis guenstiger sein?", "opts": ["Weil hohe Preise bessere Qualitaet garantieren - diese Aussage ist unzutreffend", "Weil Listenpreise unverbindlich sind", "Weil die Umsatzsteuer dann entfaellt", "Weil hoehere Rabatte und niedrigere Bezugskosten den Preis druecken koennen"], "correct": 3, "loes": "Nur der Bezugspreis zaehlt. Ein Listenpreis von 60 EUR mit 25 Prozent Rabatt schlaegt einen Listenpreis von 50 EUR mit 10 Prozent Rabatt."}, {"id": "q9", "frage": "Was regeln die Lieferungsbedingungen?", "opts": ["Fracht, Verpackung und Erfuellungsort", "Zahlungsziel und Skontofrist - das trifft nicht zu", "Die Hoehe des Mengenrabatts", "Den spaeteren Verkaufspreis"], "correct": 0, "loes": "Lieferungsbedingungen regeln wie und auf wessen Kosten geliefert wird. Zahlungsziel und Skonto gehoeren zu den Zahlungsbedingungen."}, {"id": "q10", "frage": "Rechnung 2.400 EUR, 2,5 Prozent Skonto. Wie hoch ist der Zahlbetrag?", "opts": ["60 EUR", "2.460 EUR", "2.340 EUR", "2.375 EUR"], "correct": 2, "loes": "2,5 Prozent von 2.400 EUR sind 60 EUR. Zahlbetrag = 2.400 - 60 = 2.340 EUR."}, {"id": "q11", "frage": "Welcher Faktor beeinflusst den Einkaufspreis NICHT?", "opts": ["Der Kaufzeitpunkt", "Die Anzahl der Mitarbeiter im Verkauf", "Die Zahlungsbedingungen - das trifft nicht zu", "Die Qualitaet der Ware"], "correct": 1, "loes": "Kaufzeitpunkt, Qualitaet, Hersteller sowie Liefer- und Zahlungsbedingungen bestimmen den Preis. Die Personalstaerke im Verkauf hat damit nichts zu tun."}, {"id": "q12", "frage": "Warum lohnt sich Skonto meist auch bei Kreditaufnahme?", "opts": ["Weil der Lieferer sonst kuendigt", "Weil Skonto den Rabatt erhoeht", "Weil Banken dafuer Sonderzinsen anbieten - diese Aussage ist unzutreffend", "Weil der Jahreszinssatz des Skontos weit ueber dem Kreditzins liegt"], "correct": 3, "loes": "2 Prozent Skonto bei 20 Tagen entsprechen rund 36 Prozent Jahreszins. Ein Kontokorrentkredit kostet selten mehr als 12 Prozent."}];var ZU_DATA=[{"nr": 1, "text": "Der Preis, den der Lieferer laut Katalog oder Preisliste verlangt.", "loesung": "Listeneinkaufspreis", "ex": "Ausgangspunkt jeder Bezugskalkulation - er sagt aber noch wenig ueber die tatsaechlichen Kosten."}, {"nr": 2, "text": "Preisnachlass, weil eine besonders grosse Menge abgenommen wird.", "loesung": "Mengenrabatt", "ex": "Ein typischer Liefererrabatt - er wird vom Listeneinkaufspreis abgezogen."}, {"nr": 3, "text": "Der Rechnungsbetrag nach Abzug des Rabatts.", "loesung": "Zieleinkaufspreis", "ex": "Von diesem Betrag wird anschliessend das Skonto berechnet."}, {"nr": 4, "text": "Preisnachlass fuer Zahlung innerhalb von 10 Tagen.", "loesung": "Skonto", "ex": "Ein Barzahlungsrabatt - er verbessert die Liquiditaet des Lieferers."}, {"nr": 5, "text": "Der Betrag, der nach Abzug von Rabatt und Skonto tatsaechlich ueberwiesen wird.", "loesung": "Bareinkaufspreis", "ex": "Er entspricht dem Zahlbetrag an den Lieferer - ohne die Kosten des Transports."}, {"nr": 6, "text": "Fracht, Rollgeld, Verpackung und Transportversicherung.", "loesung": "Bezugskosten", "ex": "Sie werden addiert, weil sie zusaetzlich anfallen, bis die Ware im Lager liegt."}, {"nr": 7, "text": "Der Betrag, den die Ware den Haendler kostet, bis sie im Lager liegt.", "loesung": "Bezugspreis", "ex": "Auch Einstandspreis genannt - er ist die Grundlage der spaeteren Verkaufskalkulation."}, {"nr": 8, "text": "Vergleich der errechneten Bezugspreise mehrerer Angebote.", "loesung": "Quantitativer Angebotsvergleich", "ex": "Der rechnerische Teil des Angebotsvergleichs - er liefert harte Zahlen."}, {"nr": 9, "text": "Beurteilung von Zuverlaessigkeit, Service und Qualitaet eines Lieferers.", "loesung": "Qualitativer Angebotsvergleich", "ex": "Der nicht rechenbare Teil - er entscheidet oft, wenn die Preise dicht beieinanderliegen."}, {"nr": 10, "text": "Regelt, wer die Frachtkosten traegt und wo der Erfuellungsort liegt.", "loesung": "Lieferungsbedingungen", "ex": "Sie beeinflussen den Bezugspreis ueber die Hoehe der Bezugskosten."}, {"nr": 11, "text": "Regelt Zahlungsziel, Skontofrist und Zahlungsart.", "loesung": "Zahlungsbedingungen", "ex": "Sie beeinflussen den Bezugspreis ueber den Skontoabzug."}, {"nr": 12, "text": "Bewertungsverfahren, bei dem Kriterien gewichtet und mit Punkten bewertet werden.", "loesung": "Nutzwertanalyse", "ex": "Macht die Entscheidung nachvollziehbar und dokumentierbar."}];var ZU_OPTS=["Listeneinkaufspreis", "Mengenrabatt", "Zieleinkaufspreis", "Skonto", "Bareinkaufspreis", "Bezugskosten", "Bezugspreis", "Quantitativer Angebotsvergleich", "Qualitativer Angebotsvergleich", "Lieferungsbedingungen", "Zahlungsbedingungen", "Nutzwertanalyse"];
+var RECHEN=[{"id": "r1", "tab": "kalkulation", "titel": "Bezugskalkulation Schritt f\u00fcr Schritt", "kontext": "Das Sportfachgesch\u00e4ft Wieland bestellt eine Lieferung Trekkingrucks\u00e4cke. Der Listeneinkaufspreis betr\u00e4gt 4.800,00 EUR. Der Lieferer gew\u00e4hrt 15 % Rabatt und 2 % Skonto bei Zahlung binnen 10 Tagen. An Fracht und Transportversicherung fallen 141,60 EUR an.", "aufgaben": [{"frage": "Rabattbetrag in EUR", "loesung": "15 % von 4.800,00 = 720,00 EUR", "wert": 720, "tol": 0.5, "einheit": "EUR"}, {"frage": "Zieleinkaufspreis in EUR", "loesung": "4.800,00 - 720,00 = 4.080,00 EUR", "wert": 4080, "tol": 0.5, "einheit": "EUR"}, {"frage": "Skontobetrag in EUR", "loesung": "2 % von 4.080,00 = 81,60 EUR", "wert": 81.6, "tol": 0.1, "einheit": "EUR"}, {"frage": "Bareinkaufspreis in EUR", "loesung": "4.080,00 - 81,60 = 3.998,40 EUR", "wert": 3998.4, "tol": 0.5, "einheit": "EUR"}, {"frage": "Bezugspreis in EUR", "loesung": "3.998,40 + 141,60 = 4.140,00 EUR", "wert": 4140, "tol": 0.5, "einheit": "EUR"}]}, {"id": "r2", "tab": "kalkulation", "titel": "R\u00fcckw\u00e4rts rechnen", "kontext": "Ein Bezugspreis betr\u00e4gt 45,20 EUR je St\u00fcck. Darin sind 2,08 EUR Bezugskosten enthalten. Der Lieferer hatte 2 % Skonto und 20 % Rabatt gew\u00e4hrt. Gesucht ist der urspr\u00fcngliche Listeneinkaufspreis.", "aufgaben": [{"frage": "Bareinkaufspreis in EUR", "loesung": "45,20 - 2,08 = 43,12 EUR", "wert": 43.12, "tol": 0.05, "einheit": "EUR"}, {"frage": "Zieleinkaufspreis in EUR", "loesung": "43,12 / 0,98 = 44,00 EUR (der Bareinkaufspreis sind 98 %)", "wert": 44, "tol": 0.05, "einheit": "EUR"}, {"frage": "Listeneinkaufspreis in EUR", "loesung": "44,00 / 0,80 = 55,00 EUR (der Zieleinkaufspreis sind 80 %)", "wert": 55, "tol": 0.05, "einheit": "EUR"}]}, {"id": "r3", "tab": "vergleich", "titel": "Drei Angebote im Vergleich", "kontext": "F\u00fcr Wanderschuhe liegen drei Angebote vor, jeweils je Paar. Angebot A: 50,00 EUR, 10 % Rabatt, 2 % Skonto, 1,90 EUR Bezugskosten. Angebot B: 60,00 EUR, 25 % Rabatt, 3 % Skonto, 1,85 EUR Bezugskosten. Angebot C: 55,00 EUR, 20 % Rabatt, 2 % Skonto, 2,08 EUR Bezugskosten.", "aufgaben": [{"frage": "Bezugspreis Angebot A in EUR", "loesung": "50,00 - 10 % = 45,00; - 2 % = 44,10; + 1,90 = 46,00 EUR", "wert": 46, "tol": 0.05, "einheit": "EUR"}, {"frage": "Bezugspreis Angebot B in EUR", "loesung": "60,00 - 25 % = 45,00; - 3 % = 43,65; + 1,85 = 45,50 EUR", "wert": 45.5, "tol": 0.05, "einheit": "EUR"}, {"frage": "Bezugspreis Angebot C in EUR", "loesung": "55,00 - 20 % = 44,00; - 2 % = 43,12; + 2,08 = 45,20 EUR", "wert": 45.2, "tol": 0.05, "einheit": "EUR"}, {"frage": "Ersparnis des g\u00fcnstigsten gegen\u00fcber dem teuersten Angebot je Paar (in EUR)", "loesung": "46,00 - 45,20 = 0,80 EUR je Paar", "wert": 0.8, "tol": 0.02, "einheit": "EUR"}, {"frage": "Ersparnis bei 400 Paar in EUR", "loesung": "0,80 x 400 = 320,00 EUR", "wert": 320, "tol": 1, "einheit": "EUR"}]}, {"id": "r4", "tab": "skonto", "titel": "Lohnt sich die Skontoausnutzung?", "kontext": "Eine Rechnung \u00fcber 18.000,00 EUR sieht vor: 3 % Skonto bei Zahlung binnen 10 Tagen, sonst 30 Tage netto. Der Kontokorrentkredit des Gesch\u00e4fts kostet 11 % pro Jahr.", "aufgaben": [{"frage": "Skontobetrag in EUR", "loesung": "3 % von 18.000,00 = 540,00 EUR", "wert": 540, "tol": 1, "einheit": "EUR"}, {"frage": "Zinstage (Zahlungsziel minus Skontofrist)", "loesung": "30 - 10 = 20 Tage", "wert": 20, "tol": 0, "einheit": "Tage"}, {"frage": "Jahreszinssatz des Skontos in Prozent", "loesung": "3 / 97 x 360 / 20 x 100 = 55,67 %", "wert": 55.67, "tol": 0.5, "einheit": "%"}, {"frage": "Kreditzinsen f\u00fcr 20 Tage auf 17.460,00 EUR (in EUR)", "loesung": "17.460 x 11 % x 20/360 = 106,70 EUR", "wert": 106.7, "tol": 1, "einheit": "EUR"}, {"frage": "Vorteil der Skontoausnutzung in EUR", "loesung": "540,00 - 106,70 = 433,30 EUR", "wert": 433.3, "tol": 2, "einheit": "EUR"}]}];var GLOSSAR={"beschaffung": {"t": "Beschaffung", "d": "Der Einkauf aller Waren, die ein Handelsbetrieb zum Weiterverkauf braucht. Im Einzelhandel gilt: Verkauft werden kann nur, was vorher eingekauft wurde."}, "lep": {"t": "Listeneinkaufspreis", "d": "Der Preis, den der Lieferer in seinem Katalog oder seiner Preisliste angibt \u2013 also vor allen Nachl\u00e4ssen. Abk\u00fcrzung: LEP."}, "rabatt": {"t": "Rabatt", "d": "Ein Preisnachlass des Lieferers, der sofort vom Listenpreis abgezogen wird. Es gibt ihn f\u00fcr gro\u00dfe Mengen (Mengenrabatt), f\u00fcr Treue (Treuerabatt) oder zu bestimmten Zeiten (Zeitrabatt)."}, "zep": {"t": "Zieleinkaufspreis", "d": "Der Rechnungsbetrag nach Abzug des Rabatts. <em>Ziel</em> meint hier das Zahlungsziel \u2013 also der Betrag, der bei Zahlung ohne Skonto f\u00e4llig w\u00e4re."}, "skonto": {"t": "Skonto", "d": "Ein Preisnachlass daf\u00fcr, dass man schnell zahlt \u2013 meist 2 bis 3 % bei Zahlung innerhalb von 8 bis 14 Tagen. Er wird immer vom Rechnungsbetrag berechnet, nicht vom Listenpreis."}, "bep": {"t": "Bareinkaufspreis", "d": "Der Betrag, der nach Abzug von Rabatt und Skonto tats\u00e4chlich an den Lieferer \u00fcberwiesen wird. <em>Bar</em> meint hier: bei sofortiger Zahlung."}, "bezugskosten": {"t": "Bezugskosten", "d": "Alle Kosten, die zus\u00e4tzlich anfallen, bis die Ware im Lager liegt: Fracht, Rollgeld, Verpackung, Transportversicherung, Z\u00f6lle. Sie werden <em>addiert</em>."}, "bezugspreis": {"t": "Bezugspreis", "d": "Auch <em>Einstandspreis</em> genannt. Der Betrag, den die Ware den H\u00e4ndler wirklich kostet, bis sie verkaufsbereit im Lager liegt. Nur er erlaubt einen echten Angebotsvergleich."}, "rollgeld": {"t": "Rollgeld", "d": "Die Geb\u00fchr f\u00fcr den Transport auf der letzten Strecke \u2013 also vom Bahnhof oder Umschlagplatz bis zur T\u00fcr des Gesch\u00e4fts."}, "kondition": {"t": "Konditionen", "d": "Sammelbegriff f\u00fcr alle Bedingungen eines Kaufvertrags neben dem reinen Preis: Rabatte, Zahlungsziel, Skonto, Lieferbedingungen."}, "lieferbed": {"t": "Lieferungsbedingungen", "d": "Sie regeln, <em>wie</em> und <em>auf wessen Kosten</em> geliefert wird: wer die Fracht zahlt, wo der Erf\u00fcllungsort liegt, wann die Gefahr auf den K\u00e4ufer \u00fcbergeht."}, "zahlungsbed": {"t": "Zahlungsbedingungen", "d": "Sie regeln, <em>wann</em> und <em>wie</em> gezahlt wird: Zahlungsziel, Skontofrist, Vorauszahlung, Ratenzahlung."}, "quantitativ": {"t": "Quantitativer Angebotsvergleich", "d": "Der rechnerische Vergleich: Aus jedem Angebot wird der Bezugspreis ermittelt. <em>Quantitativ</em> hei\u00dft <em>der Menge nach</em> \u2013 also alles, was sich in Zahlen fassen l\u00e4sst."}, "qualitativ": {"t": "Qualitativer Angebotsvergleich", "d": "Der Vergleich der nicht rechenbaren Merkmale: Zuverl\u00e4ssigkeit, Qualit\u00e4t, Service, Kulanz, Umweltstandards. <em>Qualitativ</em> hei\u00dft <em>der Beschaffenheit nach</em>."}, "nutzwert": {"t": "Nutzwertanalyse", "d": "Ein Bewertungsverfahren: Jedes Kriterium erh\u00e4lt eine Gewichtung und eine Punktzahl. Die gewichteten Punkte werden addiert \u2013 so wird die Entscheidung nachvollziehbar."}, "kulanz": {"t": "Kulanz", "d": "Entgegenkommen \u00fcber die gesetzliche Pflicht hinaus \u2013 etwa wenn ein Lieferer Ware zur\u00fccknimmt, obwohl er es nicht m\u00fcsste. Ein wichtiges weiches Auswahlkriterium."}, "liquiditaet": {"t": "Liquidit\u00e4t", "d": "Die F\u00e4higkeit, alle f\u00e4lligen Rechnungen p\u00fcnktlich bezahlen zu k\u00f6nnen. Wer Skonto nutzen will, braucht Liquidit\u00e4t \u2013 notfalls \u00fcber einen Kredit."}, "kontokorrent": {"t": "Kontokorrentkredit", "d": "Ein Kredit, bei dem das Gesch\u00e4ftskonto bis zu einer vereinbarten Grenze \u00fcberzogen werden darf. Flexibel, aber vergleichsweise teuer \u2013 meist 8 bis 13 % Zinsen."}};
+var TOTAL=QUIZ.length;var gAns=0;
+
+function showTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.remove('active');});
+  var p=document.getElementById('tab-'+id);if(p)p.classList.add('active');
+  var b=document.querySelector('[data-tab="'+id+'"]');if(b)b.classList.add('active');
+  setTimeout(function(){window.scrollTo({top:0,behavior:'instant'});},0);
+  buildAufgaben(id);buildRechen(id);
+  if(id==='zuordnung')buildZuordnung();
+  if(id==='begriffe')buildBegriffe();
+}
+function addScore(){
+  gAns=Math.min(gAns+1,TOTAL);
+  var f=document.getElementById('pb-fill'),l=document.getElementById('pb-pct');
+  if(f)f.style.width=Math.round(gAns/TOTAL*100)+'%';
+  if(l)l.textContent=gAns+' / '+TOTAL;
+}
+document.querySelectorAll('nav.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){showTab(this.getAttribute('data-tab'));});});
+document.querySelectorAll('[data-goto]').forEach(function(b){
+  b.addEventListener('click',function(){showTab(this.getAttribute('data-goto'));});});
+
+
+/* ============ FACHBEGRIFFE-QUIZ ============ */
+var BEGRIFFE=[{"k": "beschaffung", "f": "Was umfasst die Beschaffung im Handelsbetrieb?", "o": ["Den Einkauf aller Waren, die zum Weiterverkauf bestimmt sind", "Die Werbung fuer das eigene Sortiment was in dieser Form nicht gilt", "Die Einstellung neuer Mitarbeiter", "Die Abrechnung der Tageskasse"], "c": 0, "l": "Beschaffung ist der Einkauf. Sie umfasst alle fuenf Planungsstufen von der Bedarfs- bis zur Bezugsquellenermittlung."}, {"k": "lep", "f": "Was ist der Listeneinkaufspreis?", "o": ["Der Preis nach Abzug aller Nachlaesse", "Der Preis einschliesslich Frachtkosten was in dieser Form nicht gilt", "Der Preis, den der Lieferer in Katalog oder Preisliste angibt", "Der spaetere Verkaufspreis im Laden"], "c": 2, "l": "Er ist der Ausgangspunkt der Bezugskalkulation - noch vor allen Rabatten und Abzuegen. Abkuerzung: LEP."}, {"k": "rabatt", "f": "Was ist ein Rabatt?", "o": ["Ein Zuschlag fuer besonders schnelle Lieferung - das trifft nicht zu", "Ein Preisnachlass, der sofort vom Listenpreis abgezogen wird", "Eine Gebuehr fuer die Rechnungsstellung", "Ein Aufschlag fuer kleine Bestellmengen"], "c": 1, "l": "Es gibt ihn fuer grosse Mengen (Mengenrabatt), fuer Treue (Treuerabatt) oder zu bestimmten Zeiten (Zeitrabatt)."}, {"k": "zep", "f": "Wie entsteht der Zieleinkaufspreis?", "o": ["Listeneinkaufspreis plus Bezugskosten", "Bareinkaufspreis plus Skonto", "Bezugspreis minus Frachtkosten", "Listeneinkaufspreis minus Rabatt"], "c": 3, "l": "Er ist der Rechnungsbetrag. Ziel meint das Zahlungsziel - also der Betrag, der bei Zahlung ohne Skonto faellig waere."}, {"k": "skonto", "f": "Wofuer wird Skonto gewaehrt?", "o": ["Fuer die Abnahme besonders grosser Mengen", "Fuer die Zahlung innerhalb einer kurzen Frist", "Fuer die Uebernahme der Frachtkosten", "Fuer eine langjaehrige Geschaeftsbeziehung - das trifft nicht zu"], "c": 1, "l": "Typisch sind 2 bis 3 Prozent bei Zahlung binnen 8 bis 14 Tagen. Berechnet wird das Skonto vom Rechnungsbetrag, nicht vom Listenpreis."}, {"k": "bep", "f": "Was ist der Bareinkaufspreis?", "o": ["Der Betrag, der nach Abzug von Rabatt und Skonto ueberwiesen wird", "Der Preis bei Barzahlung an der Kasse", "Der Listenpreis ohne Umsatzsteuer", "Der Preis einschliesslich aller Bezugskosten was in dieser Form nicht gilt"], "c": 0, "l": "Bar meint hier: bei sofortiger Zahlung. Die Bezugskosten kommen erst danach hinzu."}, {"k": "bezugskosten", "f": "Welche Position gehoert zu den Bezugskosten?", "o": ["Der gewaehrte Mengenrabatt", "Das ausgenutzte Skonto", "Die Frachtkosten des Spediteurs", "Die Miete des Verkaufsraums - das trifft nicht zu"], "c": 2, "l": "Bezugskosten sind alle Kosten, bis die Ware im Lager liegt: Fracht, Rollgeld, Verpackung, Versicherung. Sie werden addiert."}, {"k": "bezugspreis", "f": "Was sagt der Bezugspreis aus?", "o": ["Was der Kunde spaeter im Laden zahlt", "Was der Lieferer laut Katalog verlangt", "Wie hoch der Gewinn je Stueck ausfaellt - das trifft nicht zu", "Was die Ware den Haendler kostet, bis sie im Lager liegt"], "c": 3, "l": "Auch Einstandspreis genannt. Nur er erlaubt einen echten Angebotsvergleich und ist die Grundlage der Verkaufskalkulation."}, {"k": "rollgeld", "f": "Was ist Rollgeld?", "o": ["Die Gebuehr fuer den Transport auf der letzten Strecke bis zum Geschaeft", "Eine Gebuehr fuer rollende Einkaufswagen", "Der Nachlass bei Abholung durch den Kunden", "Die Versicherungspraemie fuer den Warentransport was in dieser Form nicht gilt"], "c": 0, "l": "Also vom Bahnhof oder Umschlagplatz bis zur Tuer. Rollgeld gehoert zu den Bezugskosten und wird hinzugerechnet."}, {"k": "kondition", "f": "Was fasst der Begriff Konditionen zusammen?", "o": ["Nur die Preise der verschiedenen Lieferer", "Alle Bedingungen eines Kaufvertrags neben dem reinen Preis", "Die Qualitaetsstufen einer Warengruppe", "Die Zahlungsmoeglichkeiten der Kunden im Laden - das trifft nicht zu"], "c": 1, "l": "Dazu zaehlen Rabatte, Zahlungsziel, Skonto und Lieferbedingungen. Sie beeinflussen den tatsaechlichen Preis erheblich."}, {"k": "lieferbed", "f": "Was regeln die Lieferungsbedingungen?", "o": ["Das Zahlungsziel und die Skontofrist - das trifft nicht zu", "Die Hoehe des Mengenrabatts", "Wer die Fracht zahlt und wo der Erfuellungsort liegt", "Den Verkaufspreis im Einzelhandel"], "c": 2, "l": "Sie bestimmen wie und auf wessen Kosten geliefert wird - und damit die Hoehe der Bezugskosten."}, {"k": "zahlungsbed", "f": "Was gehoert zu den Zahlungsbedingungen?", "o": ["Die Verpackungsart der Ware - das trifft nicht zu", "Der Ort der Uebergabe", "Die Transportversicherung", "Zahlungsziel, Skontofrist und Zahlungsart"], "c": 3, "l": "Sie regeln wann und wie gezahlt wird. Fracht und Erfuellungsort gehoeren dagegen zu den Lieferungsbedingungen."}, {"k": "quantitativ", "f": "Was wird beim quantitativen Angebotsvergleich ermittelt?", "o": ["Der Bezugspreis der einzelnen Angebote", "Die Zuverlaessigkeit der Lieferer", "Der Ruf des Herstellers am Markt", "Die Freundlichkeit des Aussendienstes - das trifft nicht zu"], "c": 0, "l": "Quantitativ heisst der Menge nach - also alles, was sich in Zahlen fassen und ausrechnen laesst."}, {"k": "qualitativ", "f": "Welches Merkmal gehoert zum qualitativen Angebotsvergleich?", "o": ["Der Skontosatz in Prozent", "Die Zuverlaessigkeit und Termintreue des Lieferers", "Die Hoehe der Frachtkosten", "Der Rabattsatz laut Preisliste was in dieser Form nicht gilt"], "c": 1, "l": "Qualitativ heisst der Beschaffenheit nach. Gemeint ist alles, was sich nicht in den Bezugspreis einrechnen laesst."}, {"k": "nutzwert", "f": "Wie funktioniert eine Nutzwertanalyse?", "o": ["Es entscheidet ausschliesslich der niedrigste Preis - das trifft nicht zu", "Es entscheidet die laengste Geschaeftsbeziehung", "Jedes Kriterium wird gewichtet und mit Punkten bewertet", "Es wird per Zufall unter den Bewerbern gelost"], "c": 2, "l": "Punkte mal Gewichtung ergibt den Nutzwert. So bleibt nachvollziehbar, warum ein Angebot gewonnen hat."}, {"k": "kulanz", "f": "Was bedeutet Kulanz?", "o": ["Die gesetzlich vorgeschriebene Gewaehrleistung - das trifft nicht zu", "Ein Preisnachlass bei Mengenabnahme", "Die Pflicht zur Ruecknahme mangelhafter Ware", "Entgegenkommen ueber die gesetzliche Pflicht hinaus"], "c": 3, "l": "Etwa wenn ein Lieferer unverkaufte Saisonware zuruecknimmt, obwohl er es nicht muesste. Ein wichtiges weiches Auswahlkriterium."}, {"k": "liquiditaet", "f": "Was versteht man unter Liquiditaet?", "o": ["Die Faehigkeit, faellige Rechnungen puenktlich zahlen zu koennen", "Die Hoehe des Gewinns im Geschaeftsjahr was in dieser Form nicht gilt", "Den Wert des Warenlagers zum Stichtag", "Die Zahl der Kunden pro Verkaufstag"], "c": 0, "l": "Wer nicht zahlen kann, kann auch kein Skonto ziehen. Deshalb planen Haendler ihre Zahlungen entlang der Skontofristen."}, {"k": "kontokorrent", "f": "Was kennzeichnet einen Kontokorrentkredit?", "o": ["Er wird in festen Monatsraten zurueckgezahlt", "Er ist zinsfrei bis zu einer bestimmten Hoehe", "Das Geschaeftskonto darf bis zu einer Grenze ueberzogen werden", "Er darf nur fuer Investitionen genutzt werden - das trifft nicht zu"], "c": 2, "l": "Flexibel, aber vergleichsweise teuer - meist 8 bis 13 Prozent. Trotzdem lohnt er sich meist zur Skontoausnutzung."}];
+var bgA=0,bgC=0;
+function buildBegriffe(){
+  var c=document.getElementById('bg-container');
+  if(!c||c.children.length>0)return;
+  BEGRIFFE.forEach(function(q,idx){
+    var g=GLOSSAR[q.k]||{t:''};
+    var bl=document.createElement('div');bl.className='quiz-block';
+    var nr=document.createElement('div');nr.className='quiz-nr';
+    nr.textContent='Begriff '+(idx+1)+' von '+BEGRIFFE.length+'  \u00b7  '+g.t;
+    var fr=document.createElement('div');fr.className='quiz-frage';fr.textContent=q.f;
+    var od=document.createElement('div');od.className='mc-opts';
+    var fb=document.createElement('div');fb.className='fb-box';
+    bl.appendChild(nr);bl.appendChild(fr);bl.appendChild(od);bl.appendChild(fb);
+    c.appendChild(bl);
+    q.o.forEach(function(o,oi){
+      var b=document.createElement('button');b.className='mc-btn';b.textContent=o;
+      b.addEventListener('click',function(){
+        bl.querySelectorAll('.mc-btn').forEach(function(x){x.disabled=true;});
+        var ok=(oi===q.c);
+        b.classList.add(ok?'correct':'wrong');
+        if(!ok)od.querySelectorAll('.mc-btn')[q.c].classList.add('correct');
+        fb.textContent=ok?q.l:('Nicht ganz. '+q.l);
+        fb.className='fb-box show '+(ok?'correct':'wrong');
+        bgA++;if(ok)bgC++;bgFort();
+        if(bgA===BEGRIFFE.length)setTimeout(bgErgebnis,700);
+      });
+      od.appendChild(b);});
+  });
+}
+function bgFort(){
+  var f=document.getElementById('bg-fill'),l=document.getElementById('bg-pct');
+  if(f)f.style.width=Math.round(bgA/BEGRIFFE.length*100)+'%';
+  if(l)l.textContent=bgA+' / '+BEGRIFFE.length;
+}
+function bgErgebnis(){
+  var card=document.getElementById('bg-result');if(!card)return;
+  card.style.display='block';
+  var pct=Math.round(bgC/BEGRIFFE.length*100);
+  var txt;
+  if(pct>=92)txt='Sehr gut \u2013 die Fachbegriffe sitzen.';
+  else if(pct>=81)txt='Gut. Sieh dir die wenigen Fehler noch einmal an.';
+  else if(pct>=67)txt='Befriedigend. Tippe die unterstrichenen Begriffe im Text noch einmal an.';
+  else if(pct>=50)txt='Ausreichend. Geh die Begriffe in den Kapiteln noch einmal durch.';
+  else txt='Arbeite die Kapitel noch einmal durch und tippe dabei jeden unterstrichenen Begriff an.';
+  var s=document.getElementById('bg-score');
+  if(s)s.textContent=bgC+' von '+BEGRIFFE.length+' richtig ('+pct+' %)';
+  var t=document.getElementById('bg-txt');if(t)t.textContent=txt;
+  var bt=document.querySelector('[data-tab="begriffe"]');if(bt)bt.classList.add('done');
+  var nv=document.querySelector('nav.tabs');var nh=nv?nv.offsetHeight:40;
+  var r=card.getBoundingClientRect();
+  window.scrollTo({top:window.pageYOffset+r.top-nh-8,behavior:'smooth'});
+}
+
+/* ============ GLOSSAR ============ */
+function initGlossar(){
+  var tip=document.createElement('div');tip.className='gl-tip';
+  document.body.appendChild(tip);
+  var aktiv=null;
+  function schliesse(){tip.style.display='none';if(aktiv)aktiv.classList.remove('aktiv');aktiv=null;}
+  function zeige(el){
+    var g=GLOSSAR[el.getAttribute('data-gl')];if(!g)return;
+    tip.innerHTML='<strong>'+g.t+'</strong><span class="gl-x">\u2715</span><p>'+g.d+'</p>';
+    tip.style.display='block';
+    var tw=Math.min(310,window.innerWidth-24);
+    tip.style.width=tw+'px';
+    var r=el.getBoundingClientRect();
+    var left=r.left+r.width/2-tw/2;
+    if(left<12)left=12;
+    if(left+tw>window.innerWidth-12)left=window.innerWidth-tw-12;
+    tip.style.left=(left+window.pageXOffset)+'px';
+    var th=tip.offsetHeight;
+    tip.style.top=((r.top-th-12>8)?(r.top+window.pageYOffset-th-10):(r.bottom+window.pageYOffset+10))+'px';
+    el.classList.add('aktiv');aktiv=el;
+    var xb=tip.querySelector('.gl-x');
+    if(xb)xb.addEventListener('click',function(e){e.stopPropagation();schliesse();});
+  }
+  document.querySelectorAll('.gl').forEach(function(el){
+    el.setAttribute('role','button');el.setAttribute('tabindex','0');
+    el.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(aktiv===el){schliesse();return;}
+      schliesse();zeige(el);});
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();
+        if(aktiv===el){schliesse();}else{schliesse();zeige(el);}}});
+  });
+  tip.addEventListener('click',function(e){e.stopPropagation();});
+  document.addEventListener('click',schliesse);
+  window.addEventListener('resize',schliesse);
+  document.querySelectorAll('nav.tabs button').forEach(function(b){
+    b.addEventListener('click',schliesse);});
+}
+/* ============ AUFGABEN ============ */
+function buildAufgaben(tabId){
+  var c=document.getElementById('aufg-'+tabId);
+  if(!c||c.children.length>0)return;
+  var qs=AUFG[tabId];if(!qs)return;
+  qs.forEach(function(q,qi){
+    var bl=document.createElement('div');bl.className='aufg-block';
+    var nr=document.createElement('div');nr.className='aufg-nr';
+    nr.textContent='Aufgabe '+(qi+1)+' von '+qs.length;
+    var fr=document.createElement('div');fr.className='aufg-frage';fr.textContent=q.q;
+    var op=document.createElement('div');op.className='aufg-opts';
+    var fb=document.createElement('div');fb.className='aufg-fb';
+    q.opts.forEach(function(o,oi){
+      var b=document.createElement('button');b.className='aufg-btn';b.textContent=o;
+      b.addEventListener('click',function(){
+        op.querySelectorAll('.aufg-btn').forEach(function(x){x.disabled=true;});
+        var ok=(oi===q.ok);
+        b.classList.add(ok?'correct':'wrong');
+        if(!ok)op.querySelectorAll('.aufg-btn')[q.ok].classList.add('correct');
+        fb.textContent=(ok?'\u2713 Richtig! ':'\u2717 Nicht ganz. ')+q.ex;
+        fb.className='aufg-fb show '+(ok?'correct':'wrong');});
+      op.appendChild(b);});
+    bl.appendChild(nr);bl.appendChild(fr);bl.appendChild(op);bl.appendChild(fb);
+    c.appendChild(bl);});
+}
+function buildRechen(tabId){
+  var c=document.getElementById('rechen-'+tabId);
+  if(!c||c.children.length>0)return;
+  RECHEN.filter(function(f){return f.tab===tabId;}).forEach(function(f){
+    var bl=document.createElement('div');bl.className='rechen-block';
+    var ti=document.createElement('div');ti.className='rechen-title';ti.textContent=f.titel;
+    var kx=document.createElement('p');kx.className='rechen-kontext';kx.textContent=f.kontext;
+    bl.appendChild(ti);bl.appendChild(kx);
+    f.aufgaben.forEach(function(a,i){
+      var row=document.createElement('div');row.className='rechen-row';
+      var fr=document.createElement('div');fr.className='rechen-frage';
+      fr.textContent=(i+1)+'. '+a.frage;
+      var wr=document.createElement('div');wr.className='rechen-inline';
+      var inp=document.createElement('input');
+      inp.type='text';inp.className='rechen-inp';inp.placeholder='Ergebnis';
+      inp.setAttribute('inputmode','decimal');
+      var un=document.createElement('span');un.className='rechen-unit';un.textContent=a.einheit;
+      var bt=document.createElement('button');bt.className='rechen-check';bt.textContent='Pr\u00fcfen';
+      var fb=document.createElement('div');fb.className='rechen-fb';
+      bt.addEventListener('click',function(){
+        var v=inp.value.replace(/\./g,'').replace(',','.').replace(/[^0-9.\-]/g,'');
+        var n=parseFloat(v);
+        var ok=!isNaN(n)&&Math.abs(n-a.wert)<=a.tol;
+        inp.className='rechen-inp '+(ok?'ok':'nok');
+        fb.textContent=(ok?'\u2713 Richtig! ':'\u2717 L\u00f6sung: ')+a.loesung;
+        fb.className='rechen-fb show '+(ok?'ok':'nok');});
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter')bt.click();});
+      wr.appendChild(inp);wr.appendChild(un);wr.appendChild(bt);
+      row.appendChild(fr);row.appendChild(wr);row.appendChild(fb);
+      bl.appendChild(row);});
+    c.appendChild(bl);});
+}
+function buildZuordnung(){
+  var c=document.getElementById('zu-container');
+  if(!c||c.children.length>0)return;
+  ZU_DATA.forEach(function(it){
+    var bl=document.createElement('div');bl.className='zu-block';
+    var nr=document.createElement('div');nr.className='zu-nr';
+    nr.textContent='Beschreibung '+it.nr+' von '+ZU_DATA.length;
+    var tx=document.createElement('div');tx.className='zu-text';tx.textContent=it.text;
+    var se=document.createElement('select');se.className='zu-sel';
+    var o0=document.createElement('option');o0.value='';o0.textContent='-- Begriff w\u00e4hlen --';
+    se.appendChild(o0);
+    ZU_OPTS.forEach(function(o){
+      var op=document.createElement('option');op.value=o;op.textContent=o;se.appendChild(op);});
+    var fb=document.createElement('div');fb.className='zu-fb';
+    se.addEventListener('change',function(){
+      if(!se.value)return;
+      var ok=(se.value===it.loesung);
+      se.className='zu-sel '+(ok?'ok':'nok');
+      fb.textContent=ok?('\u2713 Richtig! '+it.ex):('\u2717 Richtig w\u00e4re: '+it.loesung+'. '+it.ex);
+      fb.className='zu-fb show '+(ok?'ok':'nok');});
+    bl.appendChild(nr);bl.appendChild(tx);bl.appendChild(se);bl.appendChild(fb);
+    c.appendChild(bl);});
+}
+var qA=0,qC=0;
+function buildQuiz(){
+  var c=document.getElementById('quiz-container');if(!c)return;
+  QUIZ.forEach(function(q,idx){
+    var bl=document.createElement('div');bl.className='quiz-block';
+    var nr=document.createElement('div');nr.className='quiz-nr';
+    nr.textContent='Frage '+(idx+1)+' von '+QUIZ.length;
+    var fr=document.createElement('div');fr.className='quiz-frage';fr.textContent=q.frage;
+    var od=document.createElement('div');od.className='mc-opts';
+    var fb=document.createElement('div');fb.className='fb-box';
+    bl.appendChild(nr);bl.appendChild(fr);bl.appendChild(od);bl.appendChild(fb);
+    c.appendChild(bl);
+    q.opts.forEach(function(o,oi){
+      var b=document.createElement('button');b.className='mc-btn';b.textContent=o;
+      b.addEventListener('click',function(){
+        bl.querySelectorAll('.mc-btn').forEach(function(x){x.disabled=true;});
+        var ok=(oi===q.correct);
+        b.classList.add(ok?'correct':'wrong');
+        if(!ok)od.querySelectorAll('.mc-btn')[q.correct].classList.add('correct');
+        fb.textContent=ok?q.loes:('Nicht ganz. '+q.loes);
+        fb.className='fb-box show '+(ok?'correct':'wrong');
+        qA++;if(ok)qC++;addScore();
+        if(qA===QUIZ.length)setTimeout(showResult,700);});
+      od.appendChild(b);});});
+}
+function showResult(){
+  var card=document.getElementById('result-card');if(card)card.style.display='block';
+  var pct=Math.round(qC/QUIZ.length*100);
+  var note,txt;
+  if(pct>=92){note='1';txt='Sehr gut! Du beherrschst die Preisplanung sicher.';}
+  else if(pct>=81){note='2';txt='Gut! Nur noch kleine L\u00fccken.';}
+  else if(pct>=67){note='3';txt='Befriedigend. Schau dir die Formeln noch einmal an.';}
+  else if(pct>=50){note='4';txt='Ausreichend. Arbeite das Kalkulationsschema noch einmal durch.';}
+  else if(pct>=30){note='5';txt='Noch nicht ausreichend. Rechne die Bezugskalkulation noch einmal durch.';}
+  else {note='6';txt='Starte am besten noch einmal bei den Grundlagen.';}
+  var s=document.getElementById('res-score');
+  if(s)s.textContent=qC+' von '+QUIZ.length+' richtig ('+pct+' %)';
+  var n=document.getElementById('res-note');if(n)n.textContent='Note '+note;
+  var t=document.getElementById('res-txt');if(t)t.textContent=txt;
+  var qt=document.querySelector('[data-tab="quiz"]');if(qt)qt.classList.add('done');
+  var nv=document.querySelector('nav.tabs');var nh=nv?nv.offsetHeight:40;
+  var r=card.getBoundingClientRect();
+  window.scrollTo({top:window.pageYOffset+r.top-nh-8,behavior:'smooth'});
+}
+document.addEventListener('DOMContentLoaded',function(){
+  buildQuiz();buildAufgaben('grundlagen');initGlossar();});
+})();
+</script>
+</body>
+</html>

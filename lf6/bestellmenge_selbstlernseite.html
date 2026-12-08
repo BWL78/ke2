@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bestellpunktverfahren &#8211; LF6 Einzelhandel</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#1a1a2e;--bg:#f5f0e8;--light:#faf7f2;
+  --teal:#2d6e7e;--teal-l:#e4f0f3;
+  --gold:#b8860b;--gold-l:#fdf6dc;
+  --red:#c84b31;--red-l:#fdecea;
+  --green:#2e7d32;--green-l:#e8f5e9;
+  --border:#d4c8a8;--shadow:0 2px 8px rgba(26,26,46,.10);--r:6px;
+}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.7;}
+header{background:var(--ink);color:#fff;padding:1.6rem 1.5rem 1.3rem;text-align:center;}
+header .bc{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;margin-bottom:.35rem;}
+header h1{font-size:1.6rem;font-weight:normal;margin-bottom:.3rem;}
+header .desc{font-family:'Trebuchet MS',sans-serif;font-size:.82rem;color:#b0c0d8;max-width:600px;margin:0 auto;}
+.ps{background:#0d1124;padding:.5rem 1.5rem;display:flex;align-items:center;gap:.8rem;}
+.ps .lbl{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;white-space:nowrap;}
+.pb{flex:1;background:#2a3050;border-radius:99px;height:5px;}
+.pb-fill{height:100%;background:var(--teal);border-radius:99px;width:0%;transition:width .4s;}
+.pb-pct{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;min-width:3rem;text-align:right;}
+nav.tabs{background:#fff;border-bottom:2px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:50;}
+nav.tabs::-webkit-scrollbar{display:none;}
+nav.tabs button{flex:0 0 auto;background:none;border:none;padding:.65rem 1.1rem;font-family:'Trebuchet MS',sans-serif;font-size:.8rem;font-weight:600;color:#666;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+nav.tabs button.active,nav.tabs button:hover{color:var(--teal);border-bottom-color:var(--teal);}
+nav.tabs button.done::after{content:' &#10003;';color:var(--green);font-size:.7rem;}
+main{max-width:860px;margin:0 auto;padding:1.4rem 1rem 3rem;}
+.tab-panel{display:none;scroll-margin-top:50px;}.tab-panel.active{display:block;}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.3rem 1.5rem;margin-bottom:1.1rem;box-shadow:var(--shadow);scroll-margin-top:50px;}
+.card h2{font-size:1.05rem;color:var(--teal);margin-bottom:.65rem;}
+.card p,.card li{font-size:.91rem;line-height:1.7;margin-bottom:.3rem;}
+.card ul{padding-left:1.2rem;margin:.3rem 0;}
+.def-box{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:.8rem 1rem;margin:.65rem 0;font-size:.92rem;}
+.def-box strong{color:var(--teal);}
+.info-gold{background:var(--gold-l);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:.75rem 1rem;margin:.6rem 0;font-size:.91rem;}
+.info-red{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:.75rem 1rem;margin:.6rem 0;font-size:.91rem;}
+.info-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:.75rem 1rem;margin:.6rem 0;font-size:.91rem;}
+.formel-box{background:#1a1a2e;color:#e8f0fe;border-radius:var(--r);padding:.9rem 1.2rem;margin:.75rem 0;font-size:1rem;text-align:center;letter-spacing:.02em;}
+.formel-box .ft{font-family:'Trebuchet MS',sans-serif;font-size:.72rem;color:#8ca0be;margin-bottom:.25rem;text-transform:uppercase;}
+.bsp-box{background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.85rem 1.1rem;margin:.65rem 0;font-size:.9rem;}
+.bsp-box strong{color:var(--ink);}
+/* Bestandsverlauf SVG */
+.svg-wrap{width:100%;max-width:500px;margin:.9rem auto;display:block;}
+/* Rechen */
+.rechen-block{background:var(--light);border:1.5px solid var(--teal);border-radius:var(--r);padding:.95rem 1.1rem;margin-bottom:.85rem;}
+.rechen-title{font-family:'Trebuchet MS',sans-serif;font-size:.9rem;font-weight:700;color:var(--teal);margin-bottom:.3rem;}
+.rechen-kontext{font-size:.88rem;line-height:1.65;margin-bottom:.65rem;color:#333;}
+.rechen-row{margin-bottom:.55rem;}
+.rechen-frage{font-size:.9rem;font-weight:600;margin-bottom:.28rem;}
+.rechen-inp{border:1.5px solid var(--border);border-radius:4px;padding:.3rem .55rem;font-size:.9rem;width:100px;font-family:Georgia,serif;}
+.rechen-inp.ok{border-color:var(--green);background:var(--green-l);}
+.rechen-inp.nok{border-color:var(--red);background:var(--red-l);}
+.rechen-unit{font-size:.84rem;color:#666;margin:0 .35rem;}
+.rechen-check{font-family:'Trebuchet MS',sans-serif;font-size:.79rem;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:4px;padding:.33rem .75rem;cursor:pointer;}
+.rechen-check:hover{background:#235a68;}
+.rechen-fb{font-size:.83rem;margin-top:.3rem;padding:.38rem .65rem;border-radius:4px;line-height:1.5;display:none;}
+.rechen-fb.show{display:block;}
+.rechen-fb.ok{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.rechen-fb.nok{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+/* Mini-Aufgaben */
+.aufg-block{background:var(--light);border:1px solid var(--border);border-radius:var(--r);padding:.75rem .95rem;margin-bottom:.5rem;scroll-margin-top:50px;}
+.aufg-nr{font-family:'Trebuchet MS',sans-serif;font-size:.73rem;font-weight:700;color:var(--teal);margin-bottom:.22rem;}
+.aufg-frage{font-size:.9rem;margin-bottom:.4rem;line-height:1.55;}
+.aufg-opts{display:flex;flex-direction:column;gap:.25rem;}
+.aufg-btn{background:#fff;border:1.5px solid var(--border);border-radius:4px;padding:.38rem .72rem;font-size:.86rem;font-family:Georgia,serif;text-align:left;cursor:pointer;line-height:1.4;}
+.aufg-btn:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);}
+.aufg-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:600;}
+.aufg-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.aufg-btn:disabled{cursor:default;opacity:.9;}
+.aufg-fb{margin-top:.38rem;padding:.4rem .7rem;border-radius:4px;font-size:.83rem;line-height:1.55;display:none;}
+.aufg-fb.show{display:block;}
+.aufg-fb.correct{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.aufg-fb.wrong{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+/* Quiz */
+.quiz-block{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:.85rem;box-shadow:var(--shadow);scroll-margin-top:50px;}
+.quiz-nr{font-family:'Trebuchet MS',sans-serif;font-size:.74rem;color:var(--teal);font-weight:700;margin-bottom:.25rem;}
+.quiz-frage{font-size:.93rem;font-weight:600;margin-bottom:.62rem;line-height:1.55;}
+.mc-opts{display:flex;flex-direction:column;gap:.3rem;}
+.mc-btn{background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.45rem .82rem;font-size:.87rem;font-family:Georgia,serif;text-align:left;cursor:pointer;line-height:1.4;}
+.mc-btn:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);}
+.mc-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:600;}
+.mc-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.mc-btn:disabled{cursor:default;opacity:.9;}
+.fb-box{margin-top:.5rem;padding:.55rem .82rem;border-radius:var(--r);font-size:.84rem;line-height:1.55;display:none;}
+.fb-box.show{display:block;}
+.fb-box.correct{background:var(--green-l);border-left:4px solid var(--green);color:#1b5e20;}
+.fb-box.wrong{background:var(--red-l);border-left:4px solid var(--red);color:#b71c1c;}
+/* Ergebnis */
+.result-card{background:#fff;border:2px solid var(--teal);border-radius:var(--r);padding:1.4rem;text-align:center;margin-bottom:1rem;}
+.result-score{font-size:2rem;font-weight:700;color:var(--teal);}
+.result-mss{font-size:1rem;color:var(--gold);margin:.25rem 0;}
+.mss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:.25rem;margin:.65rem 0;}
+.mss-cell{background:var(--light);border:1px solid var(--border);border-radius:4px;padding:.28rem .3rem;font-size:.72rem;text-align:center;}
+.mss-cell.active{background:var(--teal);color:#fff;font-weight:700;}
+.btn-pdf{font-family:'Trebuchet MS',sans-serif;font-size:.88rem;font-weight:700;background:var(--red);color:#fff;border:none;border-radius:var(--r);padding:.6rem 1.4rem;cursor:pointer;margin-top:.5rem;}
+.btn-pdf:hover{background:#a83928;}
+/* Tab-Nav */
+.tab-nav{display:flex;justify-content:space-between;margin-top:1.3rem;border-top:1px solid var(--border);padding-top:.85rem;}
+.btn-nav{font-family:'Trebuchet MS',sans-serif;font-size:.82rem;font-weight:700;padding:.4rem .9rem;border-radius:4px;border:1.5px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer;}
+.btn-nav:hover{background:var(--teal);color:#fff;}
+.btn-nav.primary{background:var(--teal);color:#fff;}
+@media print{header,.ps,nav.tabs,.tab-nav,.btn-nav,.btn-pdf{display:none!important;}.tab-panel{display:block!important;}.card{box-shadow:none!important;border:1px solid #ccc!important;}body{background:#fff!important;}@page{margin:1.5cm;}}
+@media(max-width:600px){header h1{font-size:1.3rem;}main{padding:1rem .7rem 2.5rem;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bc">Einzelhandel &rsaquo; Lernfeld 6 &rsaquo; Waren beschaffen und Lager pflegen</div>
+  <h1>Bestellpunktverfahren</h1>
+  <p class="desc">Lagerkosten &bull; Meldebestand &bull; Sicherheitsbestand &bull; Rechenaufgaben &bull; Quiz</p>
+</header>
+<div class="ps">
+  <span class="lbl">Quiz-Fortschritt:</span>
+  <div class="pb"><div class="pb-fill" id="pb-fill"></div></div>
+  <span class="pb-pct" id="pb-pct">0 / 10</span>
+</div>
+<nav class="tabs">
+  <button class="active" data-tab="grundlagen">1 &ndash; Grundlagen</button>
+  <button data-tab="meldebestand">2 &ndash; Meldebestand</button>
+  <button data-tab="sicherheitsbestand">3 &ndash; Sicherheitsbestand</button>
+  <button data-tab="rechnen">4 &ndash; Rechnen</button>
+  <button data-tab="quiz">5 &ndash; Quiz (10 Fragen)</button>
+</nav>
+<main>
+
+<!-- TAB 1: GRUNDLAGEN -->
+<section class="tab-panel active" id="tab-grundlagen">
+<div class="card">
+<h2>&#9878; Warum ist Lagerhaltung eine Herausforderung?</h2>
+<p>Jeder Einzelh&auml;ndler muss zwei gegens&auml;tzliche Ziele gleichzeitig erf&uuml;llen:</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0;">
+  <div style="background:var(--teal-l);border:2px solid var(--teal);border-radius:var(--r);padding:.8rem 1rem;">
+    <p style="font-family:'Trebuchet MS',sans-serif;font-weight:700;color:var(--teal);margin-bottom:.3rem;">&#10004; Lieferf&auml;hig bleiben</p>
+    <p style="font-size:.87rem;">Das Regal darf nicht leer sein &ndash; sonst kauft der Kunde woanders.</p>
+  </div>
+  <div style="background:var(--gold-l);border:2px solid var(--gold);border-radius:var(--r);padding:.8rem 1rem;">
+    <p style="font-family:'Trebuchet MS',sans-serif;font-weight:700;color:var(--gold);margin-bottom:.3rem;">&#10004; Kosten niedrig halten</p>
+    <p style="font-size:.87rem;">Zu viel auf Lager kostet Geld: Platz, Kapital, Versicherung, Schwund.</p>
+  </div>
+</div>
+<div class="info-red"><strong>Das Problem:</strong> Wer zu wenig lagert, riskiert leere Regale. Wer zu viel lagert, zahlt unn&ouml;tig hohe Lagerkosten. Die L&ouml;sung: Das <strong>Bestellpunktverfahren</strong>.</div>
+</div>
+
+<div class="card">
+<h2>&#128230; Was sind Lagerkosten?</h2>
+<p>Lagerkosten entstehen dadurch, dass Waren auf Vorrat gehalten werden:</p>
+<ul>
+  <li><strong>Raumkosten:</strong> Miete oder Abschreibung f&uuml;r Lagerhalle/Lagerraum</li>
+  <li><strong>Kapitalzinsen:</strong> Das Geld steckt in der Ware &ndash; es k&ouml;nnte sonst Zinsen bringen</li>
+  <li><strong>Versicherung:</strong> Gegen Diebstahl, Brand, Wasserschaden</li>
+  <li><strong>Schwund &amp; Verderb:</strong> Verluste durch Diebstahl, abgelaufene Ware, Besch&auml;digung</li>
+  <li><strong>Personalkosten:</strong> Mitarbeiter im Lager, Inventur</li>
+</ul>
+<div class="info-gold"><strong>Merke:</strong> Je mehr Ware auf Lager liegt, desto h&ouml;her die Lagerkosten &ndash; deshalb soll man nur so viel bestellen wie n&ouml;tig.</div>
+</div>
+
+<div class="card">
+<h2>&#128203; Was sind Bestellkosten?</h2>
+<p>Bestellkosten entstehen bei <em>jeder einzelnen Bestellung</em>, unabh&auml;ngig von der Menge:</p>
+<ul>
+  <li>Bearbeitung der Bestellung (Arbeitszeit des Mitarbeiters)</li>
+  <li>Telefon, E-Mail, Fax mit dem Lieferanten</li>
+  <li>Wareneingang kontrollieren und einlagern</li>
+  <li>Rechnung pr&uuml;fen und bezahlen</li>
+</ul>
+<div class="info-gold"><strong>Merke:</strong> Wer h&auml;ufig in kleinen Mengen bestellt, zahlt viele Bestellkosten. Wer selten in gro&szlig;en Mengen bestellt, hat hohe Lagerkosten. Die richtige Balance ist gefragt.</div>
+</div>
+
+<div class="card">
+<h2>&#128200; Kostenkurven: Der Zielkonflikt im &Uuml;berblick</h2>
+<p style="font-size:.86rem;color:#555;margin-bottom:.5rem;">
+  Lagerkosten steigen &bull; Bestellkosten sinken &bull; Gesamtkosten bilden eine <strong>U-Kurve</strong> mit Minimum bei q*
+</p>
+<svg class="svg-wrap" viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
+  <line x1="52" y1="192" x2="430" y2="192" stroke="#333" stroke-width="1.5"/>
+  <line x1="52" y1="14"  x2="52"  y2="192" stroke="#333" stroke-width="1.5"/>
+  <polygon points="428,189 435,192 428,195" fill="#333"/>
+  <polygon points="49,14 52,7 55,14" fill="#333"/>
+  <text x="436" y="196" font-size="11" fill="#333" font-style="italic">q</text>
+  <text x="40"  y="12"  font-size="11" fill="#333" font-style="italic">K</text>
+  <line x1="52" y1="152" x2="430" y2="152" stroke="#eee" stroke-width="1"/>
+  <line x1="52" y1="112" x2="430" y2="112" stroke="#eee" stroke-width="1"/>
+  <line x1="52" y1="72"  x2="430" y2="72"  stroke="#eee" stroke-width="1"/>
+  <!-- Bestellkosten fallend gold -->
+  <polyline points="65,32.3 72,41.4 79,49.6 86,56.9 93,63.6 100,69.5 107,75.0 114,80.0 121,84.6 128,88.8 135,92.7 142,96.3 149,99.7 156,102.8 163,105.8 170,108.5 177,111.1 184,113.5 191,115.8 198,117.9 205,120.0 212,121.9 219,123.7 226,125.4 233,127.1 240,128.7 247,130.2 254,131.6 261,132.9 268,134.2 275,135.5 282,136.7 289,137.8 296,138.9 303,140.0 310,141.0 317,142.0 324,142.9 331,143.8 338,144.7 345,145.5 352,146.3 359,147.1 366,147.8 373,148.6 380,149.3 387,150.0 394,150.6 401,151.3 408,151.9 415,152.5" fill="none" stroke="#b8860b" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- Lagerkosten steigend teal -->
+  <polyline points="65,180.9 72,178.3 79,175.6 86,173.0 93,170.4 100,167.8 107,165.2 114,162.5 121,159.9 128,157.3 135,154.7 142,152.1 149,149.4 156,146.8 163,144.2 170,141.6 177,139.0 184,136.3 191,133.7 198,131.1 205,128.5 212,125.9 219,123.2 226,120.6 233,118.0 240,115.4 247,112.8 254,110.1 261,107.5 268,104.9 275,102.3 282,99.7 289,97.0 296,94.4 303,91.8 310,89.2 317,86.6 324,83.9 331,81.3 338,78.7 345,76.1 352,73.5 359,70.8 366,68.2 373,65.6 380,63.0 387,60.4 394,57.7 401,55.1 408,52.5 415,49.9" fill="none" stroke="#2d6e7e" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- Gesamtkosten U-Form rot -->
+  <polyline points="62,22 90,38 120,58 150,78 175,96 217,123.6 257,111.2 297,98.9 347,81.6 420,61.8" fill="none" stroke="#c84b31" stroke-width="2.5"/>
+  <!-- Labels -->
+  <text x="375" y="56"  font-size="9" fill="#2d6e7e" font-weight="bold">Lagerkosten</text>
+  <text x="370" y="172" font-size="9" fill="#b8860b" font-weight="bold">Bestellkosten</text>
+  <text x="355" y="38"  font-size="9" fill="#c84b31" font-weight="bold">Gesamtkosten</text>
+  <!-- Minimum = Schnittpunkt -->
+  <circle cx="217" cy="123.6" r="5" fill="#c84b31"/>
+  <line x1="217" y1="123.6" x2="217" y2="192"
+        stroke="#c84b31" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="217" y="207" font-size="9" fill="#c84b31"
+        text-anchor="middle" font-weight="bold">q* optimal</text>
+  <text x="245" y="218" font-size="8" fill="#888" text-anchor="middle">Bestellmenge (q)</text>
+</svg>
+<p style="font-size:.81rem;color:#666;text-align:center;margin-top:.4rem;">
+  <span style="color:#2d6e7e;">&#9644; Lagerkosten</span> &nbsp;
+  <span style="color:#b8860b;">&#9644; Bestellkosten</span> &nbsp;
+  <span style="color:#c84b31;">&#9644; Gesamtkosten</span>
+</p>
+</div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>&#9997; 5 Kurzaufgaben &ndash; Grundlagen</h2>
+<div id="aufg-grundlagen"></div>
+</div>
+<div class="tab-nav"><span></span><button class="btn-nav primary" data-goto="meldebestand">Weiter: Meldebestand &rarr;</button></div>
+</section>
+
+<!-- TAB 2: MELDEBESTAND -->
+<section class="tab-panel" id="tab-meldebestand">
+<div class="card">
+<h2>&#128204; Der Meldebestand (Bestellpunkt)</h2>
+<div class="def-box">
+  <strong>Meldebestand</strong> = der Lagerbestand, bei dem eine neue Bestellung ausgel&ouml;st werden muss &ndash; damit die Ware genau rechtzeitig eintrifft, bevor der Vorrat aufgebraucht ist.
+</div>
+<p>Stell dir vor: Du bestellst zu sp&auml;t. Die Lieferung kommt erst in 3 Tagen &ndash; aber in 2 Tagen ist das Regal schon leer. Das kostet Umsatz!</p>
+<div class="info-gold">&#128161; Der Meldebestand sorgt daf&uuml;r, dass genau <em>rechtzeitig</em> bestellt wird &ndash; nicht zu fr&uuml;h (zu viel Lager), nicht zu sp&auml;t (leeres Regal).</div>
+</div>
+
+<div class="card">
+<h2>&#128290; So berechnet man den Meldebestand</h2>
+<div class="formel-box">
+  <div class="ft">Formel</div>
+  Meldebestand = Tagesverbrauch &times; Lieferzeit (Tage) + Sicherheitsbestand
+</div>
+<div class="bsp-box">
+  <strong>Beispiel:</strong> Ein Supermarkt verkauft t&auml;glich 50 Flaschen Mineralwasser. Der Lieferant braucht 3 Tage. Als Sicherheitsbestand werden 30 Flaschen gehalten.<br><br>
+  Meldebestand = 50 &times; 3 + 30 = 150 + 30 = <strong>180 Flaschen</strong><br><br>
+  <em>Sobald noch 180 Flaschen auf Lager sind, muss bestellt werden!</em>
+</div>
+</div>
+
+<div class="card">
+<h2>&#128200; Bestandsverlauf im &Uuml;berblick</h2>
+<svg class="svg-wrap" viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
+  <!-- Achsen -->
+  <line x1="52" y1="192" x2="430" y2="192" stroke="#333" stroke-width="1.5"/>
+  <line x1="52" y1="14"  x2="52"  y2="192" stroke="#333" stroke-width="1.5"/>
+  <polygon points="428,189 435,192 428,195" fill="#333"/>
+  <polygon points="49,14 52,7 55,14" fill="#333"/>
+  <text x="436" y="196" font-size="11" fill="#333" font-style="italic">q</text>
+  <text x="40"  y="12"  font-size="11" fill="#333" font-style="italic">K</text>
+  <!-- Gitter -->
+  <line x1="52" y1="152" x2="430" y2="152" stroke="#eee" stroke-width="1"/>
+  <line x1="52" y1="112" x2="430" y2="112" stroke="#eee" stroke-width="1"/>
+  <line x1="52" y1="72"  x2="430" y2="72"  stroke="#eee" stroke-width="1"/>
+  <!-- Lagerkosten &#8211; linear steigend, teal gestrichelt -->
+  <polyline points="62,186 100,175 150,161 200,148 250,134 300,120 350,106 400,92 420,85" fill="none" stroke="#2d6e7e" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="384" y="80" font-size="9" fill="#2d6e7e" font-weight="bold">Lagerkosten</text>
+  <!-- Bestellkosten &#8211; fallend (Hyperbel), gold gestrichelt -->
+  <polyline points="62,38  100,53  150,73  200,92  250,110 300,125 350,137 400,147 420,151" fill="none" stroke="#b8860b" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="375" y="162" font-size="9" fill="#b8860b" font-weight="bold">Bestellkosten</text>
+  <!-- Gesamtkosten &#8211; U-Form, rot durchgezogen -->
+  <polyline points="62,118 100,110 150,105 200,103 230,102 260,104 300,108 350,115 400,122 420,126" fill="none" stroke="#c84b31" stroke-width="2.5"/>
+  <text x="374" y="120" font-size="9" fill="#c84b31" font-weight="bold">Gesamtkosten</text>
+  <!-- Minimum q* -->
+  <circle cx="230" cy="102" r="4.5" fill="#c84b31"/>
+  <line x1="230" y1="102" x2="230" y2="192" stroke="#c84b31" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="230" y="208" font-size="9" fill="#c84b31" text-anchor="middle" font-weight="bold">q* optimal</text>
+  <!-- Schnitt Lager = Bestell bei q* -->
+  <text x="245" y="218" font-size="8" fill="#888" text-anchor="middle">Bestellmenge (q)</text>
+</svg>
+<p style="font-size:.82rem;color:#666;text-align:center;margin-top:.3rem;">
+  <span style="color:#2d6e7e;">&#9644; Lagerbestand</span> &nbsp;
+  <span style="color:#b8860b;">&#9644; Meldebestand</span> &nbsp;
+  <span style="color:#c84b31;">&#9644; Sicherheitsbestand</span>
+</p>
+</div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>&#9997; 5 Kurzaufgaben &ndash; Meldebestand</h2>
+<div id="aufg-meldebestand"></div>
+</div>
+<div class="tab-nav">
+  <button class="btn-nav" data-goto="grundlagen">&larr; Grundlagen</button>
+  <button class="btn-nav primary" data-goto="sicherheitsbestand">Weiter: Sicherheitsbestand &rarr;</button>
+</div>
+</section>
+
+<!-- TAB 3: SICHERHEITSBESTAND -->
+<section class="tab-panel" id="tab-sicherheitsbestand">
+<div class="card">
+<h2>&#128737; Der Sicherheitsbestand (eiserner Bestand)</h2>
+<div class="def-box">
+  <strong>Sicherheitsbestand</strong> = ein Mindestvorrat, der immer auf Lager bleiben soll. Er ist ein Puffer f&uuml;r unerwartet schlechte Situationen.
+</div>
+<p>Was kann schiefgehen?</p>
+<ul>
+  <li>&#9888; Der Lieferant kommt <strong>sp&auml;ter als geplant</strong> (Stau, Streik, Produktionsprobleme)</li>
+  <li>&#9888; Die Nachfrage ist <strong>pl&ouml;tzlich h&ouml;her</strong> als &uuml;blich (Sonderaktion, Hitze, Schulstart)</li>
+  <li>&#9888; Der Lieferant kann die Bestellung <strong>nicht vollst&auml;ndig erf&uuml;llen</strong></li>
+</ul>
+<div class="info-green">&#10003; Der Sicherheitsbestand stellt sicher, dass das Regal auch in diesen F&auml;llen nicht leer wird.</div>
+</div>
+
+<div class="card">
+<h2>&#9878; Regeln f&uuml;r den Sicherheitsbestand</h2>
+<div class="info-gold">
+  <strong>Nur im Notfall:</strong> Der Sicherheitsbestand ist f&uuml;r Ausnahmesituationen reserviert. Im Normalfall wird er nicht angetastet &ndash; der Verkauf l&auml;uft aus dem regul&auml;ren Bestand.
+</div>
+<p style="margin-top:.6rem;">Wie hoch sollte er sein? Das h&auml;ngt ab von:</p>
+<ul>
+  <li><strong>Zuverl&auml;ssigkeit des Lieferanten:</strong> Kommt er immer p&uuml;nktlich? Oder oft zu sp&auml;t?</li>
+  <li><strong>Schwankungen in der Nachfrage:</strong> Ist der Verbrauch gleichm&auml;&szlig;ig oder sehr unvorhersehbar?</li>
+  <li><strong>Verderblichkeit der Ware:</strong> Frische Ware kann nicht zu lange gelagert werden.</li>
+</ul>
+<div class="info-red">
+  <strong>Zu hoch:</strong> Unn&ouml;tig hohe Lagerkosten (Kapital gebunden, Platz, Versicherung).<br>
+  <strong>Zu niedrig:</strong> Bei Lieferverz&ouml;gerung ist das Regal leer &ndash; Umsatzverlust!
+</div>
+</div>
+
+<div class="card">
+<h2>&#128290; Beispiel: Sicherheitsbestand bestimmen</h2>
+<div class="bsp-box">
+  <strong>Situation:</strong> Ein B&auml;ckerei-Zubeh&ouml;rladen verkauft t&auml;glich 10 Packungen Backpulver. Der Lieferant hat in letzter Zeit &ouml;fter 1&ndash;2 Tage Versp&auml;tung gehabt.<br><br>
+  <strong>Sicherheitsbestand:</strong> 2 Tagesmengen = 2 &times; 10 = <strong>20 Packungen</strong><br>
+  <strong>Lieferzeit:</strong> 4 Tage<br><br>
+  <strong>Meldebestand</strong> = 10 &times; 4 + 20 = 40 + 20 = <strong>60 Packungen</strong><br><br>
+  <em>Bei 60 Packungen auf Lager wird bestellt. Die 20 Packungen Sicherheitsbestand decken eine m&ouml;gliche Versp&auml;tung von bis zu 2 Tagen ab.</em>
+</div>
+</div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>&#9997; 5 Kurzaufgaben &ndash; Sicherheitsbestand</h2>
+<div id="aufg-sicherheitsbestand"></div>
+</div>
+<div class="tab-nav">
+  <button class="btn-nav" data-goto="meldebestand">&larr; Meldebestand</button>
+  <button class="btn-nav primary" data-goto="rechnen">Weiter: Rechnen &rarr;</button>
+</div>
+</section>
+
+<!-- TAB 4: RECHNEN -->
+<section class="tab-panel" id="tab-rechnen">
+<div class="card">
+<h2>&#128290; Rechenaufgaben: Meldebestand &amp; Sicherheitsbestand</h2>
+<div class="info-gold">
+  <strong>Formel zur Erinnerung:</strong><br>
+  Meldebestand = Tagesverbrauch &times; Lieferzeit (Tage) + Sicherheitsbestand
+</div>
+<div style="margin-top:.6rem;" id="rechen-container"></div>
+</div>
+<div class="tab-nav">
+  <button class="btn-nav" data-goto="sicherheitsbestand">&larr; Sicherheitsbestand</button>
+  <button class="btn-nav primary" data-goto="quiz">Weiter: Quiz &rarr;</button>
+</div>
+</section>
+
+<!-- TAB 5: QUIZ -->
+<section class="tab-panel" id="tab-quiz">
+<div class="card">
+<h2>&#10003; Quiz &ndash; 10 Fragen zum Bestellpunktverfahren</h2>
+<div id="quiz-container"></div>
+</div>
+<div class="card" id="result-card" style="display:none;">
+<h2 style="text-align:center;">&#127942; Dein Ergebnis</h2>
+<div class="result-card">
+  <div class="result-score" id="res-score">&ndash;</div>
+  <div class="result-mss" id="res-mss">&ndash;</div>
+</div>
+<div class="mss-grid" id="mss-grid"></div>
+<p style="font-size:.8rem;color:#666;text-align:center;margin-bottom:.7rem;">Punkte nach MSS-System (Rheinland-Pfalz)</p>
+<div style="text-align:center;">
+  <button class="btn-pdf" id="btn-pdf">&#128438; Seite drucken / als PDF speichern</button>
+</div>
+</div>
+</section>
+
+</main>
+<script>
+(function(){
+"use strict";
+var AUFG={"grundlagen": [{"q": "Was ist das Ziel der Lagerhaltung im Einzelhandel?", "opts": ["Immer lieferf\u00e4hig sein und gleichzeitig die Lagerkosten niedrig halten", "M\u00f6glichst viel einlagern um immer lieferf\u00e4hig zu sein", "Lagerkosten komplett vermeiden durch t\u00e4gliche Anlieferung", "Den Lagerbestand m\u00f6glichst hoch halten f\u00fcr Sonderangebote was nicht stimmt"], "ok": 0, "ex": "Ziel: ausreichend Ware vorhalten (Lieferf\u00e4higkeit) und gleichzeitig nicht zu viel lagern (Kosten). Das ist der Grundkonflikt der Lagerhaltung."}, {"q": "Was sind typische Lagerkosten im Einzelhandel?", "opts": ["Einkaufspreis und Lieferantenrabatt", "Raumkosten, Kapitalzinsen, Versicherung und Schwund", "Personalkosten des Verk\u00e4ufers und Werbekosten", "Frachtkosten und Bearbeitungsgeb\u00fchren der Bestellung"], "ok": 1, "ex": "Lagerkosten = alle Kosten durch das Vorhalten von Waren: Raummiete, Zinsen f\u00fcr gebundenes Kapital, Versicherung, Schwund und Verderb."}, {"q": "Was passiert wenn ein Einzelh\u00e4ndler zu wenig auf Lager hat?", "opts": ["Er kann Kundenwunsch nicht erf\u00fcllen \u2013 Umsatz geht verloren", "Die Lagerkosten steigen stark an", "Der Lieferant erh\u00f6ht automatisch die Bestellmenge", "Die Bestellkosten sinken wegen kleinerer Bestellungen was nicht stimmt"], "ok": 0, "ex": "Zu wenig Lager = leeres Regal = Kunde kauft woanders. Umsatzverlust und Imageschaden sind die Folge. Deshalb braucht man einen Mindestbestand."}, {"q": "Was sind Bestellkosten?", "opts": ["Kosten die beim Lagern der Waren entstehen", "Kosten f\u00fcr die Lager\u00fcberwachung und Inventur und ist daher nicht korrekt", "Der Einkaufspreis der bestellten Ware", "Kosten die bei jeder Bestellung anfallen z.B. Bearbeitung und Porto"], "ok": 3, "ex": "Bestellkosten = Kosten je Bestellung: Bearbeitung, Telefon/E-Mail, Porto, Wareneingang pr\u00fcfen, Rechnungspr\u00fcfung. Sie fallen unabh\u00e4ngig von der Menge an."}, {"q": "Warum ist es nicht sinnvoll immer sehr gro\u00dfe Mengen zu bestellen?", "opts": ["Weil der Lieferant dann nicht mehr liefern kann und ist daher nicht korrekt", "Weil das Finanzamt gro\u00dfe Lagermengen besteuert", "Weil gro\u00dfe Mengen immer teurer im Einkauf sind", "Weil sehr gro\u00dfe Lagermengen hohe Lagerkosten verursachen"], "ok": 3, "ex": "Gro\u00dfe Bestellmengen \u2192 viel auf Lager \u2192 hohe Lagerkosten (Platz, Kapital, Versicherung). Die optimale Menge h\u00e4lt Lagerkosten und Bestellh\u00e4ufigkeit im Gleichgewicht."}], "meldebestand": [{"q": "Was ist der Meldebestand?", "opts": ["Der Bestand bei dem eine neue Bestellung ausgel\u00f6st werden muss", "Der maximale Lagerbestand nach einer Lieferung", "Der Mindestbestand der niemals unterschritten werden darf was nicht stimmt", "Die optimale Bestellmenge laut Lieferantenvertrag"], "ok": 0, "ex": "Meldebestand = Bestellpunkt: Wenn der Lagerbestand diesen Wert erreicht, wird sofort eine neue Bestellung ausgel\u00f6st \u2013 damit die Ware rechtzeitig vor dem Aufbrauchen eintrifft."}, {"q": "Welche Angaben braucht man um den Meldebestand zu berechnen?", "opts": ["Jahresbedarf und Lagerkosten je St\u00fcck", "Tagesverbrauch, Lieferzeit und Sicherheitsbestand", "Einkaufspreis, Verkaufspreis und Marge", "Jahresbedarf, Bestellkosten und Lagerkostensatz und ist daher nicht korrekt"], "ok": 1, "ex": "Meldebestand = Tagesverbrauch \u00d7 Lieferzeit + Sicherheitsbestand. Man braucht: Wie viel wird t\u00e4glich verkauft? Wie lange dauert die Lieferung? Welcher Puffer ist n\u00f6tig?"}, {"q": "Tagesverbrauch 20 St\u00fcck, Lieferzeit 3 Tage, kein Sicherheitsbestand. Meldebestand?", "opts": ["23 St\u00fcck", "20 St\u00fcck", "6 St\u00fcck", "60 St\u00fcck"], "ok": 3, "ex": "Meldebestand = 20 \u00d7 3 + 0 = 60 St\u00fcck. Bei einem Bestand von 60 St\u00fcck muss bestellt werden \u2013 dann reicht der Vorrat genau f\u00fcr die 3 Tage Lieferzeit."}, {"q": "Was passiert wenn man zu sp\u00e4t bestellt (nach Unterschreiten des Meldebestands)?", "opts": ["Die Ware geht aus bevor die Lieferung eintrifft \u2013 leeres Regal", "Die Lagerkosten steigen stark an", "Der Lieferant liefert automatisch schneller", "Der Sicherheitsbestand wird automatisch erh\u00f6ht und ist daher nicht korrekt"], "ok": 0, "ex": "Wer zu sp\u00e4t bestellt riskiert einen Lieferengpass: Die Ware ist weg, die Lieferung noch unterwegs. Das Regal ist leer \u2013 Umsatzverlust!"}, {"q": "Wie ver\u00e4ndert sich der Meldebestand wenn die Lieferzeit l\u00e4nger wird?", "opts": ["Der Meldebestand sinkt weil weniger Vorrat n\u00f6tig ist", "Der Meldebestand entf\u00e4llt bei l\u00e4ngeren Lieferzeiten", "Der Meldebestand bleibt gleich da er vom Tagesverbrauch abh\u00e4ngt was nicht stimmt", "Der Meldebestand steigt weil mehr Ware w\u00e4hrend der Wartezeit verbraucht wird"], "ok": 3, "ex": "L\u00e4ngere Lieferzeit \u2192 mehr Tage bis die Ware kommt \u2192 mehr Verbrauch w\u00e4hrend der Wartezeit \u2192 h\u00f6herer Meldebestand n\u00f6tig."}], "sicherheitsbestand": [{"q": "Wof\u00fcr dient der Sicherheitsbestand?", "opts": ["Als Puffer f\u00fcr Lieferverz\u00f6gerungen und unerwartet hohe Nachfrage", "Um zus\u00e4tzliche Gewinne durch \u00dcberst\u00e4nde zu erzielen", "Um den Meldebestand m\u00f6glichst niedrig zu halten", "Als Reserve f\u00fcr den Jahresabschluss und die Inventur was nicht stimmt"], "ok": 0, "ex": "Sicherheitsbestand = eiserner Bestand: Puffer f\u00fcr das Unerwartete. Lieferant ist versp\u00e4tet? Nachfrage pl\u00f6tzlich h\u00f6her? Der Sicherheitsbestand br\u00fcckt die L\u00fccke."}, {"q": "Wann darf der Sicherheitsbestand angetastet werden?", "opts": ["T\u00e4glich f\u00fcr den normalen Verkauf", "Nur bei Lieferverz\u00f6gerungen oder unerwartet hoher Nachfrage", "Immer wenn der Meldebestand erreicht wird", "Niemals \u2013 er darf unter keinen Umst\u00e4nden angetastet werden was nicht stimmt"], "ok": 1, "ex": "Der Sicherheitsbestand ist f\u00fcr Notf\u00e4lle reserviert: Lieferversp\u00e4tung, pl\u00f6tzlicher Ansturm, Lieferantenausfall. Im Normalfall l\u00e4uft der Verkauf aus dem regul\u00e4ren Bestand."}, {"q": "Was bestimmt die H\u00f6he des Sicherheitsbestands?", "opts": ["Er ist immer gleich dem Tagesverbrauch", "Er betr\u00e4gt immer genau 10 % des Jahresbedarfs und ist daher nicht korrekt", "Der Einkaufspreis und die Lagergr\u00f6\u00dfe", "Zuverl\u00e4ssigkeit des Lieferanten und Schwankungen im Verbrauch"], "ok": 3, "ex": "Sicherheitsbestand h\u00e4ngt ab von: Wie zuverl\u00e4ssig ist der Lieferant? Wie stark schwankt die Nachfrage? Je unsicherer, desto h\u00f6her der Puffer."}, {"q": "Tagesverbrauch 15 St., Lieferzeit 4 Tage, Sicherheitsbestand 30 St. Meldebestand?", "opts": ["45 St\u00fcck", "60 St\u00fcck", "90 St\u00fcck", "30 St\u00fcck"], "ok": 2, "ex": "Meldebestand = 15 \u00d7 4 + 30 = 60 + 30 = 90 St\u00fcck. Der Sicherheitsbestand wird addiert \u2013 er steckt sozusagen im Meldebestand drin."}, {"q": "Was ist der Nachteil eines sehr hohen Sicherheitsbestands?", "opts": ["Das Regal sieht zu voll aus und wirkt un\u00fcbersichtlich", "Er erh\u00f6ht die Bestellkosten durch h\u00e4ufigere Bestellungen", "Der Lieferant liefert dann seltener und in gr\u00f6\u00dferen Mengen was nicht stimmt", "Er verursacht zus\u00e4tzliche Lagerkosten durch mehr gebundenes Kapital"], "ok": 3, "ex": "Hoher Sicherheitsbestand = viel Ware dauerhaft auf Lager = h\u00f6here Lagerkosten (Kapital gebunden, Platz, Versicherung). Er muss sorgf\u00e4ltig kalkuliert werden."}]};
+var QUIZ=[{"id": "q1", "frage": "Was versteht man unter dem Meldebestand?", "opts": ["Der Lagerbestand bei dem eine neue Bestellung ausgel\u00f6st wird", "Die maximale Lagermenge nach einer Lieferung", "Der Mindestbestand der niemals unterschritten werden darf was nicht stimmt", "Die Menge die man pro Bestellung bestellt"], "correct": 0, "loes": "Meldebestand = Bestellpunkt: Bei diesem Bestand wird bestellt. Die Ware trifft dann rechtzeitig ein bevor der Vorrat aufgebraucht ist."}, {"id": "q2", "frage": "Tagesverbrauch 10 St., Lieferzeit 5 Tage, Sicherheitsbestand 20 St. Meldebestand?", "opts": ["50 St\u00fcck", "70 St\u00fcck", "30 St\u00fcck", "15 St\u00fcck"], "correct": 1, "loes": "Meldebestand = 10 \u00d7 5 + 20 = 50 + 20 = 70 St\u00fcck."}, {"id": "q3", "frage": "Wozu dient der Sicherheitsbestand?", "opts": ["Als Reserve bei Lieferverz\u00f6gerungen oder unerwartet hoher Nachfrage", "Um die Bestellkosten durch h\u00e4ufigere kleinere Bestellungen zu senken", "Um den Meldebestand auf null zu reduzieren und Lagerkosten zu sparen", "F\u00fcr den normalen t\u00e4glichen Verkauf wenn die Ware knapp wird"], "correct": 0, "loes": "Sicherheitsbestand = Puffer f\u00fcr das Unerwartete: Lieferant kommt sp\u00e4ter als geplant oder die Nachfrage ist pl\u00f6tzlich h\u00f6her als normal."}, {"id": "q4", "frage": "Was sind Lagerkosten?", "opts": ["Kosten die bei jeder Bestellung anfallen", "Der Einkaufspreis mal die bestellte Menge", "Frachtkosten und Lieferpauschalen des Lieferanten und ist daher nicht korrekt", "Raumkosten, Kapitalzinsen, Versicherung und Schwund"], "correct": 3, "loes": "Lagerkosten = alle Kosten durch das Vorhalten von Waren: Raummiete, gebundenes Kapital (Zinsen), Versicherung, Schwund und Verderb."}, {"id": "q5", "frage": "Was passiert mit dem Meldebestand wenn die Lieferzeit steigt?", "opts": ["Er sinkt weil der Lieferant bei l\u00e4ngerer Lieferzeit \u00f6fter anliefern muss", "Er steigt weil mehr Ware w\u00e4hrend der l\u00e4ngeren Wartezeit verbraucht wird", "Er bleibt gleich da nur der t\u00e4gliche Verbrauch f\u00fcr den Meldebestand z\u00e4hlt", "Er entf\u00e4llt bei sehr langen Lieferzeiten weil dann anders disponiert wird"], "correct": 1, "loes": "L\u00e4ngere Lieferzeit \u2192 mehr Tage Wartezeit \u2192 mehr Verbrauch in dieser Zeit \u2192 h\u00f6herer Meldebestand n\u00f6tig."}, {"id": "q6", "frage": "Ein Getr\u00e4nkemarkt verkauft t\u00e4glich 30 K\u00e4sten. Die Lieferzeit betr\u00e4gt 2 Tage, Sicherheitsbestand 15 K\u00e4sten. Meldebestand?", "opts": ["45 K\u00e4sten", "60 K\u00e4sten", "30 K\u00e4sten", "75 K\u00e4sten"], "correct": 3, "loes": "Meldebestand = 30 \u00d7 2 + 15 = 60 + 15 = 75 K\u00e4sten."}, {"id": "q7", "frage": "Wann darf der Sicherheitsbestand angetastet werden?", "opts": ["T\u00e4glich f\u00fcr den normalen Verkauf", "Immer wenn der Meldebestand unterschritten wird und ist daher nicht korrekt", "Bei Lieferverz\u00f6gerungen oder pl\u00f6tzlich hoher Nachfrage", "Nur beim Jahresabschluss f\u00fcr die Inventur"], "correct": 2, "loes": "Sicherheitsbestand ist f\u00fcr Notf\u00e4lle: Lieferversp\u00e4tung, Nachfragespitze, Lieferantenausfall. Im Normalfall wird aus dem regul\u00e4ren Bestand verkauft."}, {"id": "q8", "frage": "Was sind Bestellkosten?", "opts": ["Kosten f\u00fcr die Lagerung der Waren", "Der Einkaufspreis der bestellten Ware", "Kosten f\u00fcr den Transport vom Lager ins Regal und ist daher nicht korrekt", "Kosten die bei jeder Bestellung anfallen z.B. Bearbeitung und Porto"], "correct": 3, "loes": "Bestellkosten = Kosten je Bestellung: Bearbeitung, Porto, Wareneingang pr\u00fcfen, Rechnungspr\u00fcfung. Sie fallen unabh\u00e4ngig von der Bestellmenge an."}, {"id": "q9", "frage": "Was ist der Nachteil eines zu niedrigen Sicherheitsbestands?", "opts": ["Bei Lieferverz\u00f6gerung ist das Regal leer \u2013 Umsatzverlust", "Die Lagerkosten steigen stark an", "Der Lieferant erh\u00f6ht die Preise automatisch und ist daher nicht korrekt", "Die Bestellkosten verdoppeln sich"], "correct": 0, "loes": "Zu niedriger Sicherheitsbestand: Kommt der Lieferant zu sp\u00e4t, geht die Ware aus. Leeres Regal = Kunden kaufen woanders = Umsatzverlust."}, {"id": "q10", "frage": "Welche Formel gilt f\u00fcr den Meldebestand?", "opts": ["Jahresbedarf geteilt durch Anzahl Bestellungen", "Lagerkosten mal Bestellkosten geteilt durch Tagesverbrauch", "Tagesverbrauch mal Lieferzeit plus Sicherheitsbestand", "Einkaufspreis mal Tagesverbrauch mal Lieferzeit"], "correct": 2, "loes": "Meldebestand = Tagesverbrauch \u00d7 Lieferzeit (Tage) + Sicherheitsbestand. Diese Formel musst du sicher beherrschen!"}];
+var RECHEN=[{"id": "r1", "titel": "Getr\u00e4nkemarkt", "kontext": "Ein Getr\u00e4nkemarkt verkauft t\u00e4glich durchschnittlich 25 K\u00e4sten Wasser. Die Lieferzeit betr\u00e4gt 3 Tage. Als Sicherheitsbestand werden 2 Tagesmengen gehalten.", "aufgaben": [{"frage": "Wie hoch ist der Sicherheitsbestand?", "loesung": "2 Tagesmengen \u00d7 25 = 50 K\u00e4sten", "wert": 50, "tol": 0, "einheit": "K\u00e4sten"}, {"frage": "Wie hoch ist der Meldebestand?", "loesung": "25 \u00d7 3 + 50 = 75 + 50 = 125 K\u00e4sten", "wert": 125, "tol": 0, "einheit": "K\u00e4sten"}]}, {"id": "r2", "titel": "Schreibwarenladen", "kontext": "Ein Schreibwarenladen verkauft t\u00e4glich 8 Packungen Kopierpapier. Der Lieferant braucht 4 Tage. Der Inhaber m\u00f6chte einen Sicherheitsbestand von 3 Tagesmengen halten.", "aufgaben": [{"frage": "Wie hoch ist der Sicherheitsbestand?", "loesung": "3 \u00d7 8 = 24 Packungen", "wert": 24, "tol": 0, "einheit": "Packungen"}, {"frage": "Berechne den Meldebestand.", "loesung": "8 \u00d7 4 + 24 = 32 + 24 = 56 Packungen", "wert": 56, "tol": 0, "einheit": "Packungen"}, {"frage": "Der Lieferant verz\u00f6gert sich um 1 Tag (Lieferzeit jetzt 5 Tage). Neuer Meldebestand?", "loesung": "8 \u00d7 5 + 24 = 40 + 24 = 64 Packungen", "wert": 64, "tol": 0, "einheit": "Packungen"}]}, {"id": "r3", "titel": "Bekleidungsgesch\u00e4ft", "kontext": "Ein Modegesch\u00e4ft verkauft t\u00e4glich im Schnitt 5 Jeans. Die Lieferzeit betr\u00e4gt 6 Tage. Als eiserner Bestand sollen 15 St\u00fcck gehalten werden.", "aufgaben": [{"frage": "Berechne den Meldebestand.", "loesung": "5 \u00d7 6 + 15 = 30 + 15 = 45 St\u00fcck", "wert": 45, "tol": 0, "einheit": "St\u00fcck"}, {"frage": "Wie viele St\u00fcck werden w\u00e4hrend der Lieferzeit verkauft (ohne Sicherheitsbestand)?", "loesung": "5 \u00d7 6 = 30 St\u00fcck", "wert": 30, "tol": 0, "einheit": "St\u00fcck"}]}];
+var TOTAL=QUIZ.length;
+var gAnswered=0;
+
+function showTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.remove('active');});
+  var p=document.getElementById('tab-'+id);if(p)p.classList.add('active');
+  var b=document.querySelector('[data-tab="'+id+'"]');if(b)b.classList.add('active');
+  setTimeout(function(){window.scrollTo({top:0,behavior:'instant'});},0);
+  buildAufgaben(id);
+}
+function addScore(){
+  gAnswered=Math.min(gAnswered+1,TOTAL);
+  var pct=Math.round(gAnswered/TOTAL*100);
+  var fill=document.getElementById('pb-fill');
+  var lbl=document.getElementById('pb-pct');
+  if(fill)fill.style.width=pct+'%';
+  if(lbl)lbl.textContent=gAnswered+' / '+TOTAL;
+}
+document.querySelectorAll('nav.tabs button').forEach(function(btn){
+  btn.addEventListener('click',function(){showTab(this.getAttribute('data-tab'));});
+});
+document.querySelectorAll('[data-goto]').forEach(function(btn){
+  btn.addEventListener('click',function(){showTab(this.getAttribute('data-goto'));});
+});
+
+function buildAufgaben(tabId){
+  var cont=document.getElementById('aufg-'+tabId);
+  if(!cont||cont.children.length>0)return;
+  var qs=AUFG[tabId];if(!qs)return;
+  qs.forEach(function(q,qi){
+    var block=document.createElement('div');block.className='aufg-block';
+    var nr=document.createElement('div');nr.className='aufg-nr';
+    nr.textContent='Aufgabe '+(qi+1)+' von '+qs.length;
+    var frage=document.createElement('div');frage.className='aufg-frage';frage.textContent=q.q;
+    var opts=document.createElement('div');opts.className='aufg-opts';
+    var fb=document.createElement('div');fb.className='aufg-fb';
+    q.opts.forEach(function(opt,oi){
+      var btn=document.createElement('button');btn.className='aufg-btn';btn.textContent=opt;
+      btn.addEventListener('click',function(){
+        opts.querySelectorAll('.aufg-btn').forEach(function(b){b.disabled=true;});
+        var ok=(oi===q.ok);
+        btn.classList.add(ok?'correct':'wrong');
+        if(!ok)opts.querySelectorAll('.aufg-btn')[q.ok].classList.add('correct');
+        fb.textContent=(ok?'\u2713 Richtig! ':'\u2717 Nicht ganz. ')+q.ex;
+        fb.className='aufg-fb show '+(ok?'correct':'wrong');
+      });
+      opts.appendChild(btn);
+    });
+    block.appendChild(nr);block.appendChild(frage);block.appendChild(opts);block.appendChild(fb);
+    cont.appendChild(block);
+  });
+}
+
+function buildRechen(){
+  var cont=document.getElementById('rechen-container');if(!cont)return;
+  RECHEN.forEach(function(fall){
+    var block=document.createElement('div');block.className='rechen-block';
+    var title=document.createElement('div');title.className='rechen-title';title.textContent=fall.titel;
+    var ctx=document.createElement('p');ctx.className='rechen-kontext';ctx.textContent=fall.kontext;
+    block.appendChild(title);block.appendChild(ctx);
+    fall.aufgaben.forEach(function(auf,i){
+      var row=document.createElement('div');row.className='rechen-row';
+      var frage=document.createElement('div');frage.className='rechen-frage';
+      frage.textContent=(i+1)+'. '+auf.frage;
+      var inp=document.createElement('input');
+      inp.type='text';inp.className='rechen-inp';inp.placeholder='Ergebnis...';
+      var btn=document.createElement('button');btn.className='rechen-check';btn.textContent='Pr\u00fcfen';
+      var unit=document.createElement('span');unit.className='rechen-unit';unit.textContent=' '+auf.einheit;
+      var fb=document.createElement('div');fb.className='rechen-fb';
+      btn.addEventListener('click',function(){
+        var val=inp.value.replace(/\./g,'').replace(',','.');
+        var num=parseFloat(val);
+        var ok=!isNaN(num)&&Math.abs(num-auf.wert)<=auf.tol;
+        inp.className='rechen-inp '+(ok?'ok':'nok');
+        fb.textContent=ok?('\u2713 Richtig! '+auf.loesung):('\u2717 L\u00f6sung: '+auf.loesung);
+        fb.className='rechen-fb show '+(ok?'ok':'nok');
+      });
+      row.appendChild(frage);row.appendChild(inp);row.appendChild(unit);row.appendChild(btn);row.appendChild(fb);
+      block.appendChild(row);
+    });
+    cont.appendChild(block);
+  });
+}
+
+var quizAnswered=0;var quizCorrect=0;
+function buildQuiz(){
+  var cont=document.getElementById('quiz-container');if(!cont)return;
+  QUIZ.forEach(function(q,idx){
+    var block=document.createElement('div');block.className='quiz-block';
+    var nr=document.createElement('div');nr.className='quiz-nr';
+    nr.textContent='Frage '+(idx+1)+' von '+QUIZ.length;
+    var frage=document.createElement('div');frage.className='quiz-frage';frage.textContent=q.frage;
+    var optsDiv=document.createElement('div');optsDiv.className='mc-opts';
+    var fb=document.createElement('div');fb.className='fb-box';
+    block.appendChild(nr);block.appendChild(frage);block.appendChild(optsDiv);block.appendChild(fb);
+    cont.appendChild(block);
+    q.opts.forEach(function(opt,oi){
+      var btn=document.createElement('button');btn.className='mc-btn';btn.textContent=opt;
+      btn.addEventListener('click',function(){
+        block.querySelectorAll('.mc-btn').forEach(function(b){b.disabled=true;});
+        var ok=(oi===q.correct);
+        btn.classList.add(ok?'correct':'wrong');
+        if(!ok)optsDiv.querySelectorAll('.mc-btn')[q.correct].classList.add('correct');
+        fb.textContent=ok?q.loes:('Nicht ganz. '+q.loes);
+        fb.className='fb-box show '+(ok?'correct':'wrong');
+        quizAnswered++;if(ok)quizCorrect++;addScore();
+        if(quizAnswered===QUIZ.length)setTimeout(showResult,700);
+      });
+      optsDiv.appendChild(btn);
+    });
+  });
+}
+function calcMSS(c,t){var p=c/t*100;if(p>=95)return 15;if(p>=90)return 14;if(p>=85)return 13;if(p>=80)return 12;if(p>=75)return 11;if(p>=70)return 10;if(p>=65)return 9;if(p>=60)return 8;if(p>=55)return 7;if(p>=50)return 6;if(p>=45)return 5;if(p>=40)return 4;if(p>=34)return 3;if(p>=27)return 2;if(p>=20)return 1;return 0;}
+function showResult(){
+  var card=document.getElementById('result-card');if(card)card.style.display='block';
+  var pct=Math.round(quizCorrect/QUIZ.length*100);var mss=calcMSS(quizCorrect,QUIZ.length);
+  var sc=document.getElementById('res-score');if(sc)sc.textContent=quizCorrect+' / '+QUIZ.length+' richtig ('+pct+' %)';
+  var ms=document.getElementById('res-mss');if(ms)ms.textContent='MSS-Punkte: '+mss;
+  var grid=document.getElementById('mss-grid');
+  if(grid){for(var i=15;i>=0;i--){var cell=document.createElement('div');cell.className='mss-cell'+(i===mss?' active':'');cell.textContent=i+' Pkt.';grid.appendChild(cell);}}
+  var qtab=document.querySelector('[data-tab="quiz"]');if(qtab)qtab.classList.add('done');
+  var _nav=document.querySelector('nav.tabs');var _nh=_nav?_nav.offsetHeight:40;
+  var _r=card.getBoundingClientRect();
+  window.scrollTo({top:window.pageYOffset+_r.top-_nh-8,behavior:'smooth'});
+}
+document.getElementById('btn-pdf').addEventListener('click',function(){window.print();});
+document.addEventListener('DOMContentLoaded',function(){
+  buildRechen();buildQuiz();buildAufgaben('grundlagen');
+});
+})();
+</script>
+</body>
+</html>

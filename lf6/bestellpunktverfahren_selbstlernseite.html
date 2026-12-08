@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Das Bestellpunktverfahren &ndash; Selbstlernseite</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--ink:#1a1a2e;--bg:#f5f0e8;--light:#faf7f2;--teal:#2d6e7e;--teal-l:#e4f0f3;
+--gold:#b8860b;--gold-l:#fdf6dc;--red:#c84b31;--red-l:#fdecea;--green:#2e7d32;--green-l:#e8f5e9;
+--border:#d4c8a8;--shadow:0 2px 8px rgba(26,26,46,.1);--r:6px;}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.7;}
+header{background:var(--ink);color:#fff;padding:1.7rem 1.5rem 1.4rem;text-align:center;}
+header .bc{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;margin-bottom:.4rem;}
+header h1{font-size:1.7rem;font-weight:normal;margin-bottom:.3rem;}
+header .desc{font-family:'Trebuchet MS',sans-serif;font-size:.83rem;color:#b0c0d8;max-width:640px;margin:0 auto;}
+.ps{background:#0d1124;padding:.5rem 1.5rem;display:flex;align-items:center;gap:.8rem;}
+.ps .lbl{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;white-space:nowrap;}
+.pb{flex:1;background:#2a3050;border-radius:99px;height:5px;}
+.pb-fill{height:100%;background:var(--teal);border-radius:99px;width:0;transition:width .4s;}
+.pb-pct{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;min-width:3.4rem;text-align:right;}
+nav.tabs{background:#fff;border-bottom:2px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:50;}
+nav.tabs::-webkit-scrollbar{display:none;}
+nav.tabs button{flex:0 0 auto;background:none;border:none;padding:.62rem .85rem;font-family:'Trebuchet MS',sans-serif;font-size:.76rem;font-weight:600;color:#666;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+nav.tabs button.active,nav.tabs button:hover{color:var(--teal);border-bottom-color:var(--teal);}
+nav.tabs button.done::after{content:' \2713';color:var(--green);font-size:.7rem;}
+main{max-width:900px;margin:0 auto;padding:1.4rem 1rem 3rem;}
+.tab-panel{display:none;scroll-margin-top:50px;}.tab-panel.active{display:block;}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1.4rem;margin-bottom:1rem;box-shadow:var(--shadow);scroll-margin-top:50px;}
+.card h2{font-size:1.02rem;color:var(--teal);margin-bottom:.6rem;}
+.card p,.card li{font-size:.92rem;line-height:1.72;margin-bottom:.3rem;}
+.card ul{padding-left:1.2rem;margin:.3rem 0;}
+.def-box{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:.75rem 1rem;margin:.6rem 0;font-size:.92rem;}
+.info-gold{background:var(--gold-l);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.info-teal{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.info-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0;}
+.gbox{border-radius:var(--r);padding:.85rem 1rem;border:2px solid;}
+.gbox .gt{font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:.3rem;}
+.gbox p{font-size:.86rem;margin:0;}
+table.t{width:100%;border-collapse:collapse;font-size:.86rem;margin:.6rem 0;}
+table.t th{background:var(--ink);color:#fff;font-family:'Trebuchet MS',sans-serif;font-size:.78rem;padding:.45rem .6rem;text-align:left;}
+table.t td{padding:.45rem .6rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;overflow-wrap:break-word;}
+table.t tr:nth-child(even) td{background:var(--light);}
+.formel{background:var(--ink);color:#e8f0fe;border-radius:var(--r);padding:.75rem 1rem;margin:.6rem 0;text-align:center;font-size:.92rem;}
+.formel .ft{font-family:'Trebuchet MS',sans-serif;font-size:.7rem;color:#8ca0be;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;}
+.formelbox{background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.7rem 1rem;margin-bottom:.8rem;font-family:'Trebuchet MS',sans-serif;font-size:.87rem;line-height:1.8;}
+.schritte{display:flex;flex-direction:column;gap:.45rem;margin-top:.5rem;}
+.schritt{display:flex;gap:.7rem;align-items:flex-start;background:var(--light);border:1px solid var(--border);border-radius:var(--r);padding:.6rem .8rem;font-size:.89rem;}
+.sn{background:var(--teal);color:#fff;width:1.55rem;height:1.55rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:.8rem;flex-shrink:0;}
+/* Simulation */
+#sim-svg{width:100%;max-width:830px;display:block;margin:.4rem auto .2rem;}
+.legende{display:flex;gap:.9rem;flex-wrap:wrap;justify-content:center;font-family:'Trebuchet MS',sans-serif;font-size:.76rem;color:#555;margin-bottom:.6rem;}
+.legende span{display:flex;align-items:center;gap:.3rem;}
+.legende i{width:.85rem;height:.28rem;border-radius:2px;display:inline-block;}
+.regler{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.1rem;margin:.7rem 0;}
+.rg label{display:block;font-family:'Trebuchet MS',sans-serif;font-size:.8rem;color:#444;margin-bottom:.15rem;}
+.rv{font-weight:700;color:var(--teal);font-size:.92rem;}
+.rg input[type=range]{width:100%;accent-color:var(--teal);height:1.4rem;}
+.ergebnis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin:.7rem 0 .4rem;}
+.eg{background:var(--teal-l);border:1.5px solid var(--teal);border-radius:var(--r);padding:.5rem .7rem;text-align:center;}
+.el{display:block;font-family:'Trebuchet MS',sans-serif;font-size:.72rem;color:#4a7d8c;}
+.ew{display:block;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:1rem;color:var(--teal);}
+.rechenweg{background:var(--ink);color:#e8f0fe;border-radius:var(--r);padding:.55rem .9rem;text-align:center;font-family:'Trebuchet MS',sans-serif;font-size:.85rem;}
+.sim-warn{background:var(--red-l);border:2px solid var(--red);border-radius:var(--r);padding:.7rem .9rem;margin-top:.6rem;font-size:.87rem;line-height:1.6;color:#8c2f1c;}
+.prst{font-family:'Trebuchet MS',sans-serif;font-size:.77rem;font-weight:700;background:#fff;border:1.5px solid var(--gold);color:var(--gold);border-radius:4px;padding:.32rem .7rem;cursor:pointer;}
+.prst:hover{background:var(--gold);color:#fff;}
+.check-btn{font-family:'Trebuchet MS',sans-serif;font-size:.8rem;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:4px;padding:.35rem .8rem;cursor:pointer;}
+.check-btn.grau{background:#777;}.check-btn.grau:hover{background:#5f5f5f;}
+.beob{display:flex;flex-direction:column;gap:.4rem;}
+.bo{background:var(--light);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;padding:.5rem .8rem;font-size:.88rem;line-height:1.6;}
+/* Glossar */
+.gl{border-bottom:1.5px dotted var(--teal);cursor:help;color:inherit;}
+.gl::after{content:'?';font-family:'Trebuchet MS',sans-serif;font-size:.62em;font-weight:700;color:#fff;background:var(--teal);border-radius:50%;width:1.05em;height:1.05em;display:inline-flex;align-items:center;justify-content:center;vertical-align:super;margin-left:.15em;line-height:1;}
+.gl.aktiv{background:var(--gold-l);border-bottom-color:var(--gold);}
+.gl.aktiv::after{background:var(--gold);}
+.gl-tip{position:absolute;display:none;z-index:200;background:#fff;border:2px solid var(--teal);border-radius:var(--r);padding:.7rem .85rem .75rem;box-shadow:0 4px 16px rgba(26,26,46,.22);font-family:Georgia,serif;}
+.gl-tip strong{display:block;font-family:'Trebuchet MS',sans-serif;font-size:.85rem;color:var(--teal);margin-bottom:.3rem;padding-right:1.2rem;}
+.gl-tip p{font-size:.85rem;line-height:1.6;margin:0;color:var(--ink);}
+.gl-tip .gl-x{position:absolute;top:.35rem;right:.45rem;width:1.15rem;height:1.15rem;border:1px solid var(--teal);border-radius:3px;color:var(--teal);font-family:'Trebuchet MS',sans-serif;font-size:.72rem;line-height:1.05rem;text-align:center;cursor:pointer;}
+/* Aufgaben */
+.rechen-block{background:var(--light);border:1.5px solid var(--teal);border-radius:var(--r);padding:.95rem 1.1rem;margin-bottom:.85rem;}
+.rechen-title{font-family:'Trebuchet MS',sans-serif;font-size:.9rem;font-weight:700;color:var(--teal);margin-bottom:.3rem;}
+.rechen-kontext{font-size:.88rem;line-height:1.62;margin-bottom:.6rem;color:#333;overflow-wrap:break-word;}
+.rechen-row{margin-bottom:.6rem;}
+.rechen-frage{font-size:.88rem;font-weight:600;margin-bottom:.3rem;overflow-wrap:break-word;}
+.rechen-inline{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;}
+.rechen-inp{border:1.5px solid var(--border);border-radius:4px;padding:.3rem .5rem;font-size:.88rem;width:125px;font-family:Georgia,serif;text-align:right;}
+.rechen-inp.ok{border-color:var(--green);background:var(--green-l);}
+.rechen-inp.nok{border-color:var(--red);background:var(--red-l);}
+.rechen-unit{font-size:.83rem;color:#666;min-width:1.2rem;}
+.rechen-check{font-family:'Trebuchet MS',sans-serif;font-size:.78rem;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:4px;padding:.32rem .78rem;cursor:pointer;}
+.rechen-check:hover{background:#235a68;}
+.rechen-fb{font-size:.83rem;margin-top:.3rem;padding:.38rem .65rem;border-radius:4px;line-height:1.5;display:none;overflow-wrap:break-word;}
+.rechen-fb.show{display:block;}
+.rechen-fb.ok{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.rechen-fb.nok{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+.zu-block,.aufg-block{background:var(--light);border:1px solid var(--border);border-radius:var(--r);padding:.75rem .95rem;margin-bottom:.5rem;scroll-margin-top:50px;}
+.zu-nr,.aufg-nr{font-family:'Trebuchet MS',sans-serif;font-size:.72rem;font-weight:700;color:var(--teal);margin-bottom:.22rem;}
+.zu-text{font-size:.91rem;margin-bottom:.45rem;line-height:1.6;overflow-wrap:break-word;}
+.zu-sel{background:#fff;border:1.5px solid var(--border);border-radius:4px;padding:.32rem .55rem;font-size:.87rem;width:100%;max-width:300px;}
+.zu-sel.ok{border-color:var(--green);background:var(--green-l);}
+.zu-sel.nok{border-color:var(--red);background:var(--red-l);}
+.zu-fb{font-size:.84rem;margin-top:.35rem;line-height:1.55;display:none;padding:.42rem .7rem;border-radius:4px;overflow-wrap:break-word;}
+.zu-fb.show{display:block;}
+.zu-fb.ok{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.zu-fb.nok{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+.aufg-frage{font-size:.91rem;margin-bottom:.45rem;line-height:1.6;overflow-wrap:break-word;hyphens:auto;font-weight:600;}
+.aufg-opts{display:flex;flex-direction:column;gap:.28rem;}
+.aufg-btn{width:100%;white-space:normal;overflow-wrap:break-word;hyphens:auto;background:#fff;border:1.5px solid var(--border);border-radius:4px;padding:.5rem .8rem;font-size:.87rem;font-family:Georgia,serif;text-align:left;cursor:pointer;line-height:1.5;}
+.aufg-btn:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);}
+.aufg-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:600;}
+.aufg-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.aufg-btn:disabled{cursor:default;opacity:.92;}
+.aufg-fb{margin-top:.45rem;padding:.45rem .75rem;border-radius:4px;font-size:.85rem;line-height:1.6;display:none;overflow-wrap:break-word;}
+.aufg-fb.show{display:block;}
+.aufg-fb.correct{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.aufg-fb.wrong{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+.quiz-block{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--shadow);scroll-margin-top:50px;}
+.quiz-nr{font-family:'Trebuchet MS',sans-serif;font-size:.74rem;color:var(--teal);font-weight:700;margin-bottom:.25rem;}
+.quiz-frage{font-size:.94rem;font-weight:600;margin-bottom:.65rem;line-height:1.6;overflow-wrap:break-word;hyphens:auto;}
+.mc-opts{display:flex;flex-direction:column;gap:.3rem;}
+.mc-btn{width:100%;white-space:normal;overflow-wrap:break-word;hyphens:auto;background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.5rem .82rem;font-size:.88rem;font-family:Georgia,serif;text-align:left;cursor:pointer;line-height:1.5;}
+.mc-btn:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);}
+.mc-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:600;}
+.mc-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.mc-btn:disabled{cursor:default;opacity:.92;}
+.fb-box{margin-top:.5rem;padding:.55rem .82rem;border-radius:var(--r);font-size:.85rem;line-height:1.6;display:none;overflow-wrap:break-word;}
+.fb-box.show{display:block;}
+.fb-box.correct{background:var(--green-l);border-left:4px solid var(--green);color:#1b5e20;}
+.fb-box.wrong{background:var(--red-l);border-left:4px solid var(--red);color:#b71c1c;}
+.result-card{background:#fff;border:2px solid var(--teal);border-radius:var(--r);padding:1.4rem;text-align:center;}
+.result-score{font-size:1.32rem;color:#555;font-family:'Trebuchet MS',sans-serif;}
+.result-note{font-size:2.3rem;font-weight:700;color:var(--teal);margin:.3rem 0;}
+.tab-nav{display:flex;justify-content:space-between;margin-top:1.3rem;border-top:1px solid var(--border);padding-top:.85rem;gap:.5rem;}
+.btn-nav{font-family:'Trebuchet MS',sans-serif;font-size:.79rem;font-weight:700;padding:.42rem .85rem;border-radius:4px;border:1.5px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer;}
+.btn-nav:hover{background:var(--teal);color:#fff;}
+.btn-nav.primary{background:var(--teal);color:#fff;}
+@media print{nav.tabs,.ps,.tab-nav,.regler{display:none!important;}.tab-panel{display:block!important;}
+.gl::after{display:none;}.gl-tip{display:none!important;}
+.card{box-shadow:none!important;break-inside:avoid;}body{background:#fff!important;}@page{margin:1.5cm;}}
+@media(max-width:600px){.grid2,.regler{grid-template-columns:1fr;}header h1{font-size:1.33rem;}
+main{padding:1rem .7rem 2.5rem;}.aufg-btn,.mc-btn{font-size:.86rem;padding:.5rem .65rem;}}
+.bgbar{display:flex;align-items:center;gap:.7rem;background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.5rem .8rem;margin-bottom:.8rem;}
+.bgbar .bgl{font-family:'Trebuchet MS',sans-serif;font-size:.76rem;color:#666;white-space:nowrap;}
+.bgtrack{flex:1;background:#e8e0cc;border-radius:99px;height:6px;}
+.bgfill{height:100%;background:var(--teal);border-radius:99px;width:0;transition:width .35s;}
+.bgpct{font-family:'Trebuchet MS',sans-serif;font-size:.76rem;font-weight:700;color:var(--teal);min-width:3.4rem;text-align:right;}
+</style>
+</head>
+<body>
+<header>
+<div class="bc">Einzelhandel &rsaquo; Beschaffung von Waren &rsaquo; Lernfeld Warenbeschaffung</div>
+<h1>Das Bestellpunktverfahren</h1>
+<p class="desc">Mindestbestand &bull; Meldebestand &bull; H&ouml;chstbestand &bull; mit Simulation zum Ausprobieren und Rechenaufgaben</p>
+</header>
+<div class="ps"><span class="lbl">Quiz-Fortschritt:</span>
+<div class="pb"><div class="pb-fill" id="pb-fill"></div></div>
+<span class="pb-pct" id="pb-pct">0 / 12</span></div>
+<nav class="tabs">
+<button class="active" data-tab="grundlagen">1 &ndash; Grundlagen</button>
+<button data-tab="bestaende">2 &ndash; Die Best&auml;nde</button>
+<button data-tab="simulation">3 &ndash; Simulation</button>
+<button data-tab="verfahren">4 &ndash; Die Verfahren</button>
+<button data-tab="rechnen">5 &ndash; Rechnen</button>
+<button data-tab="kennzahlen">6 &ndash; Kennzahlen</button>
+<button data-tab="zuordnung">7 &ndash; Zuordnung</button>
+<button data-tab="begriffe">8 &ndash; Fachbegriffe</button><button data-tab="quiz">9 &ndash; Quiz</button>
+</nav>
+<main>
+
+<section class="tab-panel active" id="tab-grundlagen">
+<div class="card">
+<h2>Warum ein Lager?</h2>
+<p>Der Lieferant bringt die Ware in gro&szlig;en Mengen &ndash; verkauft wird sie aber Tag f&uuml;r Tag in kleinen St&uuml;ckzahlen. Das Lager gleicht diesen Unterschied aus.</p>
+<div class="def-box">Aufgabe der <span class="gl" data-gl="beschaffung">Beschaffung</span> ist es, die <strong>richtige Ware</strong> in der <strong>richtigen Menge</strong> und <strong>Qualit&auml;t</strong> zum <strong>richtigen Zeitpunkt</strong> bereitzustellen &ndash; und das zu m&ouml;glichst geringen Kosten.</div>
+</div>
+
+<div class="card">
+<h2>Der Zielkonflikt der Lagerhaltung</h2>
+<p>Zwei Ziele ziehen in entgegengesetzte Richtungen. Genau das macht die Sache anspruchsvoll:</p>
+<div class="grid2">
+<div class="gbox" style="border-color:var(--green);background:var(--green-l);">
+<div class="gt" style="color:var(--green);">Lager zu gro&szlig;</div>
+<p style="font-size:.87rem;">Die <span class="gl" data-gl="lieferbereit">Lieferbereitschaft</span> ist hoch, aber:</p>
+<ul style="font-size:.85rem;padding-left:1.1rem;margin-top:.3rem;">
+<li>hohe <span class="gl" data-gl="kapitalbindung">Kapitalbindung</span></li>
+<li>Kosten f&uuml;r Fl&auml;che, Personal, Versicherung</li>
+<li>Risiko von Verderb und Veralterung</li>
+<li>Gefahr von Schwund und Diebstahl</li></ul></div>
+<div class="gbox" style="border-color:var(--red);background:var(--red-l);">
+<div class="gt" style="color:var(--red);">Lager zu klein</div>
+<p style="font-size:.87rem;">Die Kosten sind niedrig, aber:</p>
+<ul style="font-size:.85rem;padding-left:1.1rem;margin-top:.3rem;">
+<li><span class="gl" data-gl="fehlmenge">Fehlmengen</span> und Umsatzverluste</li>
+<li>ung&uuml;nstige kleine Bestellmengen</li>
+<li>h&auml;ufigere Bestellvorg&auml;nge</li>
+<li>Kunden wandern zur Konkurrenz ab</li></ul></div>
+</div>
+<div class="info-gold">Der <span class="gl" data-gl="zielkonflikt">Zielkonflikt</span> l&auml;sst sich nicht aufl&ouml;sen, nur ausbalancieren. Die Bestandsgrenzen &ndash; Mindest-, Melde- und H&ouml;chstbestand &ndash; sind genau dieser Kompromiss.</div>
+</div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>Kurzaufgaben &ndash; Grundlagen</h2>
+<div id="aufg-grundlagen"></div></div>
+<div class="tab-nav"><span></span><button class="btn-nav primary" data-goto="bestaende">Weiter: Die Best&auml;nde &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-bestaende">
+<div class="card">
+<h2>Die drei Bestandsgrenzen</h2>
+<table class="t">
+<thead><tr><th>Bestand</th><th>Bedeutung</th><th>Formel</th></tr></thead>
+<tbody>
+<tr><td><strong style="color:#c84b31;">Mindestbestand</strong><br><span style="font-size:.79rem;color:#666;"><span class="gl" data-gl="eisern">eiserner Bestand</span></span></td>
+<td>Die Reserve, die Lieferverz&#246;gerungen und <span class="gl" data-gl="absatzspitze">Absatzspitzen</span> abf&#228;ngt. Wird im Normalfall nicht angetastet.</td>
+<td>wird vom Betrieb <em>festgelegt</em></td></tr>
+<tr><td><strong style="color:#b8860b;">Meldebestand</strong><br><span style="font-size:.79rem;color:#666;">Bestellpunkt</span></td>
+<td>Bei diesem Bestand muss bestellt werden, damit die Ware eintrifft, bevor der Mindestbestand angegriffen wird.</td>
+<td>(<span class="gl" data-gl="tagesverbrauch">Tagesverbrauch</span> &times; <span class="gl" data-gl="lieferzeit">Lieferzeit</span>) + Mindestbestand</td></tr>
+<tr><td><strong style="color:#2e7d32;">H&ouml;chstbestand</strong></td>
+<td>Der h&ouml;chste Bestand, der nach dem Eintreffen der Lieferung erreicht wird.</td>
+<td>Mindestbestand + Bestellmenge</td></tr>
+</tbody></table>
+</div>
+
+<div class="card">
+<h2>Die Formeln</h2>
+<div class="formel"><div class="ft">Meldebestand (Bestellpunkt)</div>
+(Tagesverbrauch &times; Lieferzeit) + Mindestbestand</div>
+<div class="formel"><div class="ft">H&ouml;chstbestand</div>
+Mindestbestand + Bestellmenge</div>
+<div class="formel"><div class="ft">Bestellmenge</div>
+H&ouml;chstbestand &minus; Mindestbestand</div>
+<div class="info-teal"><strong>So merkst du dir den Meldebestand:</strong> Er besteht aus <em>zwei Teilen</em>. Der erste Teil (Tagesverbrauch &times; Lieferzeit) deckt genau das, was w&auml;hrend des Wartens auf die Lieferung noch verkauft wird. Der zweite Teil sorgt daf&uuml;r, dass die Reserve dabei unangetastet bleibt.</div>
+</div>
+
+<div class="card">
+<h2>Beispiel Schritt f&uuml;r Schritt</h2>
+<p style="font-size:.9rem;">Ein Getr&auml;nkemarkt verkauft t&auml;glich <strong>30 Kisten</strong> eines Mineralwassers. Der Lieferant braucht <strong>4 Tage</strong>. Als Mindestbestand sind <strong>50 Kisten</strong> festgelegt, bestellt werden jeweils <strong>400 Kisten</strong>.</p>
+<div class="schritte">
+<div class="schritt"><span class="sn">1</span><div><strong>Verbrauch w&auml;hrend der Lieferzeit</strong><br>30 Kisten &times; 4 Tage = <strong>120 Kisten</strong></div></div>
+<div class="schritt"><span class="sn">2</span><div><strong>Meldebestand</strong><br>120 + 50 = <strong>170 Kisten</strong> &rarr; bei 170 Kisten wird bestellt</div></div>
+<div class="schritt"><span class="sn">3</span><div><strong>H&ouml;chstbestand</strong><br>50 + 400 = <strong>450 Kisten</strong></div></div>
+<div class="schritt"><span class="sn">4</span><div><strong>Probe</strong><br>Bei Lieferung sind noch 170 &minus; 120 = <strong>50 Kisten</strong> da &ndash; genau der Mindestbestand. Passt.</div></div>
+</div>
+</div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>Kurzaufgaben &ndash; Die Best&auml;nde</h2>
+<div id="aufg-bestaende"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="grundlagen">&larr; Grundlagen</button>
+<button class="btn-nav primary" data-goto="simulation">Weiter: Simulation &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-simulation">
+<div class="card">
+<h2>Simulation: Probiere es selbst aus</h2>
+<p style="font-size:.89rem;color:#555;">Verschiebe die Regler und beobachte, wie sich die S&auml;gezahnkurve ver&auml;ndert. <strong>B</strong> markiert einen Bestellzeitpunkt, <strong>L</strong> das Eintreffen der Lieferung.</p>
+<svg id="sim-svg" viewBox="0 0 810 320" xmlns="http://www.w3.org/2000/svg">
+<line x1="58" y1="286.0" x2="762" y2="286.0" stroke="#333" stroke-width="1.6"/><text x="54" y="289.5" font-size="9" fill="#666" text-anchor="end">0</text><line x1="58" y1="254.8" x2="762" y2="254.8" stroke="#e8e0cc" stroke-width="1"/><text x="54" y="258.3" font-size="9" fill="#666" text-anchor="end">100</text><line x1="58" y1="223.5" x2="762" y2="223.5" stroke="#e8e0cc" stroke-width="1"/><text x="54" y="227.0" font-size="9" fill="#666" text-anchor="end">200</text><line x1="58" y1="192.2" x2="762" y2="192.2" stroke="#e8e0cc" stroke-width="1"/><text x="54" y="195.7" font-size="9" fill="#666" text-anchor="end">300</text><line x1="58" y1="161.0" x2="762" y2="161.0" stroke="#e8e0cc" stroke-width="1"/><text x="54" y="164.5" font-size="9" fill="#666" text-anchor="end">400</text><line x1="58" y1="129.8" x2="762" y2="129.8" stroke="#e8e0cc" stroke-width="1"/><text x="54" y="133.3" font-size="9" fill="#666" text-anchor="end">500</text><line x1="58" y1="98.5" x2="762" y2="98.5" stroke="#e8e0cc" stroke-width="1"/><text x="54" y="102.0" font-size="9" fill="#666" text-anchor="end">600</text><line x1="58" y1="67.2" x2="762" y2="67.2" stroke="#e8e0cc" stroke-width="1"/><text x="54" y="70.7" font-size="9" fill="#666" text-anchor="end">700</text><line x1="58" y1="36.0" x2="762" y2="36.0" stroke="#e8e0cc" stroke-width="1"/><text x="54" y="39.5" font-size="9" fill="#666" text-anchor="end">800</text><line x1="62.0" y1="286" x2="62.0" y2="290" stroke="#333" stroke-width="1"/><text x="62.0" y="301" font-size="9" fill="#666" text-anchor="middle">0</text><line x1="178.7" y1="286" x2="178.7" y2="290" stroke="#333" stroke-width="1"/><text x="178.7" y="301" font-size="9" fill="#666" text-anchor="middle">10</text><line x1="295.3" y1="286" x2="295.3" y2="290" stroke="#333" stroke-width="1"/><text x="295.3" y="301" font-size="9" fill="#666" text-anchor="middle">20</text><line x1="412.0" y1="286" x2="412.0" y2="290" stroke="#333" stroke-width="1"/><text x="412.0" y="301" font-size="9" fill="#666" text-anchor="middle">30</text><line x1="528.7" y1="286" x2="528.7" y2="290" stroke="#333" stroke-width="1"/><text x="528.7" y="301" font-size="9" fill="#666" text-anchor="middle">40</text><line x1="645.3" y1="286" x2="645.3" y2="290" stroke="#333" stroke-width="1"/><text x="645.3" y="301" font-size="9" fill="#666" text-anchor="middle">50</text><line x1="762.0" y1="286" x2="762.0" y2="290" stroke="#333" stroke-width="1"/><text x="762.0" y="301" font-size="9" fill="#666" text-anchor="middle">60</text>
+<line x1="62" y1="26" x2="62" y2="286" stroke="#333" stroke-width="1.6"/>
+<polygon points="59,26 62,19 65,26" fill="#333"/>
+<polygon points="768,283 775,286 768,289" fill="#333"/>
+<line x1="62" y1="286" x2="768" y2="286" stroke="#333" stroke-width="1.6"/>
+<text x="54" y="20" font-size="10" fill="#333" text-anchor="end" font-style="italic">St&#252;ck</text>
+<text x="778" y="290" font-size="10" fill="#333" font-style="italic">Tage</text>
+<g id="sim-dyn"></g>
+</svg>
+<div class="legende">
+<span><i style="background:#1565c0;"></i>Lagerbestand</span>
+<span><i style="background:#c84b31;"></i>Mindestbestand</span>
+<span><i style="background:#b8860b;"></i>Meldebestand</span>
+<span><i style="background:#2e7d32;"></i>H&ouml;chstbestand</span>
+</div>
+
+<div class="regler">
+<div class="rg">
+<label for="s-tv">Tagesverbrauch <span class="rv" id="v-tv">20</span> St&uuml;ck/Tag</label>
+<input type="range" id="s-tv" min="5" max="40" step="1" value="20"></div>
+<div class="rg">
+<label for="s-lz">Lieferzeit <span class="rv" id="v-lz">5</span> Tage</label>
+<input type="range" id="s-lz" min="1" max="14" step="1" value="5"></div>
+<div class="rg">
+<label for="s-mb">Mindestbestand <span class="rv" id="v-mb">100</span> St&uuml;ck</label>
+<input type="range" id="s-mb" min="0" max="200" step="10" value="100"></div>
+<div class="rg">
+<label for="s-bm">Bestellmenge <span class="rv" id="v-bm">300</span> St&uuml;ck</label>
+<input type="range" id="s-bm" min="100" max="600" step="20" value="300"></div>
+</div>
+
+<div class="ergebnis">
+<div class="eg"><span class="el">Meldebestand</span><span class="ew" id="k-melde">&ndash;</span></div>
+<div class="eg"><span class="el">H&ouml;chstbestand</span><span class="ew" id="k-hoechst">&ndash;</span></div>
+<div class="eg"><span class="el">Reichweite einer Lieferung</span><span class="ew" id="k-zyklus">&ndash;</span></div>
+<div class="eg"><span class="el">Bestellungen in 60 Tagen</span><span class="ew" id="k-anzahl">&ndash;</span></div>
+</div>
+<div class="rechenweg" id="k-formel"></div>
+<div class="sim-warn" id="sim-warn" style="display:none;"></div>
+
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;align-items:center;">
+<span style="font-family:'Trebuchet MS',sans-serif;font-size:.78rem;color:#666;">Beispiele:</span>
+<button class="prst" data-tv="8" data-lz="2" data-mb="40" data-bm="180">B&auml;ckerei</button>
+<button class="prst" data-tv="20" data-lz="5" data-mb="100" data-bm="300">Getr&auml;nkemarkt</button>
+<button class="prst" data-tv="35" data-lz="12" data-mb="180" data-bm="580">Import aus Asien</button>
+<button class="prst" data-tv="30" data-lz="14" data-mb="60" data-bm="140">Problemfall</button>
+<button class="check-btn grau" id="sim-reset">Zur&uuml;cksetzen</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Beobachtungsaufgaben</h2>
+<p style="font-size:.88rem;color:#555;margin-bottom:.5rem;">Stelle die Regler ein und beobachte, was passiert. Antworte f&uuml;r dich selbst, bevor du weiterliest.</p>
+<div class="beob">
+<div class="bo"><strong>1.</strong> Erh&ouml;he den <em>Tagesverbrauch</em>. Was passiert mit der Steigung der Kurve und wie oft wird bestellt?</div>
+<div class="bo"><strong>2.</strong> Verl&auml;ngere die <em>Lieferzeit</em>. Warum wandert die gelbe Linie nach oben, obwohl der Mindestbestand gleich bleibt?</div>
+<div class="bo"><strong>3.</strong> Erh&ouml;he den <em>Mindestbestand</em>. Welche zwei Linien verschieben sich, welche nicht?</div>
+<div class="bo"><strong>4.</strong> Vergr&ouml;&szlig;ere die <em>Bestellmenge</em>. Wie ver&auml;ndert sich die Zahl der Bestellungen &ndash; und was bedeutet das f&uuml;r die Lagerkosten?</div>
+<div class="bo"><strong>5.</strong> Klicke auf <em>Problemfall</em>. Lies die rote Warnung und &uuml;berlege, wie sich das Problem l&ouml;sen l&auml;sst.</div>
+</div>
+</div>
+<div class="tab-nav"><button class="btn-nav" data-goto="bestaende">&larr; Die Best&auml;nde</button>
+<button class="btn-nav primary" data-goto="verfahren">Weiter: Die Verfahren &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-verfahren">
+<div class="card">
+<h2>Zwei Wege zur Bestellung</h2>
+<div class="grid2">
+<div class="gbox" style="border-color:#1565c0;background:#e3f2fd;">
+<div class="gt" style="color:#1565c0;">Bestellpunktverfahren</div>
+<p style="font-size:.87rem;"><strong>Fest:</strong> die Bestellmenge<br><strong>Variabel:</strong> der Zeitpunkt</p>
+<p style="margin-top:.4rem;font-size:.86rem;">Bestellt wird, sobald der Meldebestand erreicht ist. Ausl&ouml;ser ist der <em>Bestand</em>.</p></div>
+<div class="gbox" style="border-color:#e65100;background:#fff3e0;">
+<div class="gt" style="color:#e65100;">Bestellrhythmusverfahren</div>
+<p style="font-size:.87rem;"><strong>Fest:</strong> der Zeitpunkt<br><strong>Variabel:</strong> die Bestellmenge</p>
+<p style="margin-top:.4rem;font-size:.86rem;">Bestellt wird zu festen Terminen, etwa jeden Dienstag. Aufgef&uuml;llt wird bis zum H&ouml;chstbestand.</p></div>
+</div>
+<table class="t">
+<thead><tr><th></th><th>Bestellpunktverfahren</th><th>Bestellrhythmusverfahren</th></tr></thead>
+<tbody>
+<tr><td><strong>Vorteile</strong></td>
+<td>Reagiert sofort auf den tats&auml;chlichen Verbrauch &bull; niedrigere Best&auml;nde m&ouml;glich &bull; geringe Gefahr von Fehlmengen</td>
+<td>Bestelltermine planbar &bull; Lieferant kann Touren b&uuml;ndeln &bull; weniger Aufwand f&uuml;r die Bestands&uuml;berwachung</td></tr>
+<tr><td><strong>Nachteile</strong></td>
+<td>Laufende Bestands&uuml;berwachung n&ouml;tig &bull; Bestelltermine unregelm&auml;&szlig;ig</td>
+<td>Reagiert tr&auml;ge auf Absatz&auml;nderungen &bull; h&ouml;here Sicherheitsbest&auml;nde n&ouml;tig</td></tr>
+<tr><td><strong>Geeignet f&uuml;r</strong></td>
+<td>Waren mit schwankendem Absatz und hohem Wert</td>
+<td>Waren mit gleichm&auml;&szlig;igem Absatz und festen Liefertagen, etwa Molkerei- und Backwaren</td></tr>
+</tbody></table>
+<div class="info-teal">In der Praxis &uuml;bernimmt heute meist das <span class="gl" data-gl="wawi">Warenwirtschaftssystem</span> die &Uuml;berwachung: Beim Kassieren wird der Bestand automatisch verringert, und beim Erreichen des Meldebestands schl&auml;gt das System die Bestellung vor. Diese Aufgabe nennt man <span class="gl" data-gl="disposition">Disposition</span>.</div>
+<div class="info-gold">Eine dritte M&ouml;glichkeit ist <span class="gl" data-gl="jit">Just-in-time</span>: Die Ware kommt genau dann, wenn sie gebraucht wird &ndash; fast ohne Lager. Beim <span class="gl" data-gl="kommission">Konsignationslager</span> wiederum liegt die Ware zwar im Gesch&#228;ft, geh&ouml;rt aber noch dem Lieferanten.</div>
+</div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>Kurzaufgaben &ndash; Die Verfahren</h2>
+<div id="aufg-verfahren"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="simulation">&larr; Simulation</button>
+<button class="btn-nav primary" data-goto="rechnen">Weiter: Rechnen &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-rechnen">
+<div class="card">
+<h2>Rechenaufgaben zu den Best&auml;nden</h2>
+<p style="font-size:.87rem;color:#666;margin-bottom:.5rem;">Gib das Ergebnis ohne Tausenderpunkte ein. Komma oder Punkt sind zul&auml;ssig.</p>
+<div class="formelbox">
+<strong>Meldebestand</strong> = (Tagesverbrauch &times; Lieferzeit) + Mindestbestand<br>
+<strong>H&ouml;chstbestand</strong> = Mindestbestand + Bestellmenge
+</div>
+<div id="rechen-rechnen"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="verfahren">&larr; Die Verfahren</button>
+<button class="btn-nav primary" data-goto="kennzahlen">Weiter: Kennzahlen &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-kennzahlen">
+<div class="card">
+<h2>Wie gut arbeitet das Lager?</h2>
+<p>Drei Kennzahlen zeigen, ob die Ware z&uuml;gig verkauft wird oder zu lange liegt.</p>
+<div class="formel"><div class="ft">Durchschnittlicher Lagerbestand</div>
+(Anfangsbestand + Endbestand) &divide; 2<br>
+<span style="font-size:.8rem;color:#8ca0be;">genauer: (Anfangsbestand + 12 Monatsbest&auml;nde) &divide; 13</span></div>
+<div class="formel"><div class="ft">Umschlagsh&auml;ufigkeit</div>
+<span class="gl" data-gl="wareneinsatz">Wareneinsatz</span> &divide; durchschnittlicher Lagerbestand</div>
+<div class="formel"><div class="ft">Durchschnittliche Lagerdauer</div>
+360 &divide; <span class="gl" data-gl="umschlag">Umschlagsh&auml;ufigkeit</span></div>
+<div class="formel"><div class="ft">Lagerzinssatz</div>
+<span class="gl" data-gl="marktzins">Marktzinssatz</span> &times; <span class="gl" data-gl="lagerdauer">durchschnittliche Lagerdauer</span> &divide; 360</div>
+<div class="info-green"><strong>Faustregel:</strong> Eine <strong>hohe</strong> <span class="gl" data-gl="umschlag">Umschlagsh&auml;ufigkeit</span> ist gut &ndash; die Ware wird schnell verkauft, das Kapital ist kurz gebunden. Eine <strong>lange</strong> Lagerdauer ist schlecht, denn sie bedeutet hohe <span class="gl" data-gl="lagerzins">Lagerzinsen</span> und ein h&ouml;heres Risiko, dass die Ware veraltet.</div>
+</div>
+
+<div class="card">
+<h2>Rechenaufgaben zu den Kennzahlen</h2>
+<div id="rechen-kennzahlen"></div></div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>Kurzaufgaben &ndash; Kennzahlen</h2>
+<div id="aufg-kennzahlen"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="rechnen">&larr; Rechnen</button>
+<button class="btn-nav primary" data-goto="zuordnung">Weiter: Zuordnung &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-zuordnung">
+<div class="card">
+<h2>Zuordnungs&uuml;bung &ndash; 12 Beschreibungen</h2>
+<p style="font-size:.87rem;color:#666;margin-bottom:.7rem;">Welcher Begriff passt zu welcher Beschreibung?</p>
+<div id="zu-container"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="kennzahlen">&larr; Kennzahlen</button>
+<button class="btn-nav primary" data-goto="begriffe">Weiter: Fachbegriffe &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-begriffe">
+<div class="card">
+<h2>Fachbegriffe wiederholen &ndash; 18 Fragen</h2>
+<p style="font-size:.88rem;color:#555;">Hier kommen alle Begriffe noch einmal dran, die auf dieser Seite als antippbare Erkl&auml;rung hinterlegt sind. Wenn du unsicher bist: Die Begriffe stehen in den Kapiteln unterstrichen im Text &ndash; ein Tipp darauf zeigt die Erkl&auml;rung.</p>
+<div class="bgbar"><span class="bgl">Bearbeitet:</span>
+<div class="bgtrack"><div class="bgfill" id="bg-fill"></div></div>
+<span class="bgpct" id="bg-pct">0 / 18</span></div>
+<div id="bg-container"></div></div>
+<div class="card" id="bg-result" style="display:none;">
+<h2 style="text-align:center;">Ergebnis Fachbegriffe</h2>
+<div class="result-card"><div class="result-score" id="bg-score">&ndash;</div>
+<p id="bg-txt" style="font-size:.94rem;color:#444;margin-top:.4rem;"></p></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="zuordnung">&larr; Zuordnung</button>
+<button class="btn-nav primary" data-goto="quiz">Weiter: Quiz &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-quiz">
+<div class="card"><h2>Abschlussquiz &ndash; 12 Fragen</h2><div id="quiz-container"></div></div>
+<div class="card" id="result-card" style="display:none;">
+<h2 style="text-align:center;">Dein Ergebnis</h2>
+<div class="result-card"><div class="result-score" id="res-score">&ndash;</div>
+<div class="result-note" id="res-note">&ndash;</div>
+<p id="res-txt" style="font-size:.94rem;color:#444;"></p></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="begriffe">&larr; Fachbegriffe</button><span></span></div>
+</section>
+
+</main>
+<script>
+(function(){
+"use strict";
+var AUFG={"grundlagen": [{"q": "Was ist die Hauptaufgabe der Beschaffung im Einzelhandel?", "opts": ["Die richtige Ware in richtiger Menge und Qualitaet rechtzeitig bereitzustellen", "Die Ware moeglichst teuer an die Kunden zu verkaufen was in dieser Form nicht gilt", "Das Lager jederzeit vollstaendig gefuellt zu halten", "Die Zahl der Lieferanten dauerhaft zu erhoehen"], "ok": 0, "ex": "Die Beschaffung soll sicherstellen, dass die Ware da ist, wenn der Kunde sie will - in der richtigen Menge, Qualitaet und zum richtigen Zeitpunkt. Ein volles Lager ist dabei kein Ziel, sondern verursacht Kosten."}, {"q": "Welches Problem entsteht bei einem zu hohen Lagerbestand?", "opts": ["Die Lieferanten kuendigen die Zusammenarbeit auf", "Der Meldebestand kann nicht mehr berechnet werden - das trifft nicht zu", "Die Umschlagshaeufigkeit steigt zu stark an", "Es wird viel Kapital gebunden und es entstehen hohe Lagerkosten"], "ok": 3, "ex": "Ware im Lager ist Geld, das nicht arbeitet. Dazu kommen Kosten fuer Flaeche, Personal, Versicherung und das Risiko, dass Ware veraltet oder verdirbt."}, {"q": "Welche Folge hat ein zu niedriger Lagerbestand?", "opts": ["Die Lagerkosten steigen deutlich an", "Es drohen Fehlmengen und damit Umsatzverluste", "Die durchschnittliche Lagerdauer verlaengert sich", "Das gebundene Kapital nimmt stark zu"], "ok": 1, "ex": "Wer nicht liefern kann, verliert den Umsatz - und im schlimmsten Fall den Kunden an den Wettbewerber. Fehlmengenkosten sind oft hoeher als die eingesparten Lagerkosten."}, {"q": "Was bezeichnet man als Zielkonflikt der Lagerhaltung?", "opts": ["Viele Lieferanten haben und zugleich wenige Bestellungen ausloesen", "Guenstig einkaufen und zugleich teuer verkaufen", "Lieferbereitschaft sichern und zugleich Lagerkosten niedrig halten", "Das Lager vergroessern und zugleich mehr Personal einstellen"], "ok": 2, "ex": "Beide Ziele ziehen in entgegengesetzte Richtungen: Hohe Lieferbereitschaft verlangt volle Lager, niedrige Kosten verlangen leere Lager. Die Bestandsgrenzen sind der Kompromiss dazwischen."}, {"q": "Warum fuehrt der Einzelhandel ueberhaupt ein Lager?", "opts": ["Um Schwankungen zwischen Lieferung und Verkauf auszugleichen", "Weil es gesetzlich vorgeschrieben ist", "Um moeglichst viel Kapital im Betrieb zu binden", "Weil Lieferanten nur einmal jaehrlich liefern duerfen - das trifft nicht zu"], "ok": 0, "ex": "Lieferungen kommen in groesseren Mengen, der Verkauf laeuft dagegen taeglich. Das Lager gleicht diesen Unterschied aus und sichert die Verkaufsbereitschaft."}], "bestaende": [{"q": "Was versteht man unter dem Mindestbestand?", "opts": ["Die Menge, die bei jeder Bestellung geordert wird", "Der Bestand, bei dessen Erreichen bestellt werden muss - das trifft nicht zu", "Die eiserne Reserve, die Lieferverzoegerungen abfangen soll", "Der hoechste Bestand, den das Lager fassen kann"], "ok": 2, "ex": "Der Mindestbestand heisst auch eiserner Bestand oder Sicherheitsbestand. Er wird im Normalfall nicht angetastet und dient als Puffer, wenn der Lieferant zu spaet kommt oder der Verkauf ploetzlich anzieht."}, {"q": "Wie wird der Meldebestand berechnet?", "opts": ["Mindestbestand plus Bestellmenge", "Tagesverbrauch mal Lieferzeit plus Mindestbestand", "Hoechstbestand minus Tagesverbrauch", "Bestellmenge geteilt durch die Lieferzeit - das trifft nicht zu"], "ok": 1, "ex": "Meldebestand = (Tagesverbrauch x Lieferzeit) + Mindestbestand. Der erste Teil deckt den Verbrauch waehrend der Lieferzeit, der zweite haelt die Sicherheitsreserve unangetastet."}, {"q": "Was geschieht beim Erreichen des Meldebestands?", "opts": ["Die Ware wird sofort geliefert", "Der Mindestbestand wird neu festgelegt", "Das Lager ist vollstaendig leer", "Eine neue Bestellung wird ausgeloest"], "ok": 3, "ex": "Der Meldebestand ist der Bestellpunkt. Er meldet: Jetzt bestellen! Die Ware kommt erst nach Ablauf der Lieferzeit - bis dahin lebt das Lager vom restlichen Bestand."}, {"q": "Wie berechnet man den Hoechstbestand?", "opts": ["Mindestbestand plus Bestellmenge", "Bestellmenge mal Lieferzeit", "Meldebestand plus Tagesverbrauch", "Tagesverbrauch mal 360 Tage"], "ok": 0, "ex": "Hoechstbestand = Mindestbestand + Bestellmenge. Wenn die Lieferung planmaessig beim Mindestbestand eintrifft, ist das der hoechste erreichte Bestand."}, {"q": "Der Tagesverbrauch steigt, alles andere bleibt gleich. Was passiert mit dem Meldebestand?", "opts": ["Er bleibt unveraendert, da er nur vom Mindestbestand abhaengt", "Er sinkt, weil die Ware schneller abverkauft wird", "Er steigt, weil waehrend der Lieferzeit mehr verbraucht wird", "Er wird zum Hoechstbestand"], "ok": 2, "ex": "Im Meldebestand steckt der Verbrauch waehrend der Lieferzeit. Wird taeglich mehr verkauft, muss frueher bestellt werden - der Meldebestand steigt."}], "verfahren": [{"q": "Was kennzeichnet das Bestellpunktverfahren?", "opts": ["Es wird zu festen Terminen bestellt, unabhaengig vom Bestand", "Es wird bestellt, sobald der Meldebestand erreicht ist", "Es wird nur einmal jaehrlich zum Jahresende bestellt", "Es wird bestellt, sobald das Lager vollstaendig leer ist"], "ok": 1, "ex": "Ausloeser ist der Bestand, nicht der Kalender. Sobald der Meldebestand unterschritten wird, geht die Bestellung raus - der Zeitpunkt ergibt sich also aus dem Verbrauch."}, {"q": "Was ist beim Bestellrhythmusverfahren fest vorgegeben?", "opts": ["Der Bestellzeitpunkt", "Die Bestellmenge", "Der Mindestbestand - das trifft nicht zu", "Die Lieferzeit"], "ok": 0, "ex": "Beim Bestellrhythmusverfahren wird in festen Abstaenden bestellt, etwa jeden Montag. Die Menge richtet sich danach, wie viel bis zum Hoechstbestand fehlt - sie schwankt also."}, {"q": "Welcher Vorteil spricht fuer das Bestellpunktverfahren?", "opts": ["Die Bestelltermine lassen sich langfristig im Voraus planen", "Es ist ohne laufende Bestandskontrolle anwendbar", "Der Lieferant kann seine Touren besser planen", "Es reagiert unmittelbar auf den tatsaechlichen Verbrauch"], "ok": 3, "ex": "Weil der Bestand den Ausschlag gibt, passt sich das Verfahren automatisch an starken oder schwachen Absatz an. Voraussetzung ist allerdings eine staendige Bestandsueberwachung."}, {"q": "Welche Voraussetzung braucht das Bestellpunktverfahren zwingend?", "opts": ["Einen Lieferanten mit taeglicher Anlieferung - das trifft nicht zu", "Einen jaehrlich gleichbleibenden Absatz", "Eine laufende Ueberwachung der Lagerbestaende", "Ein vollautomatisches Hochregallager"], "ok": 2, "ex": "Ohne aktuelle Bestandsdaten merkt niemand, wann der Meldebestand erreicht ist. In der Praxis uebernimmt das die Warenwirtschaft, die beim Kassiervorgang mitzaehlt."}, {"q": "Fuer welche Waren eignet sich das Bestellrhythmusverfahren besonders?", "opts": ["Fuer Waren mit stark schwankendem und unvorhersehbarem Absatz", "Fuer Waren mit regelmaessigem Absatz und festen Liefertouren", "Fuer Waren, die nur einmal im Jahr verkauft werden", "Fuer Waren ohne jede Lagerhaltung"], "ok": 1, "ex": "Feste Bestelltermine passen gut zu gleichmaessigem Verbrauch und festen Anliefertagen des Lieferanten - typisch bei Molkerei- oder Backwaren."}], "kennzahlen": [{"q": "Wie berechnet man den durchschnittlichen Lagerbestand aus Anfangs- und Endbestand?", "opts": ["Anfangsbestand mal Endbestand", "Endbestand minus Anfangsbestand", "Anfangsbestand geteilt durch den Endbestand - das trifft nicht zu", "Anfangsbestand plus Endbestand, geteilt durch zwei"], "ok": 3, "ex": "Die einfachste Form: (Anfangsbestand + Endbestand) / 2. Genauer wird es mit den zwoelf Monatsendbestaenden: (Anfangsbestand + 12 Monatsbestaende) / 13."}, {"q": "Was sagt die Umschlagshaeufigkeit aus?", "opts": ["Wie viele Tage die Ware im Lager liegt", "Wie viele Bestellungen im Jahr aufgegeben werden - das trifft nicht zu", "Wie oft der durchschnittliche Lagerbestand im Jahr umgesetzt wird", "Wie hoch der Gewinn je verkaufter Ware ist"], "ok": 2, "ex": "Umschlagshaeufigkeit = Wareneinsatz / durchschnittlicher Lagerbestand. Ein Wert von 12 bedeutet: Das Lager wird zwoelfmal im Jahr komplett umgeschlagen, also etwa monatlich."}, {"q": "Die Umschlagshaeufigkeit steigt. Was bedeutet das?", "opts": ["Die Ware wird schneller verkauft, das Kapital ist kuerzer gebunden", "Die Ware liegt laenger im Lager als zuvor", "Der Lagerbestand hat sich automatisch erhoeht", "Die Lieferzeit des Lieferanten hat sich verlaengert - das trifft nicht zu"], "ok": 0, "ex": "Hoehere Umschlagshaeufigkeit heisst kuerzere Lagerdauer. Das Kapital ist weniger lang gebunden und die Lagerkosten sinken - deshalb ist ein hoher Wert grundsaetzlich guenstig."}, {"q": "Wie ermittelt man die durchschnittliche Lagerdauer?", "opts": ["360 Tage mal die Umschlagshaeufigkeit", "360 Tage geteilt durch die Umschlagshaeufigkeit", "Lagerbestand mal Umschlagshaeufigkeit - das trifft nicht zu", "Wareneinsatz geteilt durch 360 Tage"], "ok": 1, "ex": "Durchschnittliche Lagerdauer = 360 / Umschlagshaeufigkeit. Bei einer Umschlagshaeufigkeit von 12 liegt die Ware also durchschnittlich 30 Tage im Lager."}, {"q": "Wozu dient der Lagerzinssatz?", "opts": ["Er bestimmt die Hoehe des Mindestbestands", "Er gibt an, wie viel Zinsen die Bank fuer einen Kredit verlangt", "Er misst die Lieferbereitschaft des Lieferanten", "Er zeigt die Zinsen fuer das im Lager gebundene Kapital"], "ok": 3, "ex": "Lagerzinssatz = Marktzinssatz x durchschnittliche Lagerdauer / 360. Er macht sichtbar, was es kostet, dass Geld als Ware im Regal liegt statt zu arbeiten."}]};var QUIZ=[{"id": "q1", "frage": "Wie lautet die Formel fuer den Meldebestand?", "opts": ["(Tagesverbrauch x Lieferzeit) + Mindestbestand", "Mindestbestand + Bestellmenge", "Hoechstbestand - Mindestbestand - das trifft nicht zu", "Wareneinsatz / Lagerbestand"], "correct": 0, "loes": "Meldebestand = (Tagesverbrauch x Lieferzeit) + Mindestbestand. Der erste Teil deckt den Verbrauch waehrend der Lieferzeit, der zweite schuetzt die Reserve."}, {"id": "q2", "frage": "Tagesverbrauch 40 Stueck, Lieferzeit 5 Tage, Mindestbestand 150 Stueck. Wie hoch ist der Meldebestand?", "opts": ["200 Stueck", "190 Stueck", "350 Stueck", "750 Stueck"], "correct": 2, "loes": "40 x 5 = 200 Stueck Verbrauch waehrend der Lieferzeit, dazu 150 Stueck Mindestbestand = 350 Stueck."}, {"id": "q3", "frage": "Was ist der Mindestbestand?", "opts": ["Der Bestand, bei dem bestellt wird", "Die eiserne Reserve gegen Lieferverzoegerungen", "Die Menge je Bestellung", "Der maximal moegliche Lagerbestand - das trifft nicht zu"], "correct": 1, "loes": "Auch eiserner Bestand oder Sicherheitsbestand genannt. Er faengt ab, wenn der Lieferant zu spaet kommt oder der Absatz ploetzlich steigt."}, {"id": "q4", "frage": "Mindestbestand 120 Stueck, Bestellmenge 800 Stueck. Wie hoch ist der Hoechstbestand?", "opts": ["680 Stueck", "96.000 Stueck", "6,67 Stueck", "920 Stueck"], "correct": 3, "loes": "Hoechstbestand = Mindestbestand + Bestellmenge = 120 + 800 = 920 Stueck."}, {"id": "q5", "frage": "Was loest beim Bestellpunktverfahren die Bestellung aus?", "opts": ["Das Erreichen des Meldebestands", "Ein fester Wochentag", "Der Wunsch des Lieferanten - das trifft nicht zu", "Das Monatsende"], "correct": 0, "loes": "Ausloeser ist der Bestand, nicht der Kalender. Beim Bestellrhythmusverfahren waere es dagegen ein fester Termin."}, {"id": "q6", "frage": "Die Lieferzeit verlaengert sich von 4 auf 8 Tage. Was folgt daraus?", "opts": ["Der Mindestbestand sinkt", "Der Hoechstbestand sinkt", "Der Meldebestand steigt", "Die Bestellmenge sinkt"], "correct": 2, "loes": "Waehrend einer laengeren Lieferzeit wird mehr verbraucht. Also muss frueher bestellt werden - der Meldebestand steigt."}, {"id": "q7", "frage": "Anfangsbestand 30.000 EUR, Endbestand 18.000 EUR. Wie hoch ist der durchschnittliche Lagerbestand?", "opts": ["48.000 EUR", "24.000 EUR", "12.000 EUR", "540.000 EUR"], "correct": 1, "loes": "(30.000 + 18.000) / 2 = 24.000 EUR."}, {"id": "q8", "frage": "Wareneinsatz 240.000 EUR, durchschnittlicher Lagerbestand 20.000 EUR. Wie hoch ist die Umschlagshaeufigkeit?", "opts": ["30", "0,083", "220.000", "12"], "correct": 3, "loes": "Umschlagshaeufigkeit = 240.000 / 20.000 = 12. Das Lager wird also zwoelfmal im Jahr umgeschlagen."}, {"id": "q9", "frage": "Die Umschlagshaeufigkeit betraegt 9. Wie lang ist die durchschnittliche Lagerdauer?", "opts": ["40 Tage", "3.240 Tage", "9 Tage", "90 Tage"], "correct": 0, "loes": "360 / 9 = 40 Tage. Die Ware liegt also durchschnittlich 40 Tage im Lager."}, {"id": "q10", "frage": "Welche Folge hat ein zu hoher Lagerbestand?", "opts": ["Haeufige Fehlmengen", "Eine kuerzere Lieferzeit", "Hohe Kapitalbindung und Lagerkosten", "Eine steigende Umschlagshaeufigkeit"], "correct": 2, "loes": "Ware im Lager ist gebundenes Geld. Dazu kommen Flaechen-, Personal- und Versicherungskosten sowie das Risiko der Veralterung."}, {"id": "q11", "frage": "Beim Bestellrhythmusverfahren ist fest vorgegeben:", "opts": ["die Bestellmenge", "der Bestellzeitpunkt", "der Mindestbestand", "die Umschlagshaeufigkeit"], "correct": 1, "loes": "Bestellt wird in festen Abstaenden. Die Menge schwankt dagegen - sie fuellt jeweils bis zum Hoechstbestand auf."}, {"id": "q12", "frage": "Marktzinssatz 8 Prozent, durchschnittliche Lagerdauer 45 Tage. Wie hoch ist der Lagerzinssatz?", "opts": ["0,18 Prozent", "360 Prozent", "3,6 Prozent", "1,0 Prozent"], "correct": 3, "loes": "Lagerzinssatz = 8 x 45 / 360 = 1,0 Prozent."}];var ZU_DATA=[{"nr": 1, "text": "Die eiserne Reserve, die Lieferverzoegerungen und Absatzspitzen abfangen soll.", "loesung": "Mindestbestand", "ex": "Auch Sicherheitsbestand genannt - er wird im Normalfall nicht angetastet."}, {"nr": 2, "text": "Der Bestand, bei dessen Erreichen die Bestellung ausgeloest wird.", "loesung": "Meldebestand", "ex": "Auch Bestellpunkt genannt - er gibt dem Verfahren seinen Namen."}, {"nr": 3, "text": "Der hoechste Bestand, der nach dem Eintreffen der Lieferung erreicht wird.", "loesung": "Hoechstbestand", "ex": "Hoechstbestand = Mindestbestand + Bestellmenge."}, {"nr": 4, "text": "Die Menge, die bei jeder Bestellung geordert wird.", "loesung": "Bestellmenge", "ex": "Sie bestimmt zusammen mit dem Mindestbestand die Hoehe des Hoechstbestands."}, {"nr": 5, "text": "Die Zeit zwischen der Bestellung und dem Eintreffen der Ware.", "loesung": "Lieferzeit", "ex": "In dieser Zeit lebt das Lager vom vorhandenen Bestand - deshalb geht sie in den Meldebestand ein."}, {"nr": 6, "text": "Wie oft der durchschnittliche Lagerbestand im Jahr umgesetzt wird.", "loesung": "Umschlagshaeufigkeit", "ex": "Wareneinsatz geteilt durch durchschnittlichen Lagerbestand."}, {"nr": 7, "text": "Wie viele Tage die Ware im Durchschnitt im Lager liegt.", "loesung": "Lagerdauer", "ex": "360 geteilt durch die Umschlagshaeufigkeit."}, {"nr": 8, "text": "Die Zinsen fuer das Kapital, das als Ware im Regal gebunden ist.", "loesung": "Lagerzinssatz", "ex": "Marktzinssatz mal durchschnittliche Lagerdauer geteilt durch 360."}, {"nr": 9, "text": "Bestellt wird immer dann, wenn ein bestimmter Bestand unterschritten wird.", "loesung": "Bestellpunktverfahren", "ex": "Ausloeser ist der Bestand, nicht der Kalender."}, {"nr": 10, "text": "Bestellt wird jeden Dienstag, die Menge richtet sich nach dem fehlenden Bestand.", "loesung": "Bestellrhythmusverfahren", "ex": "Fester Termin, schwankende Menge - genau umgekehrt zum Bestellpunktverfahren."}, {"nr": 11, "text": "Der Kunde will kaufen, aber die Ware ist nicht da - der Umsatz geht verloren.", "loesung": "Fehlmenge", "ex": "Fehlmengenkosten sind oft hoeher als die Lagerkosten, die man einsparen wollte."}, {"nr": 12, "text": "Geld, das als Ware im Lager steckt und deshalb nicht anderweitig arbeiten kann.", "loesung": "Kapitalbindung", "ex": "Der wichtigste Grund, warum ein zu grosses Lager teuer ist."}];var ZU_OPTS=["Mindestbestand", "Meldebestand", "Hoechstbestand", "Bestellmenge", "Lieferzeit", "Umschlagshaeufigkeit", "Lagerdauer", "Lagerzinssatz", "Bestellpunktverfahren", "Bestellrhythmusverfahren", "Fehlmenge", "Kapitalbindung"];
+var RECHEN=[{"id": "r1", "tab": "rechnen", "titel": "Meldebestand und H\u00f6chstbestand", "kontext": "Das Sportgesch\u00e4ft Lehmann verkauft von einem Laufschuhmodell durchschnittlich 45 Paar am Tag. Der Lieferant ben\u00f6tigt 6 Tage von der Bestellung bis zur Anlieferung. Als Mindestbestand wurden 120 Paar festgelegt, die Bestellmenge betr\u00e4gt 900 Paar.", "aufgaben": [{"frage": "Verbrauch w\u00e4hrend der Lieferzeit (in Paar)", "loesung": "45 x 6 = 270 Paar", "wert": 270, "tol": 0, "einheit": "Paar"}, {"frage": "Meldebestand (in Paar)", "loesung": "270 + 120 = 390 Paar", "wert": 390, "tol": 0, "einheit": "Paar"}, {"frage": "H\u00f6chstbestand (in Paar)", "loesung": "120 + 900 = 1.020 Paar", "wert": 1020, "tol": 0, "einheit": "Paar"}, {"frage": "Nach wie vielen Tagen ist die Bestellmenge verbraucht?", "loesung": "900 / 45 = 20 Tage", "wert": 20, "tol": 0, "einheit": "Tage"}]}, {"id": "r2", "tab": "rechnen", "titel": "R\u00fcckw\u00e4rts rechnen: Mindestbestand gesucht", "kontext": "Ein Drogeriemarkt hat f\u00fcr ein Pflegeprodukt einen Meldebestand von 480 St\u00fcck festgelegt. Der Tagesverbrauch betr\u00e4gt 60 St\u00fcck, die Lieferzeit 5 Tage.", "aufgaben": [{"frage": "Verbrauch w\u00e4hrend der Lieferzeit (in St\u00fcck)", "loesung": "60 x 5 = 300 St\u00fcck", "wert": 300, "tol": 0, "einheit": "St\u00fcck"}, {"frage": "Mindestbestand (in St\u00fcck)", "loesung": "480 - 300 = 180 St\u00fcck", "wert": 180, "tol": 0, "einheit": "St\u00fcck"}, {"frage": "Neuer Meldebestand, wenn die Lieferzeit auf 8 Tage steigt", "loesung": "60 x 8 + 180 = 660 St\u00fcck", "wert": 660, "tol": 0, "einheit": "St\u00fcck"}]}, {"id": "r3", "tab": "kennzahlen", "titel": "Lagerkennzahlen berechnen", "kontext": "Ein Modehaus weist f\u00fcr eine Warengruppe aus: Wareneinsatz 216.000 EUR im Jahr, Anfangsbestand 24.000 EUR, Endbestand 12.000 EUR. Der Marktzinssatz betr\u00e4gt 9 Prozent.", "aufgaben": [{"frage": "Durchschnittlicher Lagerbestand (in EUR)", "loesung": "(24.000 + 12.000) / 2 = 18.000 EUR", "wert": 18000, "tol": 10, "einheit": "EUR"}, {"frage": "Umschlagsh\u00e4ufigkeit", "loesung": "216.000 / 18.000 = 12", "wert": 12, "tol": 0.1, "einheit": ""}, {"frage": "Durchschnittliche Lagerdauer (in Tagen)", "loesung": "360 / 12 = 30 Tage", "wert": 30, "tol": 0.2, "einheit": "Tage"}, {"frage": "Lagerzinssatz (in Prozent)", "loesung": "9 x 30 / 360 = 0,75 %", "wert": 0.75, "tol": 0.02, "einheit": "%"}]}, {"id": "r4", "tab": "kennzahlen", "titel": "Durchschnittsbestand aus mehreren Werten", "kontext": "Ein Baumarkt erfasst f\u00fcr eine Warengruppe folgende Best\u00e4nde: Anfangsbestand 30.000 EUR, danach zum Quartalsende 26.000 EUR, 34.000 EUR, 22.000 EUR und 18.000 EUR.", "aufgaben": [{"frage": "Summe aller f\u00fcnf Best\u00e4nde (in EUR)", "loesung": "30.000 + 26.000 + 34.000 + 22.000 + 18.000 = 130.000 EUR", "wert": 130000, "tol": 10, "einheit": "EUR"}, {"frage": "Durchschnittlicher Lagerbestand (in EUR)", "loesung": "130.000 / 5 = 26.000 EUR", "wert": 26000, "tol": 10, "einheit": "EUR"}, {"frage": "Umschlagsh\u00e4ufigkeit bei 208.000 EUR Wareneinsatz", "loesung": "208.000 / 26.000 = 8", "wert": 8, "tol": 0.1, "einheit": ""}]}];var GLOSSAR={"beschaffung": {"t": "Beschaffung", "d": "Der Einkauf aller Waren und Mittel, die ein Betrieb braucht. Im Einzelhandel geht es vor allem darum, die Verkaufsware rechtzeitig und in der richtigen Menge ins Regal zu bekommen."}, "lieferbereit": {"t": "Lieferbereitschaft", "d": "Die F\u00e4higkeit, eine Ware sofort abgeben zu k\u00f6nnen, wenn ein Kunde sie verlangt. Hohe Lieferbereitschaft bindet viel Kapital, niedrige kostet Umsatz."}, "kapitalbindung": {"t": "Kapitalbindung", "d": "Geld, das als Ware im Lager steckt und deshalb nicht f\u00fcr anderes zur Verf\u00fcgung steht. Es liegt im Regal, statt zu arbeiten \u2013 und verursacht Zinskosten."}, "fehlmenge": {"t": "Fehlmenge", "d": "Ware, die ein Kunde kaufen m\u00f6chte, die aber nicht vorr\u00e4tig ist. Die Folge sind entgangener Umsatz und im schlimmsten Fall der Verlust des Kunden an den Wettbewerber."}, "zielkonflikt": {"t": "Zielkonflikt", "d": "Zwei Ziele, die sich gegenseitig behindern: Erreicht man das eine besser, wird das andere schlechter. In der Lagerhaltung sind das hohe Lieferbereitschaft und niedrige Lagerkosten."}, "eisern": {"t": "Eiserner Bestand", "d": "Ein anderes Wort f\u00fcr Mindestbestand oder Sicherheitsbestand. <em>Eisern</em> bedeutet hier: Er wird im Normalfall nicht angetastet, sondern nur im Notfall angegriffen."}, "tagesverbrauch": {"t": "Tagesverbrauch", "d": "Die Menge einer Ware, die durchschnittlich an einem Tag verkauft wird. Man errechnet ihn aus dem Jahresabsatz geteilt durch die Zahl der Verkaufstage."}, "lieferzeit": {"t": "Lieferzeit", "d": "Die Zeit zwischen dem Absenden der Bestellung und dem Eintreffen der Ware. Auch Beschaffungszeit genannt. W\u00e4hrend dieser Zeit muss der vorhandene Bestand reichen."}, "disposition": {"t": "Disposition", "d": "Die Planung und Steuerung der Bestellungen: Was wird wann in welcher Menge geordert? Wer diese Aufgabe \u00fcbernimmt, hei\u00dft <em>Disponent</em>."}, "wawi": {"t": "Warenwirtschaftssystem", "d": "Ein Computersystem, das alle Warenbewegungen erfasst. Beim Kassieren wird der Bestand automatisch verringert \u2013 so ist jederzeit sichtbar, ob der Meldebestand erreicht ist."}, "wareneinsatz": {"t": "Wareneinsatz", "d": "Der Einkaufswert aller Waren, die in einer Periode verkauft wurden. Nicht zu verwechseln mit dem Umsatz \u2013 der z\u00e4hlt zu Verkaufspreisen."}, "umschlag": {"t": "Umschlagsh\u00e4ufigkeit", "d": "Wie oft der durchschnittliche Lagerbestand im Jahr verkauft und wieder aufgef\u00fcllt wird. Ein Wert von 12 hei\u00dft: Das Lager dreht sich etwa monatlich einmal komplett."}, "lagerdauer": {"t": "Durchschnittliche Lagerdauer", "d": "Wie viele Tage eine Ware im Schnitt im Lager liegt, bis sie verkauft wird. Je k\u00fcrzer, desto weniger Kapital ist gebunden."}, "lagerzins": {"t": "Lagerzinssatz", "d": "Der Zinsverlust daf\u00fcr, dass Geld als Ware im Lager gebunden ist. Er rechnet den Marktzinssatz auf die tats\u00e4chliche Lagerdauer herunter."}, "marktzins": {"t": "Marktzinssatz", "d": "Der \u00fcbliche Zinssatz, den man am Kapitalmarkt f\u00fcr Geld zahlen oder bekommen w\u00fcrde. Er dient als Ma\u00dfstab daf\u00fcr, was gebundenes Kapital kostet."}, "kommission": {"t": "Konsignationslager", "d": "Ein Lager beim H\u00e4ndler, dessen Ware noch dem Lieferanten geh\u00f6rt. Bezahlt wird erst bei Entnahme \u2013 der H\u00e4ndler spart dadurch Kapitalbindung."}, "jit": {"t": "Just-in-time", "d": "Englisch f\u00fcr <em>gerade rechtzeitig</em>. Die Ware wird genau dann angeliefert, wenn sie gebraucht wird. Das spart Lagerkosten, setzt aber sehr zuverl\u00e4ssige Lieferanten voraus."}, "absatzspitze": {"t": "Absatzspitze", "d": "Ein kurzer Zeitraum mit besonders hohem Verkauf \u2013 etwa vor Weihnachten, bei einer Werbeaktion oder bei einem Wetterumschwung. Der Mindestbestand soll solche Spitzen abfangen."}};
+var TOTAL=QUIZ.length;var gAns=0;
+
+function showTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.remove('active');});
+  var p=document.getElementById('tab-'+id);if(p)p.classList.add('active');
+  var b=document.querySelector('[data-tab="'+id+'"]');if(b)b.classList.add('active');
+  setTimeout(function(){window.scrollTo({top:0,behavior:'instant'});},0);
+  buildAufgaben(id);buildRechen(id);
+  if(id==='zuordnung')buildZuordnung();
+  if(id==='begriffe')buildBegriffe();
+  if(id==='simulation')zeichne();
+}
+function addScore(){
+  gAns=Math.min(gAns+1,TOTAL);
+  var f=document.getElementById('pb-fill'),l=document.getElementById('pb-pct');
+  if(f)f.style.width=Math.round(gAns/TOTAL*100)+'%';
+  if(l)l.textContent=gAns+' / '+TOTAL;
+}
+document.querySelectorAll('nav.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){showTab(this.getAttribute('data-tab'));});});
+document.querySelectorAll('[data-goto]').forEach(function(b){
+  b.addEventListener('click',function(){showTab(this.getAttribute('data-goto'));});});
+
+/* ============ SIMULATION ============ */
+var TAGE=60;
+var OX=62,OY=286,PW=700,PH=250,YMAX=800;
+function X(t){return OX+t*PW/TAGE;}
+function Y(m){return OY-m*PH/YMAX;}
+function n0(v){return Math.round(v).toLocaleString('de-DE');}
+
+function werte(){
+  return {tv:+document.getElementById('s-tv').value,
+          lz:+document.getElementById('s-lz').value,
+          mb:+document.getElementById('s-mb').value,
+          bm:+document.getElementById('s-bm').value};
+}
+function simuliere(w){
+  var melde=w.tv*w.lz+w.mb;
+  var hoechst=w.mb+w.bm;
+  var pts=[],best=hoechst,t=0,dt=0.1;
+  var offen=false,ankunft=0,bestellungen=[],lieferungen=[];
+  while(t<=TAGE+0.0001){
+    pts.push([t,best]);
+    if(offen&&t>=ankunft-0.0001){best+=w.bm;offen=false;lieferungen.push(t);pts.push([t,best]);}
+    if(!offen&&best<=melde+0.0001){offen=true;ankunft=t+w.lz;bestellungen.push(t);}
+    best-=w.tv*dt;
+    if(best<0)best=0;
+    t+=dt;
+  }
+  return {melde:melde,hoechst:hoechst,pts:pts,best:bestellungen,lief:lieferungen,
+          zyklus:w.bm/w.tv,warnung:(w.tv*w.lz>w.bm)};
+}
+function zeichne(){
+  var svg=document.getElementById('sim-svg');if(!svg)return;
+  var w=werte(),s=simuliere(w);
+  document.getElementById('v-tv').textContent=w.tv;
+  document.getElementById('v-lz').textContent=w.lz;
+  document.getElementById('v-mb').textContent=n0(w.mb);
+  document.getElementById('v-bm').textContent=n0(w.bm);
+  var g=document.getElementById('sim-dyn');
+  var o='';
+  /* Flaeche Mindestbestand */
+  o+='<rect x="'+OX+'" y="'+Y(w.mb).toFixed(1)+'" width="'+PW+'" height="'+(OY-Y(w.mb)).toFixed(1)+'" fill="#c84b31" opacity=".10"/>';
+  /* Hilfslinien */
+  [[w.mb,'#c84b31','Mindestbestand'],[s.melde,'#b8860b','Meldebestand'],[s.hoechst,'#2e7d32','H\u00f6chstbestand']]
+  .forEach(function(l){
+    if(l[0]>YMAX)return;
+    o+='<line x1="'+OX+'" y1="'+Y(l[0]).toFixed(1)+'" x2="'+(OX+PW)+'" y2="'+Y(l[0]).toFixed(1)
+      +'" stroke="'+l[1]+'" stroke-width="1.6" stroke-dasharray="6,4"/>';
+    o+='<text x="'+(OX+PW+5)+'" y="'+(Y(l[0])+3.5).toFixed(1)+'" font-size="9" fill="'+l[1]
+      +'" font-weight="bold">'+n0(l[0])+'</text>';
+  });
+  /* Bestellzeitpunkte */
+  s.best.forEach(function(t){
+    if(t>TAGE)return;
+    o+='<line x1="'+X(t).toFixed(1)+'" y1="'+Y(s.melde).toFixed(1)+'" x2="'+X(t).toFixed(1)+'" y2="'+OY
+      +'" stroke="#b8860b" stroke-width="1" stroke-dasharray="2,3" opacity=".8"/>';
+    o+='<circle cx="'+X(t).toFixed(1)+'" cy="'+Y(s.melde).toFixed(1)+'" r="4" fill="#b8860b"/>';
+    o+='<text x="'+X(t).toFixed(1)+'" y="'+(OY+24)+'" font-size="8" fill="#b8860b" text-anchor="middle" font-weight="bold">B</text>';
+  });
+  /* Lieferzeitpunkte */
+  s.lief.forEach(function(t){
+    if(t>TAGE)return;
+    o+='<circle cx="'+X(t).toFixed(1)+'" cy="'+Y(w.mb).toFixed(1)+'" r="4" fill="#2e7d32"/>';
+    o+='<text x="'+X(t).toFixed(1)+'" y="'+(OY+34)+'" font-size="8" fill="#2e7d32" text-anchor="middle" font-weight="bold">L</text>';
+  });
+  /* Bestandslinie */
+  var d='';
+  s.pts.forEach(function(p,i){
+    if(p[1]>YMAX)return;
+    d+=(d?' L ':'M ')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);
+  });
+  o+='<path d="'+d+'" fill="none" stroke="#1565c0" stroke-width="2.4" stroke-linejoin="round"/>';
+  g.innerHTML=o;
+  /* Kennzahlen */
+  document.getElementById('k-melde').textContent=n0(s.melde)+' St\u00fcck';
+  document.getElementById('k-hoechst').textContent=n0(s.hoechst)+' St\u00fcck';
+  document.getElementById('k-zyklus').textContent=s.zyklus.toFixed(1).replace('.',',')+' Tage';
+  document.getElementById('k-anzahl').textContent=s.best.length+' x';
+  document.getElementById('k-formel').innerHTML=
+    'Meldebestand = ('+w.tv+' St\u00fcck x '+w.lz+' Tage) + '+n0(w.mb)+' St\u00fcck = <strong>'+n0(s.melde)+' St\u00fcck</strong>';
+  /* Warnungen */
+  var wn=document.getElementById('sim-warn');
+  if(s.warnung){
+    wn.style.display='block';
+    wn.innerHTML='<strong>Achtung:</strong> Der Meldebestand liegt <em>\u00fcber</em> dem H\u00f6chstbestand. '
+      +'W\u00e4hrend der Lieferzeit wird mehr verbraucht ('+n0(w.tv*w.lz)+' St\u00fcck), als eine Bestellung liefert ('+n0(w.bm)
+      +' St\u00fcck). Es m\u00fcsste bereits nachbestellt werden, bevor die vorige Lieferung eintrifft. '
+      +'<strong>L\u00f6sung:</strong> Bestellmenge erh\u00f6hen oder Lieferzeit verk\u00fcrzen.';
+  } else if(s.hoechst>YMAX){
+    wn.style.display='block';
+    wn.innerHTML='<strong>Hinweis:</strong> Der H\u00f6chstbestand liegt \u00fcber dem darstellbaren Bereich von '+n0(YMAX)+' St\u00fcck. Die Kurve wird oben abgeschnitten.';
+  } else { wn.style.display='none'; }
+}
+function initSim(){
+  var svg=document.getElementById('sim-svg');if(!svg)return;
+  ['s-tv','s-lz','s-mb','s-bm'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.addEventListener('input',zeichne);el.addEventListener('change',zeichne);}
+  });
+  var rs=document.getElementById('sim-reset');
+  if(rs)rs.addEventListener('click',function(){
+    document.getElementById('s-tv').value=20;
+    document.getElementById('s-lz').value=5;
+    document.getElementById('s-mb').value=100;
+    document.getElementById('s-bm').value=300;
+    zeichne();});
+  document.querySelectorAll('.prst').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById('s-tv').value=b.getAttribute('data-tv');
+      document.getElementById('s-lz').value=b.getAttribute('data-lz');
+      document.getElementById('s-mb').value=b.getAttribute('data-mb');
+      document.getElementById('s-bm').value=b.getAttribute('data-bm');
+      zeichne();});
+  });
+  zeichne();
+}
+
+/* ============ FACHBEGRIFFE-QUIZ ============ */
+var BEGRIFFE=[{"k": "beschaffung", "f": "Was versteht man im Einzelhandel unter Beschaffung?", "o": ["Den Verkauf der Ware an die Endkunden - diese Aussage ist unzutreffend", "Den Einkauf aller Waren, die der Betrieb zum Weiterverkauf braucht", "Die Gestaltung des Verkaufsraums", "Die Schulung des Verkaufspersonals"], "c": 1, "l": "Beschaffung ist der Einkauf. Im Einzelhandel gilt: Verkauft werden kann nur, was vorher eingekauft wurde."}, {"k": "lieferbereit", "f": "Was bedeutet Lieferbereitschaft?", "o": ["Die Bereitschaft des Kunden, auf Ware zu warten", "Die Pflicht des Haendlers, jede Ware zu fuehren - das trifft nicht zu", "Die Faehigkeit, eine Ware sofort abgeben zu koennen", "Die Geschwindigkeit des Kassiervorgangs"], "c": 2, "l": "Hohe Lieferbereitschaft bedeutet volle Regale - das bindet allerdings viel Kapital. Niedrige Lieferbereitschaft kostet Umsatz."}, {"k": "kapitalbindung", "f": "Was ist mit Kapitalbindung gemeint?", "o": ["Geld, das als Ware im Lager steckt und nicht anderweitig zur Verfuegung steht", "Ein langfristiger Kreditvertrag mit der Hausbank", "Die Verpflichtung, Gewinne im Betrieb zu belassen was der Definition widerspricht", "Die Bindung an einen bestimmten Lieferer"], "c": 0, "l": "Ware im Regal ist Geld, das nicht arbeitet. Genau deshalb verursacht ein zu grosses Lager Zinskosten."}, {"k": "fehlmenge", "f": "Wann spricht man von einer Fehlmenge?", "o": ["Wenn zu viel Ware geliefert wurde", "Wenn die Ware beschaedigt im Lager ankommt", "Wenn beim Zaehlen ein Rechenfehler auftritt - das trifft nicht zu", "Wenn ein Kunde kaufen will, die Ware aber nicht vorraetig ist"], "c": 3, "l": "Die Folge sind entgangener Umsatz und im schlimmsten Fall der Verlust des Kunden an den Wettbewerber."}, {"k": "zielkonflikt", "f": "Was kennzeichnet einen Zielkonflikt?", "o": ["Zwei Ziele, die sich gegenseitig behindern", "Zwei Ziele, die sich gegenseitig verstaerken", "Ein Ziel, das gesetzlich verboten ist", "Ein Ziel ohne messbare Groesse"], "c": 0, "l": "Erreicht man das eine Ziel besser, wird das andere schlechter. In der Lagerhaltung sind das hohe Lieferbereitschaft und niedrige Kosten."}, {"k": "eisern", "f": "Was ist der eiserne Bestand?", "o": ["Der Bestand an Metallwaren im Sortiment", "Der Bestand, bei dem bestellt werden muss was in dieser Form nicht gilt", "Ein anderes Wort fuer Mindestbestand oder Sicherheitsbestand", "Der hoechste zulaessige Lagerbestand"], "c": 2, "l": "Eisern bedeutet: Er wird im Normalfall nicht angetastet, sondern dient nur als Reserve fuer Notfaelle."}, {"k": "tagesverbrauch", "f": "Wie ermittelt man den Tagesverbrauch?", "o": ["Lagerbestand geteilt durch die Lieferzeit - das trifft nicht zu", "Jahresabsatz geteilt durch die Zahl der Verkaufstage", "Bestellmenge mal Anzahl der Bestellungen", "Umsatz geteilt durch den Verkaufspreis"], "c": 1, "l": "Der Tagesverbrauch ist die durchschnittlich an einem Tag verkaufte Menge - eine zentrale Groesse fuer den Meldebestand."}, {"k": "lieferzeit", "f": "Welcher Zeitraum wird als Lieferzeit bezeichnet?", "o": ["Die Zeit zwischen Bestellung und Eintreffen der Ware", "Die Zeit zwischen Wareneingang und Einlagerung - das trifft nicht zu", "Die Oeffnungszeit des Geschaefts", "Die Zeit bis zum Verkauf des letzten Stuecks"], "c": 0, "l": "Auch Beschaffungszeit genannt. Waehrend dieser Zeit muss der vorhandene Bestand ausreichen - deshalb geht sie in den Meldebestand ein."}, {"k": "disposition", "f": "Was ist die Aufgabe der Disposition?", "o": ["Die Ware im Verkaufsraum zu platzieren", "Die Rechnungen der Lieferer zu pruefen", "Die Kasse am Tagesende abzurechnen", "Bestellungen zu planen und zu steuern"], "c": 3, "l": "Der Disponent entscheidet, was wann in welcher Menge bestellt wird. Im modernen Handel unterstuetzt ihn dabei das Warenwirtschaftssystem."}, {"k": "wawi", "f": "Was leistet ein Warenwirtschaftssystem beim Bestellpunktverfahren?", "o": ["Es verringert den Bestand beim Kassieren automatisch und meldet den Bestellpunkt", "Es verhandelt selbstaendig die Preise mit dem Lieferer was in dieser Form nicht gilt", "Es ersetzt die Inventur vollstaendig", "Es legt den Verkaufspreis der Ware fest"], "c": 0, "l": "Ohne aktuelle Bestandsdaten merkt niemand, wann der Meldebestand erreicht ist. Genau diese Ueberwachung uebernimmt das System."}, {"k": "wareneinsatz", "f": "Was versteht man unter dem Wareneinsatz?", "o": ["Den Umsatz zu Verkaufspreisen", "Den Wert des Lagers am Jahresanfang was in dieser Form nicht gilt", "Den Einkaufswert der in einer Periode verkauften Waren", "Die Summe aller Bestellkosten"], "c": 2, "l": "Achtung, haeufige Verwechslung: Der Wareneinsatz rechnet zu Einkaufspreisen, der Umsatz zu Verkaufspreisen."}, {"k": "umschlag", "f": "Was sagt die Umschlagshaeufigkeit aus?", "o": ["Wie viele Bestellungen im Jahr aufgegeben werden - das trifft nicht zu", "Wie oft der durchschnittliche Lagerbestand im Jahr umgesetzt wird", "Wie viele Tage die Ware im Lager liegt", "Wie hoch der Gewinn je Artikel ist"], "c": 1, "l": "Wareneinsatz geteilt durch durchschnittlichen Lagerbestand. Ein Wert von 12 bedeutet: Das Lager dreht sich etwa monatlich einmal komplett."}, {"k": "lagerdauer", "f": "Was gibt die durchschnittliche Lagerdauer an?", "o": ["Wie lange ein Lagervertrag laeuft", "Wie lange das Lager geoeffnet ist", "Wie viele Jahre ein Lagergebaeude genutzt wird - das trifft nicht zu", "Wie viele Tage eine Ware im Schnitt bis zum Verkauf liegt"], "c": 3, "l": "360 geteilt durch die Umschlagshaeufigkeit. Je kuerzer die Lagerdauer, desto weniger Kapital ist gebunden."}, {"k": "lagerzins", "f": "Was misst der Lagerzinssatz?", "o": ["Den Zinsverlust fuer das im Lager gebundene Kapital", "Die Zinsen fuer ein Darlehen zum Lagerbau", "Die Verzinsung des Eigenkapitals im Betrieb", "Den Zinssatz fuer verspaetete Kundenzahlungen - das trifft nicht zu"], "c": 0, "l": "Marktzinssatz mal durchschnittliche Lagerdauer geteilt durch 360. Er macht sichtbar, was es kostet, dass Geld im Regal liegt."}, {"k": "marktzins", "f": "Wofuer dient der Marktzinssatz in der Lagerrechnung?", "o": ["Als Vorgabe des Finanzamts fuer die Bewertung", "Als Massstab dafuer, was gebundenes Kapital kostet", "Als gesetzliche Obergrenze fuer Lieferantenkredite", "Als Grundlage fuer die Berechnung des Meldebestands"], "c": 1, "l": "Er ist der uebliche Zinssatz am Kapitalmarkt und dient als Vergleichsmassstab fuer die Kosten der Kapitalbindung."}, {"k": "kommission", "f": "Was kennzeichnet ein Konsignationslager?", "o": ["Das Lager wird von mehreren Haendlern gemeinsam genutzt - das trifft nicht zu", "Es duerfen nur Kommissionswaren gelagert werden", "Die Ware liegt beim Haendler, gehoert aber noch dem Lieferanten", "Das Lager befindet sich im Ausland"], "c": 2, "l": "Bezahlt wird erst bei Entnahme. Der Haendler spart dadurch Kapitalbindung und traegt kein Absatzrisiko fuer die Ware."}, {"k": "jit", "f": "Was bedeutet Just-in-time?", "o": ["Die Ware wird stets zum guenstigsten Preis beschafft", "Die Ware wird genau dann geliefert, wenn sie gebraucht wird", "Die Ware wird immer puenktlich zum Monatsersten bestellt - das trifft nicht zu", "Die Ware wird sofort nach Eingang verkauft"], "c": 1, "l": "Englisch fuer gerade rechtzeitig. Das spart Lagerkosten fast vollstaendig, setzt aber sehr zuverlaessige Lieferanten voraus."}, {"k": "absatzspitze", "f": "Was ist eine Absatzspitze?", "o": ["Der Artikel mit dem hoechsten Umsatz im Sortiment", "Der hoechste jemals erreichte Jahresumsatz", "Der teuerste Artikel einer Warengruppe", "Ein kurzer Zeitraum mit besonders hohem Verkauf"], "c": 3, "l": "Etwa vor Weihnachten, bei einer Werbeaktion oder bei einem Wetterumschwung. Genau solche Spitzen soll der Mindestbestand abfangen."}];
+var bgA=0,bgC=0;
+function buildBegriffe(){
+  var c=document.getElementById('bg-container');
+  if(!c||c.children.length>0)return;
+  BEGRIFFE.forEach(function(q,idx){
+    var g=GLOSSAR[q.k]||{t:''};
+    var bl=document.createElement('div');bl.className='quiz-block';
+    var nr=document.createElement('div');nr.className='quiz-nr';
+    nr.textContent='Begriff '+(idx+1)+' von '+BEGRIFFE.length+'  \u00b7  '+g.t;
+    var fr=document.createElement('div');fr.className='quiz-frage';fr.textContent=q.f;
+    var od=document.createElement('div');od.className='mc-opts';
+    var fb=document.createElement('div');fb.className='fb-box';
+    bl.appendChild(nr);bl.appendChild(fr);bl.appendChild(od);bl.appendChild(fb);
+    c.appendChild(bl);
+    q.o.forEach(function(o,oi){
+      var b=document.createElement('button');b.className='mc-btn';b.textContent=o;
+      b.addEventListener('click',function(){
+        bl.querySelectorAll('.mc-btn').forEach(function(x){x.disabled=true;});
+        var ok=(oi===q.c);
+        b.classList.add(ok?'correct':'wrong');
+        if(!ok)od.querySelectorAll('.mc-btn')[q.c].classList.add('correct');
+        fb.textContent=ok?q.l:('Nicht ganz. '+q.l);
+        fb.className='fb-box show '+(ok?'correct':'wrong');
+        bgA++;if(ok)bgC++;bgFort();
+        if(bgA===BEGRIFFE.length)setTimeout(bgErgebnis,700);
+      });
+      od.appendChild(b);});
+  });
+}
+function bgFort(){
+  var f=document.getElementById('bg-fill'),l=document.getElementById('bg-pct');
+  if(f)f.style.width=Math.round(bgA/BEGRIFFE.length*100)+'%';
+  if(l)l.textContent=bgA+' / '+BEGRIFFE.length;
+}
+function bgErgebnis(){
+  var card=document.getElementById('bg-result');if(!card)return;
+  card.style.display='block';
+  var pct=Math.round(bgC/BEGRIFFE.length*100);
+  var txt;
+  if(pct>=92)txt='Sehr gut \u2013 die Fachbegriffe sitzen.';
+  else if(pct>=81)txt='Gut. Sieh dir die wenigen Fehler noch einmal an.';
+  else if(pct>=67)txt='Befriedigend. Tippe die unterstrichenen Begriffe im Text noch einmal an.';
+  else if(pct>=50)txt='Ausreichend. Geh die Begriffe in den Kapiteln noch einmal durch.';
+  else txt='Arbeite die Kapitel noch einmal durch und tippe dabei jeden unterstrichenen Begriff an.';
+  var s=document.getElementById('bg-score');
+  if(s)s.textContent=bgC+' von '+BEGRIFFE.length+' richtig ('+pct+' %)';
+  var t=document.getElementById('bg-txt');if(t)t.textContent=txt;
+  var bt=document.querySelector('[data-tab="begriffe"]');if(bt)bt.classList.add('done');
+  var nv=document.querySelector('nav.tabs');var nh=nv?nv.offsetHeight:40;
+  var r=card.getBoundingClientRect();
+  window.scrollTo({top:window.pageYOffset+r.top-nh-8,behavior:'smooth'});
+}
+
+/* ============ GLOSSAR ============ */
+function initGlossar(){
+  var tip=document.createElement('div');tip.className='gl-tip';
+  document.body.appendChild(tip);
+  var aktiv=null;
+  function schliesse(){tip.style.display='none';if(aktiv)aktiv.classList.remove('aktiv');aktiv=null;}
+  function zeige(el){
+    var g=GLOSSAR[el.getAttribute('data-gl')];if(!g)return;
+    tip.innerHTML='<strong>'+g.t+'</strong><span class="gl-x">\u2715</span><p>'+g.d+'</p>';
+    tip.style.display='block';
+    var tw=Math.min(310,window.innerWidth-24);
+    tip.style.width=tw+'px';
+    var r=el.getBoundingClientRect();
+    var left=r.left+r.width/2-tw/2;
+    if(left<12)left=12;
+    if(left+tw>window.innerWidth-12)left=window.innerWidth-tw-12;
+    tip.style.left=(left+window.pageXOffset)+'px';
+    var th=tip.offsetHeight;
+    tip.style.top=((r.top-th-12>8)?(r.top+window.pageYOffset-th-10):(r.bottom+window.pageYOffset+10))+'px';
+    el.classList.add('aktiv');aktiv=el;
+    var xb=tip.querySelector('.gl-x');
+    if(xb)xb.addEventListener('click',function(e){e.stopPropagation();schliesse();});
+  }
+  document.querySelectorAll('.gl').forEach(function(el){
+    el.setAttribute('role','button');el.setAttribute('tabindex','0');
+    el.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(aktiv===el){schliesse();return;}
+      schliesse();zeige(el);});
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();
+        if(aktiv===el){schliesse();}else{schliesse();zeige(el);}}});
+  });
+  tip.addEventListener('click',function(e){e.stopPropagation();});
+  document.addEventListener('click',schliesse);
+  window.addEventListener('resize',schliesse);
+  document.querySelectorAll('nav.tabs button').forEach(function(b){
+    b.addEventListener('click',schliesse);});
+}
+/* ============ AUFGABEN ============ */
+function buildAufgaben(tabId){
+  var c=document.getElementById('aufg-'+tabId);
+  if(!c||c.children.length>0)return;
+  var qs=AUFG[tabId];if(!qs)return;
+  qs.forEach(function(q,qi){
+    var bl=document.createElement('div');bl.className='aufg-block';
+    var nr=document.createElement('div');nr.className='aufg-nr';
+    nr.textContent='Aufgabe '+(qi+1)+' von '+qs.length;
+    var fr=document.createElement('div');fr.className='aufg-frage';fr.textContent=q.q;
+    var op=document.createElement('div');op.className='aufg-opts';
+    var fb=document.createElement('div');fb.className='aufg-fb';
+    q.opts.forEach(function(o,oi){
+      var b=document.createElement('button');b.className='aufg-btn';b.textContent=o;
+      b.addEventListener('click',function(){
+        op.querySelectorAll('.aufg-btn').forEach(function(x){x.disabled=true;});
+        var ok=(oi===q.ok);
+        b.classList.add(ok?'correct':'wrong');
+        if(!ok)op.querySelectorAll('.aufg-btn')[q.ok].classList.add('correct');
+        fb.textContent=(ok?'\u2713 Richtig! ':'\u2717 Nicht ganz. ')+q.ex;
+        fb.className='aufg-fb show '+(ok?'correct':'wrong');});
+      op.appendChild(b);});
+    bl.appendChild(nr);bl.appendChild(fr);bl.appendChild(op);bl.appendChild(fb);
+    c.appendChild(bl);});
+}
+function buildRechen(tabId){
+  var c=document.getElementById('rechen-'+tabId);
+  if(!c||c.children.length>0)return;
+  RECHEN.filter(function(f){return f.tab===tabId;}).forEach(function(f){
+    var bl=document.createElement('div');bl.className='rechen-block';
+    var ti=document.createElement('div');ti.className='rechen-title';ti.textContent=f.titel;
+    var kx=document.createElement('p');kx.className='rechen-kontext';kx.textContent=f.kontext;
+    bl.appendChild(ti);bl.appendChild(kx);
+    f.aufgaben.forEach(function(a,i){
+      var row=document.createElement('div');row.className='rechen-row';
+      var fr=document.createElement('div');fr.className='rechen-frage';
+      fr.textContent=(i+1)+'. '+a.frage;
+      var wr=document.createElement('div');wr.className='rechen-inline';
+      var inp=document.createElement('input');
+      inp.type='text';inp.className='rechen-inp';inp.placeholder='Ergebnis';
+      inp.setAttribute('inputmode','decimal');
+      var un=document.createElement('span');un.className='rechen-unit';un.textContent=a.einheit;
+      var bt=document.createElement('button');bt.className='rechen-check';bt.textContent='Pr\u00fcfen';
+      var fb=document.createElement('div');fb.className='rechen-fb';
+      bt.addEventListener('click',function(){
+        var v=inp.value.replace(/\./g,'').replace(',','.').replace(/[^0-9.\-]/g,'');
+        var n=parseFloat(v);
+        var ok=!isNaN(n)&&Math.abs(n-a.wert)<=a.tol;
+        inp.className='rechen-inp '+(ok?'ok':'nok');
+        fb.textContent=(ok?'\u2713 Richtig! ':'\u2717 L\u00f6sung: ')+a.loesung;
+        fb.className='rechen-fb show '+(ok?'ok':'nok');});
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter')bt.click();});
+      wr.appendChild(inp);wr.appendChild(un);wr.appendChild(bt);
+      row.appendChild(fr);row.appendChild(wr);row.appendChild(fb);
+      bl.appendChild(row);});
+    c.appendChild(bl);});
+}
+function buildZuordnung(){
+  var c=document.getElementById('zu-container');
+  if(!c||c.children.length>0)return;
+  ZU_DATA.forEach(function(it){
+    var bl=document.createElement('div');bl.className='zu-block';
+    var nr=document.createElement('div');nr.className='zu-nr';
+    nr.textContent='Beschreibung '+it.nr+' von '+ZU_DATA.length;
+    var tx=document.createElement('div');tx.className='zu-text';tx.textContent=it.text;
+    var se=document.createElement('select');se.className='zu-sel';
+    var o0=document.createElement('option');o0.value='';o0.textContent='-- Begriff w\u00e4hlen --';
+    se.appendChild(o0);
+    ZU_OPTS.forEach(function(o){
+      var op=document.createElement('option');op.value=o;op.textContent=o;se.appendChild(op);});
+    var fb=document.createElement('div');fb.className='zu-fb';
+    se.addEventListener('change',function(){
+      if(!se.value)return;
+      var ok=(se.value===it.loesung);
+      se.className='zu-sel '+(ok?'ok':'nok');
+      fb.textContent=ok?('\u2713 Richtig! '+it.ex):('\u2717 Richtig w\u00e4re: '+it.loesung+'. '+it.ex);
+      fb.className='zu-fb show '+(ok?'ok':'nok');});
+    bl.appendChild(nr);bl.appendChild(tx);bl.appendChild(se);bl.appendChild(fb);
+    c.appendChild(bl);});
+}
+var qA=0,qC=0;
+function buildQuiz(){
+  var c=document.getElementById('quiz-container');if(!c)return;
+  QUIZ.forEach(function(q,idx){
+    var bl=document.createElement('div');bl.className='quiz-block';
+    var nr=document.createElement('div');nr.className='quiz-nr';
+    nr.textContent='Frage '+(idx+1)+' von '+QUIZ.length;
+    var fr=document.createElement('div');fr.className='quiz-frage';fr.textContent=q.frage;
+    var od=document.createElement('div');od.className='mc-opts';
+    var fb=document.createElement('div');fb.className='fb-box';
+    bl.appendChild(nr);bl.appendChild(fr);bl.appendChild(od);bl.appendChild(fb);
+    c.appendChild(bl);
+    q.opts.forEach(function(o,oi){
+      var b=document.createElement('button');b.className='mc-btn';b.textContent=o;
+      b.addEventListener('click',function(){
+        bl.querySelectorAll('.mc-btn').forEach(function(x){x.disabled=true;});
+        var ok=(oi===q.correct);
+        b.classList.add(ok?'correct':'wrong');
+        if(!ok)od.querySelectorAll('.mc-btn')[q.correct].classList.add('correct');
+        fb.textContent=ok?q.loes:('Nicht ganz. '+q.loes);
+        fb.className='fb-box show '+(ok?'correct':'wrong');
+        qA++;if(ok)qC++;addScore();
+        if(qA===QUIZ.length)setTimeout(showResult,700);});
+      od.appendChild(b);});});
+}
+function showResult(){
+  var card=document.getElementById('result-card');if(card)card.style.display='block';
+  var pct=Math.round(qC/QUIZ.length*100);
+  var note,txt;
+  if(pct>=92){note='1';txt='Sehr gut! Du beherrschst das Bestellpunktverfahren sicher.';}
+  else if(pct>=81){note='2';txt='Gut! Nur noch kleine L\u00fccken.';}
+  else if(pct>=67){note='3';txt='Befriedigend. Schau dir die Formeln noch einmal an.';}
+  else if(pct>=50){note='4';txt='Ausreichend. Arbeite die Best\u00e4nde und Kennzahlen noch einmal durch.';}
+  else if(pct>=30){note='5';txt='Noch nicht ausreichend. Nutze die Simulation, um die Zusammenh\u00e4nge zu sehen.';}
+  else {note='6';txt='Starte am besten noch einmal bei den Grundlagen.';}
+  var s=document.getElementById('res-score');
+  if(s)s.textContent=qC+' von '+QUIZ.length+' richtig ('+pct+' %)';
+  var n=document.getElementById('res-note');if(n)n.textContent='Note '+note;
+  var t=document.getElementById('res-txt');if(t)t.textContent=txt;
+  var qt=document.querySelector('[data-tab="quiz"]');if(qt)qt.classList.add('done');
+  var nv=document.querySelector('nav.tabs');var nh=nv?nv.offsetHeight:40;
+  var r=card.getBoundingClientRect();
+  window.scrollTo({top:window.pageYOffset+r.top-nh-8,behavior:'smooth'});
+}
+document.addEventListener('DOMContentLoaded',function(){
+  buildQuiz();buildAufgaben('grundlagen');initSim();initGlossar();});
+})();
+</script>
+</body>
+</html>

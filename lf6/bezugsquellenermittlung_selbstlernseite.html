@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bezugsquellenermittlung &ndash; Selbstlernseite</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--ink:#1a1a2e;--bg:#f5f0e8;--light:#faf7f2;--teal:#2d6e7e;--teal-l:#e4f0f3;
+--gold:#b8860b;--gold-l:#fdf6dc;--red:#c84b31;--red-l:#fdecea;--green:#2e7d32;--green-l:#e8f5e9;
+--border:#d4c8a8;--shadow:0 2px 8px rgba(26,26,46,.1);--r:6px;}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.7;}
+header{background:var(--ink);color:#fff;padding:1.7rem 1.5rem 1.4rem;text-align:center;}
+header .bc{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;margin-bottom:.4rem;}
+header h1{font-size:1.7rem;font-weight:normal;margin-bottom:.3rem;}
+header .desc{font-family:'Trebuchet MS',sans-serif;font-size:.83rem;color:#b0c0d8;max-width:640px;margin:0 auto;}
+.ps{background:#0d1124;padding:.5rem 1.5rem;display:flex;align-items:center;gap:.8rem;}
+.ps .lbl{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;white-space:nowrap;}
+.pb{flex:1;background:#2a3050;border-radius:99px;height:5px;}
+.pb-fill{height:100%;background:var(--teal);border-radius:99px;width:0;transition:width .4s;}
+.pb-pct{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;min-width:3.4rem;text-align:right;}
+nav.tabs{background:#fff;border-bottom:2px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:50;}
+nav.tabs::-webkit-scrollbar{display:none;}
+nav.tabs button{flex:0 0 auto;background:none;border:none;padding:.62rem .85rem;font-family:'Trebuchet MS',sans-serif;font-size:.76rem;font-weight:600;color:#666;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+nav.tabs button.active,nav.tabs button:hover{color:var(--teal);border-bottom-color:var(--teal);}
+nav.tabs button.done::after{content:' \2713';color:var(--green);font-size:.7rem;}
+main{max-width:900px;margin:0 auto;padding:1.4rem 1rem 3rem;}
+.tab-panel{display:none;scroll-margin-top:50px;}.tab-panel.active{display:block;}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1.4rem;margin-bottom:1rem;box-shadow:var(--shadow);scroll-margin-top:50px;}
+.card h2{font-size:1.02rem;color:var(--teal);margin-bottom:.6rem;}
+.card p,.card li{font-size:.92rem;line-height:1.72;margin-bottom:.3rem;}
+.card ul{padding-left:1.2rem;margin:.3rem 0;}
+.def-box{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:.75rem 1rem;margin:.6rem 0;font-size:.92rem;}
+.info-gold{background:var(--gold-l);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.info-teal{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.info-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0;}
+.gbox{border-radius:var(--r);padding:.85rem 1rem;border:2px solid;}
+.gbox .gt{font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:.3rem;}
+.gbox p{font-size:.86rem;margin:0;}
+table.t{width:100%;border-collapse:collapse;font-size:.86rem;margin:.6rem 0;}
+table.t th{background:var(--ink);color:#fff;font-family:'Trebuchet MS',sans-serif;font-size:.78rem;padding:.45rem .6rem;text-align:left;}
+table.t td{padding:.45rem .6rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;overflow-wrap:break-word;}
+table.t tr:nth-child(even) td{background:var(--light);}
+.formel{background:var(--ink);color:#e8f0fe;border-radius:var(--r);padding:.75rem 1rem;margin:.6rem 0;text-align:center;font-size:.92rem;}
+.formel .ft{font-family:'Trebuchet MS',sans-serif;font-size:.7rem;color:#8ca0be;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;}
+.formelbox{background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.7rem 1rem;margin-bottom:.8rem;font-family:'Trebuchet MS',sans-serif;font-size:.87rem;line-height:1.8;}
+.schritte{display:flex;flex-direction:column;gap:.45rem;margin-top:.5rem;}
+.schritt{display:flex;gap:.7rem;align-items:flex-start;background:var(--light);border:1px solid var(--border);border-radius:var(--r);padding:.6rem .8rem;font-size:.89rem;}
+.sn{background:var(--teal);color:#fff;width:1.55rem;height:1.55rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:.8rem;flex-shrink:0;}
+/* Simulation */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.check-btn{font-family:'Trebuchet MS',sans-serif;font-size:.8rem;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:4px;padding:.35rem .8rem;cursor:pointer;}
+.check-btn.grau{background:#777;}.check-btn.grau:hover{background:#5f5f5f;}
+
+
+/* Glossar */
+.gl{border-bottom:1.5px dotted var(--teal);cursor:help;color:inherit;}
+.gl::after{content:'?';font-family:'Trebuchet MS',sans-serif;font-size:.62em;font-weight:700;color:#fff;background:var(--teal);border-radius:50%;width:1.05em;height:1.05em;display:inline-flex;align-items:center;justify-content:center;vertical-align:super;margin-left:.15em;line-height:1;}
+.gl.aktiv{background:var(--gold-l);border-bottom-color:var(--gold);}
+.gl.aktiv::after{background:var(--gold);}
+.gl-tip{position:absolute;display:none;z-index:200;background:#fff;border:2px solid var(--teal);border-radius:var(--r);padding:.7rem .85rem .75rem;box-shadow:0 4px 16px rgba(26,26,46,.22);font-family:Georgia,serif;}
+.gl-tip strong{display:block;font-family:'Trebuchet MS',sans-serif;font-size:.85rem;color:var(--teal);margin-bottom:.3rem;padding-right:1.2rem;}
+.gl-tip p{font-size:.85rem;line-height:1.6;margin:0;color:var(--ink);}
+.gl-tip .gl-x{position:absolute;top:.35rem;right:.45rem;width:1.15rem;height:1.15rem;border:1px solid var(--teal);border-radius:3px;color:var(--teal);font-family:'Trebuchet MS',sans-serif;font-size:.72rem;line-height:1.05rem;text-align:center;cursor:pointer;}
+/* Aufgaben */
+.rechen-block{background:var(--light);border:1.5px solid var(--teal);border-radius:var(--r);padding:.95rem 1.1rem;margin-bottom:.85rem;}
+.rechen-title{font-family:'Trebuchet MS',sans-serif;font-size:.9rem;font-weight:700;color:var(--teal);margin-bottom:.3rem;}
+.rechen-kontext{font-size:.88rem;line-height:1.62;margin-bottom:.6rem;color:#333;overflow-wrap:break-word;}
+.rechen-row{margin-bottom:.6rem;}
+.rechen-frage{font-size:.88rem;font-weight:600;margin-bottom:.3rem;overflow-wrap:break-word;}
+.rechen-inline{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;}
+.rechen-inp{border:1.5px solid var(--border);border-radius:4px;padding:.3rem .5rem;font-size:.88rem;width:125px;font-family:Georgia,serif;text-align:right;}
+.rechen-inp.ok{border-color:var(--green);background:var(--green-l);}
+.rechen-inp.nok{border-color:var(--red);background:var(--red-l);}
+.rechen-unit{font-size:.83rem;color:#666;min-width:1.2rem;}
+.rechen-check{font-family:'Trebuchet MS',sans-serif;font-size:.78rem;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:4px;padding:.32rem .78rem;cursor:pointer;}
+.rechen-check:hover{background:#235a68;}
+.rechen-fb{font-size:.83rem;margin-top:.3rem;padding:.38rem .65rem;border-radius:4px;line-height:1.5;display:none;overflow-wrap:break-word;}
+.rechen-fb.show{display:block;}
+.rechen-fb.ok{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.rechen-fb.nok{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+.zu-block,.aufg-block{background:var(--light);border:1px solid var(--border);border-radius:var(--r);padding:.75rem .95rem;margin-bottom:.5rem;scroll-margin-top:50px;}
+.zu-nr,.aufg-nr{font-family:'Trebuchet MS',sans-serif;font-size:.72rem;font-weight:700;color:var(--teal);margin-bottom:.22rem;}
+.zu-text{font-size:.91rem;margin-bottom:.45rem;line-height:1.6;overflow-wrap:break-word;}
+.zu-sel{background:#fff;border:1.5px solid var(--border);border-radius:4px;padding:.32rem .55rem;font-size:.87rem;width:100%;max-width:300px;}
+.zu-sel.ok{border-color:var(--green);background:var(--green-l);}
+.zu-sel.nok{border-color:var(--red);background:var(--red-l);}
+.zu-fb{font-size:.84rem;margin-top:.35rem;line-height:1.55;display:none;padding:.42rem .7rem;border-radius:4px;overflow-wrap:break-word;}
+.zu-fb.show{display:block;}
+.zu-fb.ok{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.zu-fb.nok{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+.aufg-frage{font-size:.91rem;margin-bottom:.45rem;line-height:1.6;overflow-wrap:break-word;hyphens:auto;font-weight:600;}
+.aufg-opts{display:flex;flex-direction:column;gap:.28rem;}
+.aufg-btn{width:100%;white-space:normal;overflow-wrap:break-word;hyphens:auto;background:#fff;border:1.5px solid var(--border);border-radius:4px;padding:.5rem .8rem;font-size:.87rem;font-family:Georgia,serif;text-align:left;cursor:pointer;line-height:1.5;}
+.aufg-btn:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);}
+.aufg-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:600;}
+.aufg-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.aufg-btn:disabled{cursor:default;opacity:.92;}
+.aufg-fb{margin-top:.45rem;padding:.45rem .75rem;border-radius:4px;font-size:.85rem;line-height:1.6;display:none;overflow-wrap:break-word;}
+.aufg-fb.show{display:block;}
+.aufg-fb.correct{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.aufg-fb.wrong{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+.quiz-block{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--shadow);scroll-margin-top:50px;}
+.quiz-nr{font-family:'Trebuchet MS',sans-serif;font-size:.74rem;color:var(--teal);font-weight:700;margin-bottom:.25rem;}
+.quiz-frage{font-size:.94rem;font-weight:600;margin-bottom:.65rem;line-height:1.6;overflow-wrap:break-word;hyphens:auto;}
+.mc-opts{display:flex;flex-direction:column;gap:.3rem;}
+.mc-btn{width:100%;white-space:normal;overflow-wrap:break-word;hyphens:auto;background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.5rem .82rem;font-size:.88rem;font-family:Georgia,serif;text-align:left;cursor:pointer;line-height:1.5;}
+.mc-btn:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);}
+.mc-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:600;}
+.mc-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.mc-btn:disabled{cursor:default;opacity:.92;}
+.fb-box{margin-top:.5rem;padding:.55rem .82rem;border-radius:var(--r);font-size:.85rem;line-height:1.6;display:none;overflow-wrap:break-word;}
+.fb-box.show{display:block;}
+.fb-box.correct{background:var(--green-l);border-left:4px solid var(--green);color:#1b5e20;}
+.fb-box.wrong{background:var(--red-l);border-left:4px solid var(--red);color:#b71c1c;}
+.result-card{background:#fff;border:2px solid var(--teal);border-radius:var(--r);padding:1.4rem;text-align:center;}
+.result-score{font-size:1.32rem;color:#555;font-family:'Trebuchet MS',sans-serif;}
+.result-note{font-size:2.3rem;font-weight:700;color:var(--teal);margin:.3rem 0;}
+.tab-nav{display:flex;justify-content:space-between;margin-top:1.3rem;border-top:1px solid var(--border);padding-top:.85rem;gap:.5rem;}
+.btn-nav{font-family:'Trebuchet MS',sans-serif;font-size:.79rem;font-weight:700;padding:.42rem .85rem;border-radius:4px;border:1.5px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer;}
+.btn-nav:hover{background:var(--teal);color:#fff;}
+.btn-nav.primary{background:var(--teal);color:#fff;}
+@media print{nav.tabs,.ps,.tab-nav{display:none!important;}.tab-panel{display:block!important;}
+.gl::after{display:none;}.gl-tip{display:none!important;}
+.card{box-shadow:none!important;break-inside:avoid;}body{background:#fff!important;}@page{margin:1.5cm;}}
+@media(max-width:600px){.grid2{grid-template-columns:1fr;}header h1{font-size:1.33rem;}
+main{padding:1rem .7rem 2.5rem;}.aufg-btn,.mc-btn{font-size:.86rem;padding:.5rem .65rem;}}
+
+.stufen{display:flex;align-items:stretch;gap:.3rem;margin:.7rem 0;flex-wrap:wrap;}
+.stufe{flex:1;min-width:110px;background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.5rem .45rem;text-align:center;}
+.stufe.akt{background:var(--teal-l);border-color:var(--teal);border-width:2.5px;}
+.st{display:block;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:.78rem;color:#555;}
+.stufe.akt .st{color:var(--teal);}
+.sf{display:block;font-size:.73rem;color:#777;margin-top:.1rem;}
+.spf{align-self:center;color:var(--border);font-weight:700;}
+table.kalk{width:100%;max-width:520px;border-collapse:collapse;font-family:'Trebuchet MS',sans-serif;font-size:.87rem;margin:.6rem 0;}
+table.kalk td{padding:.3rem .6rem;border-bottom:1px solid #e6ddc4;}
+table.kalk td.k1{font-size:.78rem;color:#888;font-style:italic;}
+table.kalk td.num{text-align:right;font-variant-numeric:tabular-nums;}
+table.kalk tr.ab td{color:#b0483a;}
+table.kalk tr.zu td{color:#2e7d32;}
+table.kalk tr.s td{font-weight:700;background:var(--teal-l);border-bottom:1.5px solid var(--teal);}
+table.kalk tr.f td{font-weight:700;background:var(--ink);color:#fff;}
+table.kalk tr.f td.k1{color:#b0c0d8;}
+table.t tr.sum td{background:var(--teal-l);border-top:2px solid var(--teal);}
+
+.fall{background:var(--light);border-left:4px solid var(--ink);border-radius:0 var(--r) var(--r) 0;padding:.85rem 1.1rem;font-size:.9rem;line-height:1.68;}
+.denk{background:var(--gold-l);border:1.5px dashed var(--gold);border-radius:var(--r);padding:.75rem 1rem;margin-top:.7rem;font-size:.89rem;}
+.denk ul{padding-left:1.2rem;margin-top:.3rem;}
+.denk li{margin-bottom:.22rem;font-size:.88rem;}
+.dat{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.7rem 0;}
+.dk{border:2px solid;border-radius:var(--r);overflow:hidden;background:#fff;}
+.dkt{color:#fff;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:.85rem;padding:.42rem .75rem;}
+.dk p{font-size:.86rem;margin:.5rem .75rem .2rem;}
+.dk ul{font-size:.83rem;padding-left:2rem;margin:.2rem 0 .4rem;}
+.dk li{margin-bottom:.12rem;}
+.dkf{color:#777;font-size:.8rem!important;border-top:1px solid var(--border);padding-top:.4rem;margin:.4rem .75rem .55rem!important;}
+.nwg{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1.1rem;margin:.7rem 0;}
+.rg label{display:block;font-family:'Trebuchet MS',sans-serif;font-size:.8rem;color:#444;margin-bottom:.15rem;}
+.rv{font-weight:700;color:var(--teal);font-size:.9rem;}
+.rg input[type=range]{width:100%;accent-color:var(--teal);height:1.4rem;}
+.nwr{background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.6rem .8rem;margin-bottom:.45rem;}
+.nwr.sieg{border-color:var(--green);border-width:2.5px;background:var(--green-l);}
+.nwn{font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:.3rem;}
+.nwb{background:var(--green);color:#fff;font-size:.68rem;font-weight:700;padding:.1rem .45rem;border-radius:3px;letter-spacing:.03em;vertical-align:middle;}
+.nwbar{position:relative;background:#e8e0cc;border-radius:4px;height:1.5rem;overflow:hidden;}
+.nwfill{height:100%;border-radius:4px;transition:width .25s;}
+.nwv{position:absolute;right:.5rem;top:0;line-height:1.5rem;font-family:'Trebuchet MS',sans-serif;font-weight:700;font-size:.85rem;color:var(--ink);}
+.nwd{font-size:.75rem;color:#777;margin-top:.28rem;font-family:'Trebuchet MS',sans-serif;}
+.nwp{font-family:'Trebuchet MS',sans-serif;font-size:.77rem;font-weight:700;background:#fff;border:1.5px solid var(--gold);color:var(--gold);border-radius:4px;padding:.32rem .7rem;cursor:pointer;}
+.nwp:hover{background:var(--gold);color:#fff;}
+@media print{.nwg{display:none!important;}}
+@media(max-width:600px){.dat,.nwg{grid-template-columns:1fr;}}
+.bgbar{display:flex;align-items:center;gap:.7rem;background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.5rem .8rem;margin-bottom:.8rem;}
+.bgbar .bgl{font-family:'Trebuchet MS',sans-serif;font-size:.76rem;color:#666;white-space:nowrap;}
+.bgtrack{flex:1;background:#e8e0cc;border-radius:99px;height:6px;}
+.bgfill{height:100%;background:var(--teal);border-radius:99px;width:0;transition:width .35s;}
+.bgpct{font-family:'Trebuchet MS',sans-serif;font-size:.76rem;font-weight:700;color:var(--teal);min-width:3.4rem;text-align:right;}
+</style>
+</head>
+<body>
+<header>
+<div class="bc">Einzelhandel &rsaquo; Lernfeld 6: Waren beschaffen &rsaquo; Beschaffungsplanung</div>
+<h1>Bezugsquellenermittlung</h1>
+<p class="desc">Interne und externe Bezugsquellen &bull; prim&auml;r und sekund&auml;r &bull; Lieferantenauswahl mit interaktiver Nutzwertanalyse</p>
+</header>
+<div class="ps"><span class="lbl">Quiz-Fortschritt:</span>
+<div class="pb"><div class="pb-fill" id="pb-fill"></div></div>
+<span class="pb-pct" id="pb-pct">0 / 12</span></div>
+<nav class="tabs">
+<button class="active" data-tab="anlaesse">1 &ndash; Anl&auml;sse</button>
+<button data-tab="intern">2 &ndash; Interne Quellen</button>
+<button data-tab="extern">3 &ndash; Externe Quellen</button>
+<button data-tab="auswahl">4 &ndash; Lieferantenauswahl</button>
+<button data-tab="zuordnung">5 &ndash; Zuordnung</button>
+<button data-tab="begriffe">6 &ndash; Fachbegriffe</button><button data-tab="quiz">7 &ndash; Quiz</button>
+</nav>
+<main>
+
+<section class="tab-panel active" id="tab-anlaesse">
+<div class="card">
+<h2>Die letzte Stufe der Beschaffungsplanung</h2>
+<div class="stufen"><div class="stufe"><span class="st">Bedarfsplanung</span><span class="sf">Welche Waren?</span></div><span class="spf">&rarr;</span><div class="stufe"><span class="st">Mengenplanung</span><span class="sf">Wie viel?</span></div><span class="spf">&rarr;</span><div class="stufe"><span class="st">Zeitplanung</span><span class="sf">Wann?</span></div><span class="spf">&rarr;</span><div class="stufe"><span class="st">Preisplanung</span><span class="sf">Zu welchem Preis?</span></div><span class="spf">&rarr;</span><div class="stufe akt"><span class="st">Bezugsquellen</span><span class="sf">Von wem?</span></div></div>
+<div class="def-box">Die <span class="gl" data-gl="bezugsquelle">Bezugsquellenermittlung</span> beantwortet die Frage: <strong>Wo finde ich geeignete <span class="gl" data-gl="lieferer">Lieferer</span>?</strong></div>
+</div>
+
+<div class="card">
+<h2>Fallsituation: Der Lieferer f&auml;llt aus</h2>
+<div class="fall">
+<p>Die <strong>Schuhhaus Bergmann GmbH</strong> betreibt drei Filialen in Trier, Wittlich und Bitburg. An einem Montagmorgen erf&auml;hrt Gesch&auml;ftsf&uuml;hrerin Carola Bergmann aus der Zeitung, dass ihr Hauptlieferer f&uuml;r Damen- und Kinderschuhe <span class="gl" data-gl="insolvenz">Insolvenz</span> angemeldet hat. Ab sofort wird nicht mehr geliefert.</p>
+<p style="margin-top:.5rem;">Besonders heikel: In der Filiale Bitburg wartet man seit f&uuml;nf Wochen auf die Winterkollektion f&uuml;r Kinderschuhe. Das Wetter schl&auml;gt gerade um, die Nachfrage zieht an &ndash; und die Regale sind halb leer.</p>
+<p style="margin-top:.5rem;">Frau Bergmann beruft f&uuml;r den Nachmittag eine Besprechung mit ihren beiden Filialleitungen ein. Bis Freitag soll ein neuer Lieferer gefunden sein.</p>
+</div>
+<div class="denk">
+<strong>Denk kurz nach, bevor du weiterliest:</strong>
+<ul>
+<li>Wo w&uuml;rdest du <em>zuerst</em> suchen &ndash; und warum dort?</li>
+<li>Welche Unterlagen im eigenen Betrieb k&ouml;nnten jetzt weiterhelfen?</li>
+<li>Was h&auml;tte Frau Bergmann tun k&ouml;nnen, damit sie jetzt nicht unter Zeitdruck steht?</li>
+</ul>
+</div>
+</div>
+
+<div class="card">
+<h2>Wann wird die Suche n&ouml;tig?</h2>
+<table class="t">
+<thead><tr><th>Anlass</th><th>Beispiel</th></tr></thead>
+<tbody>
+<tr><td><strong>Ausfall des Lieferers</strong></td><td>Insolvenz, Betriebsaufgabe, Streik oder Lieferstopp</td></tr>
+<tr><td><strong>Unzufriedenheit</strong></td><td>Wiederholt versp&auml;tete Lieferungen, sinkende Qualit&auml;t, hohe Reklamationsquote</td></tr>
+<tr><td><strong>Sortimentserweiterung</strong></td><td>Das <span class="gl" data-gl="sortiment">Sortiment</span> wird um eine neue Warengruppe erg&auml;nzt, f&uuml;r die es noch keinen Lieferer gibt</td></tr>
+<tr><td><strong>Bessere Konditionen</strong></td><td>Der Markt wird beobachtet, um g&uuml;nstigere oder leistungsf&auml;higere Anbieter zu finden</td></tr>
+<tr><td><strong><span class="gl" data-gl="risikostreuung">Risikostreuung</span></strong></td><td>Eine Warengruppe soll bewusst von zwei Lieferern bezogen werden</td></tr>
+</tbody></table>
+<div class="info-red"><strong>Die Lehre aus dem Fall Bergmann:</strong> Wer sich vollst&auml;ndig auf einen Lieferer verl&auml;sst, steht bei dessen Ausfall sofort ohne Ware da. Eine gepflegte Liefererdatei und ein zweiter Anbieter je wichtiger Warengruppe sind die beste Vorsorge.</div>
+</div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>Kurzaufgaben &ndash; Anl&auml;sse</h2>
+<div id="aufg-anlaesse"></div></div>
+<div class="tab-nav"><span></span><button class="btn-nav primary" data-goto="intern">Weiter: Interne Quellen &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-intern">
+<div class="card">
+<h2>Zuerst im eigenen Haus suchen</h2>
+<div class="def-box"><strong>Interne Bezugsquellen</strong> sind Informationen, die im Betrieb bereits vorliegen &ndash; weil die Ware schon einmal bezogen wurde.</div>
+<p>Sie kosten nichts, sind sofort verf&uuml;gbar und beruhen auf eigener Erfahrung. Voraussetzung ist allerdings, dass die Daten gepflegt werden.</p>
+</div>
+
+<div class="card">
+<h2>Die vier Dateien</h2>
+<div class="dat">
+<div class="dk" style="border-color:#1565c0;">
+<div class="dkt" style="background:#1565c0;"><span class="gl" data-gl="warendatei">Warendatei</span></div>
+<p><strong>Beschreibt die Ware.</strong></p>
+<ul><li>Artikelnummer</li><li>Bezeichnung und Warengruppe</li><li>Preis und Bestand</li><li>Materialart, Risikoart</li></ul>
+<p class="dkf"><em>Frage: Was ist das f&uuml;r ein Artikel?</em></p></div>
+<div class="dk" style="border-color:#2e7d32;">
+<div class="dkt" style="background:#2e7d32;"><span class="gl" data-gl="liefererdatei">Liefererdatei</span></div>
+<p><strong>Beschreibt den Anbieter.</strong></p>
+<ul><li>Liefernummer und Name</li><li>Anschrift, Ansprechpartner</li><li><span class="gl" data-gl="bonitaet">Bonit&auml;t</span></li><li>Erfahrungen, <span class="gl" data-gl="termintreue">Termintreue</span></li></ul>
+<p class="dkf"><em>Frage: Wer ist dieser Lieferer?</em></p></div>
+<div class="dk" style="border-color:#b8860b;">
+<div class="dkt" style="background:#b8860b;"><span class="gl" data-gl="konditionendatei">Konditionendatei</span></div>
+<p><strong>Beschreibt die Bedingungen.</strong></p>
+<ul><li>Rabattstaffeln</li><li>Zahlungsziel und Skonto</li><li>Frachtregelung</li><li>Mindestbestellmengen</li></ul>
+<p class="dkf"><em>Frage: Zu welchen Bedingungen?</em></p></div>
+<div class="dk" style="border-color:#7b1fa2;">
+<div class="dkt" style="background:#7b1fa2;"><span class="gl" data-gl="bqdatei">Bezugsquellendatei</span></div>
+<p><strong>Verkn&uuml;pft beides.</strong></p>
+<ul><li>Verbindet Ware und Lieferer</li><li>Zeigt alle Anbieter je Artikel</li><li>Ersetzt das gedruckte Verzeichnis</li></ul>
+<p class="dkf"><em>Frage: Wer liefert diesen Artikel?</em></p></div>
+</div>
+<div class="info-gold"><strong>So h&auml;ngen sie zusammen:</strong> Die Warendatei sagt <em>was</em>, die Liefererdatei sagt <em>wer</em>, die Konditionendatei sagt <em>zu welchen Bedingungen</em> &ndash; und die Bezugsquellendatei stellt die Verbindung zwischen Ware und Lieferer her.</div>
+</div>
+
+<div class="card">
+<h2>Vorteile und Grenzen</h2>
+<div class="grid2">
+<div class="gbox" style="border-color:var(--green);background:var(--green-l);">
+<div class="gt" style="color:var(--green);">Vorteile</div>
+<ul style="font-size:.86rem;padding-left:1.1rem;margin-top:.3rem;">
+<li>sofort verf&uuml;gbar, kein Suchaufwand</li><li>keine Kosten</li>
+<li>Lieferer sind aus Erfahrung bekannt</li><li>Konditionen bereits ausgehandelt</li></ul></div>
+<div class="gbox" style="border-color:var(--red);background:var(--red-l);">
+<div class="gt" style="color:var(--red);">Grenzen</div>
+<ul style="font-size:.86rem;padding-left:1.1rem;margin-top:.3rem;">
+<li>nur bereits bekannte Lieferer</li><li>neue Anbieter bleiben unentdeckt</li>
+<li>Daten k&ouml;nnen veraltet sein</li><li>setzt gepflegte Dateien voraus</li></ul></div>
+</div>
+</div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>Kurzaufgaben &ndash; Interne Quellen</h2>
+<div id="aufg-intern"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="anlaesse">&larr; Anl&auml;sse</button>
+<button class="btn-nav primary" data-goto="extern">Weiter: Externe Quellen &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-extern">
+<div class="card">
+<h2>Der Blick nach au&szlig;en</h2>
+<p>Findet sich intern nichts Passendes, muss der <span class="gl" data-gl="beschaffungsmarkt">Beschaffungsmarkt</span> erkundet werden. Dabei unterscheidet man zwei Wege:</p>
+<div class="grid2">
+<div class="gbox" style="border-color:#1565c0;background:#e3f2fd;">
+<div class="gt" style="color:#1565c0;"><span class="gl" data-gl="primaer">Prim&auml;r</span> &ndash; aus erster Hand</div>
+<p style="font-size:.87rem;">Die Informationen werden <strong>eigens</strong> und <strong>unmittelbar</strong> am Markt eingeholt.</p>
+<ul style="font-size:.85rem;padding-left:1.1rem;margin-top:.35rem;">
+<li>Besuch von Messen und Ausstellungen</li>
+<li>schriftliche Anfragen und Angebotseinholung</li>
+<li>Vertreterbesuche im Gesch&auml;ft</li>
+<li>Betriebsbesichtigungen beim Hersteller</li>
+<li>Berichte der Einkaufsreisenden</li></ul></div>
+<div class="gbox" style="border-color:#e65100;background:#fff3e0;">
+<div class="gt" style="color:#e65100;"><span class="gl" data-gl="sekundaer">Sekund&auml;r</span> &ndash; aus zweiter Hand</div>
+<p style="font-size:.87rem;">Vorhandenes Material wird <strong>ausgewertet</strong>, das f&uuml;r andere Zwecke erstellt wurde.</p>
+<ul style="font-size:.85rem;padding-left:1.1rem;margin-top:.35rem;">
+<li>Branchenhandb&uuml;cher und Einkaufsf&uuml;hrer</li>
+<li>Internetportale und Firmendatenbanken</li>
+<li>Statistiken von Verb&auml;nden und Beh&ouml;rden</li>
+<li>Fachzeitschriften und Kataloge</li>
+<li>Auskunft von Kammern und Verb&auml;nden</li></ul></div>
+</div>
+<div class="info-teal"><strong>Eselsbr&uuml;cke:</strong> <em>Prim&auml;r</em> = ich hole die Information selbst und neu. <em>Sekund&auml;r</em> = die Information gab es schon, ich schaue nur nach.</div>
+</div>
+
+<div class="card">
+<h2>Welcher Weg wann?</h2>
+<table class="t">
+<thead><tr><th></th><th>Prim&auml;re Quellen</th><th>Sekund&auml;re Quellen</th></tr></thead>
+<tbody>
+<tr><td><strong>Aufwand</strong></td><td>hoch &ndash; Zeit, Reisekosten, Personal</td><td>gering &ndash; oft wenige Minuten</td></tr>
+<tr><td><strong>Aktualit&auml;t</strong></td><td>tagesaktuell</td><td>kann veraltet sein</td></tr>
+<tr><td><strong>Genauigkeit</strong></td><td>genau auf den eigenen Bedarf zugeschnitten</td><td>allgemein gehalten</td></tr>
+<tr><td><strong>Warenpr&uuml;fung</strong></td><td>m&ouml;glich &ndash; Ware kann angesehen und gepr&uuml;ft werden</td><td>nicht m&ouml;glich</td></tr>
+<tr><td><strong>Sinnvoll als</strong></td><td>zweiter Schritt zur genauen Pr&uuml;fung</td><td>erster Schritt f&uuml;r den &Uuml;berblick</td></tr>
+</tbody></table>
+<div class="info-green"><strong>Sinnvolle Reihenfolge:</strong> Erst intern nachsehen &ndash; dann sekund&auml;r einen &Uuml;berblick verschaffen &ndash; dann prim&auml;r gezielt Angebote einholen und die Ware pr&uuml;fen. So bleibt der Aufwand im Rahmen.</div>
+</div>
+
+<div class="card">
+<h2>Ein besonderer Weg: die Einkaufskooperation</h2>
+<p>Kleine Einzelh&auml;ndler haben allein wenig Verhandlungsmacht. In einer <span class="gl" data-gl="kooperation">Einkaufskooperation</span> schlie&szlig;en sie sich zusammen und bestellen &uuml;ber eine gemeinsame <span class="gl" data-gl="einkaufszentrale">Einkaufszentrale</span>.</p>
+<div class="grid2">
+<div class="gbox" style="border-color:var(--green);background:var(--green-l);">
+<div class="gt" style="color:var(--green);">Vorteile</div>
+<p style="font-size:.86rem;">Bessere Konditionen durch gro&szlig;e Mengen &bull; gemeinsame Werbung &bull; Beratung und Schulung &bull; Zugang zu Eigenmarken</p></div>
+<div class="gbox" style="border-color:var(--red);background:var(--red-l);">
+<div class="gt" style="color:var(--red);">Nachteile</div>
+<p style="font-size:.86rem;">Bezugsbindung an das vereinbarte Sortiment &bull; weniger eigener Spielraum &bull; Mitgliedsbeitr&auml;ge &bull; geringere Unterscheidbarkeit vom Wettbewerb</p></div>
+</div>
+</div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>Kurzaufgaben &ndash; Externe Quellen</h2>
+<div id="aufg-extern"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="intern">&larr; Interne Quellen</button>
+<button class="btn-nav primary" data-goto="auswahl">Weiter: Lieferantenauswahl &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-auswahl">
+<div class="card">
+<h2>Auswahlkriterien</h2>
+<p>Ist eine Liste m&ouml;glicher Lieferer gefunden, muss entschieden werden. Diese Kriterien z&auml;hlen:</p>
+<table class="t">
+<thead><tr><th>Kriterium</th><th>Was dahintersteckt</th></tr></thead>
+<tbody>
+<tr><td><strong>Preis und Konditionen</strong></td><td>Bezugspreis, Rabattstaffeln, Zahlungsziel, Skonto</td></tr>
+<tr><td><strong>Qualit&auml;t</strong></td><td>Verarbeitung, Haltbarkeit, Reklamationsquote, Zertifikate</td></tr>
+<tr><td><strong><span class="gl" data-gl="termintreue">Termintreue</span></strong></td><td>Lieferzeit und vor allem: werden Zusagen eingehalten?</td></tr>
+<tr><td><strong>Lieferbereitschaft</strong></td><td>Kann kurzfristig nachgeliefert werden? Wie gro&szlig; ist das Lager?</td></tr>
+<tr><td><strong>Service und <span class="gl" data-gl="kulanz">Kulanz</span></strong></td><td>Beratung, Umtausch, R&uuml;cknahme unverkaufter Saisonware, Werbematerial</td></tr>
+<tr><td><strong><span class="gl" data-gl="bonitaet">Bonit&auml;t</span></strong></td><td>Wirtschaftliche Stabilit&auml;t &ndash; droht ein Ausfall wie im Fall Bergmann?</td></tr>
+<tr><td><strong>Nachhaltigkeit</strong></td><td>Umwelt- und Sozialstandards, Transportwege, Verpackung</td></tr>
+</tbody></table>
+</div>
+
+<div class="card">
+<h2>Nutzwertanalyse: Probiere es selbst aus</h2>
+<p style="font-size:.89rem;color:#555;">Drei Lieferer bewerben sich um die Kinderschuhe der Schuhhaus Bergmann GmbH. Jeder wurde je Kriterium mit <strong>1 bis 10 Punkten</strong> bewertet. Verschiebe die Regler und beobachte, wie sich der Sieger &auml;ndert.</p>
+<div class="nwg">
+<div class="rg"><label for="g0">Bezugspreis <span class="rv" id="gv0">25 %</span></label>
+<input type="range" id="g0" min="0" max="100" step="5" value="25"></div>
+<div class="rg"><label for="g1">Lieferzeit <span class="rv" id="gv1">25 %</span></label>
+<input type="range" id="g1" min="0" max="100" step="5" value="25"></div>
+<div class="rg"><label for="g2">Qualit&auml;t <span class="rv" id="gv2">25 %</span></label>
+<input type="range" id="g2" min="0" max="100" step="5" value="25"></div>
+<div class="rg"><label for="g3">Service <span class="rv" id="gv3">25 %</span></label>
+<input type="range" id="g3" min="0" max="100" step="5" value="25"></div>
+</div>
+<div id="nw-box"></div>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem;align-items:center;">
+<span style="font-family:'Trebuchet MS',sans-serif;font-size:.78rem;color:#666;">Situationen:</span>
+<button class="nwp" data-g="25,25,25,25">Alles gleich wichtig</button>
+<button class="nwp" data-g="70,10,10,10">Preis entscheidet</button>
+<button class="nwp" data-g="10,70,10,10">Termindruck</button>
+<button class="nwp" data-g="10,10,40,40">Premiumsegment</button>
+</div>
+<div class="info-gold" style="margin-top:.8rem;"><strong>Was du beobachten sollst:</strong> Je nach <span class="gl" data-gl="gewichtung">Gewichtung</span> gewinnt ein <em>anderer</em> Lieferer &ndash; obwohl sich an den Punktzahlen nichts &auml;ndert. Genau deshalb muss die Gewichtung <strong>vorher</strong> festgelegt werden. Wer erst bewertet und dann gewichtet, kann jedes Wunschergebnis herstellen.</div>
+<div class="denk">
+<strong>Aufgaben zur Simulation:</strong>
+<ul>
+<li>Bei welcher Gewichtung gewinnt Nordwind? Was sagt das &uuml;ber diesen Lieferer aus?</li>
+<li>Stelle &bdquo;Termindruck&ldquo; ein. Warum passt das zur Lage der Filiale Bitburg im Fallbeispiel?</li>
+<li>Ziehe alle Regler auf 0 bis auf einen. Was macht die <span class="gl" data-gl="nutzwert">Nutzwertanalyse</span> dann noch &ndash; und was geht dabei verloren?</li>
+<li>Welche Gewichtung w&uuml;rdest du Frau Bergmann empfehlen? Begr&uuml;nde deine Entscheidung.</li>
+</ul>
+</div>
+</div>
+
+<div class="card">
+<h2>So rechnest du selbst</h2>
+<div class="formel"><div class="ft">Nutzwert eines Lieferers</div>
+Summe aus (Punktzahl &times; Gewichtung) &divide; Summe der Gewichtungen</div>
+<p style="font-size:.89rem;"><strong>Beispiel Sattler &amp; Co.</strong> bei der Gewichtung Preis 40 %, Lieferzeit 30 %, Qualit&auml;t 20 %, Service 10 %:</p>
+<div class="formelbox">
+Preis: 5 &times; 40 % = 2,0<br>
+Lieferzeit: 9 &times; 30 % = 2,7<br>
+Qualit&auml;t: 8 &times; 20 % = 1,6<br>
+Service: 7 &times; 10 % = 0,7<br>
+<strong>Nutzwert = 2,0 + 2,7 + 1,6 + 0,7 = 7,0</strong>
+</div>
+<div class="info-teal">Rechne zur &Uuml;bung die beiden anderen Lieferer mit derselben Gewichtung aus und pr&uuml;fe dein Ergebnis, indem du die Regler auf 40, 30, 20 und 10 stellst.</div>
+</div>
+
+<div class="card" style="border-color:var(--teal);">
+<h2>Kurzaufgaben &ndash; Lieferantenauswahl</h2>
+<div id="aufg-auswahl"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="extern">&larr; Externe Quellen</button>
+<button class="btn-nav primary" data-goto="zuordnung">Weiter: Zuordnung &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-zuordnung">
+<div class="card">
+<h2>Zuordnungs&uuml;bung &ndash; 12 Beschreibungen</h2>
+<p style="font-size:.87rem;color:#666;margin-bottom:.7rem;">Welcher Begriff passt zu welcher Beschreibung?</p>
+<div id="zu-container"></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="auswahl">&larr; Lieferantenauswahl</button>
+<button class="btn-nav primary" data-goto="begriffe">Weiter: Fachbegriffe &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-begriffe">
+<div class="card">
+<h2>Fachbegriffe wiederholen &ndash; 19 Fragen</h2>
+<p style="font-size:.88rem;color:#555;">Hier kommen alle Begriffe noch einmal dran, die auf dieser Seite als antippbare Erkl&auml;rung hinterlegt sind. Wenn du unsicher bist: Die Begriffe stehen in den Kapiteln unterstrichen im Text &ndash; ein Tipp darauf zeigt die Erkl&auml;rung.</p>
+<div class="bgbar"><span class="bgl">Bearbeitet:</span>
+<div class="bgtrack"><div class="bgfill" id="bg-fill"></div></div>
+<span class="bgpct" id="bg-pct">0 / 19</span></div>
+<div id="bg-container"></div></div>
+<div class="card" id="bg-result" style="display:none;">
+<h2 style="text-align:center;">Ergebnis Fachbegriffe</h2>
+<div class="result-card"><div class="result-score" id="bg-score">&ndash;</div>
+<p id="bg-txt" style="font-size:.94rem;color:#444;margin-top:.4rem;"></p></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="zuordnung">&larr; Zuordnung</button>
+<button class="btn-nav primary" data-goto="quiz">Weiter: Quiz &rarr;</button></div>
+</section>
+
+<section class="tab-panel" id="tab-quiz">
+<div class="card"><h2>Abschlussquiz &ndash; 12 Fragen</h2><div id="quiz-container"></div></div>
+<div class="card" id="result-card" style="display:none;">
+<h2 style="text-align:center;">Dein Ergebnis</h2>
+<div class="result-card"><div class="result-score" id="res-score">&ndash;</div>
+<div class="result-note" id="res-note">&ndash;</div>
+<p id="res-txt" style="font-size:.94rem;color:#444;"></p></div></div>
+<div class="tab-nav"><button class="btn-nav" data-goto="begriffe">&larr; Fachbegriffe</button><span></span></div>
+</section>
+
+</main>
+<script>
+(function(){
+"use strict";
+var AUFG={"anlaesse": [{"q": "Wann muss ein Einzelhaendler neue Bezugsquellen suchen?", "opts": ["Wenn der bisherige Lieferer ausfaellt oder das Sortiment erweitert wird", "Nur zu Beginn eines neuen Geschaeftsjahres", "Ausschliesslich bei einer Betriebsvergroesserung", "Nur wenn das Warenwirtschaftssystem gewechselt wird was in dieser Form nicht gilt"], "ok": 0, "ex": "Typische Anlaesse sind: Insolvenz oder Ausfall des Lieferers, Unzufriedenheit mit Qualitaet oder Lieferzeit, Aufnahme neuer Waren ins Sortiment sowie der Wunsch nach besseren Konditionen."}, {"q": "Warum sollte ein Haendler nicht dauerhaft von einem einzigen Lieferer abhaengen?", "opts": ["Weil das gesetzlich untersagt ist", "Weil Einzellieferanten stets teurer sind", "Weil Rabatte nur bei mehreren Lieferern gewaehrt werden - das trifft nicht zu", "Weil bei dessen Ausfall die Warenversorgung sofort gefaehrdet ist"], "ok": 3, "ex": "Faellt der einzige Lieferer aus, steht der Haendler ohne Ware da. Mehrere Bezugsquellen verteilen dieses Risiko und staerken zugleich die Verhandlungsposition."}, {"q": "Was ist der erste Schritt, wenn eine bereits bekannte Ware nachbestellt werden soll?", "opts": ["Eine Anzeige in der Fachpresse schalten", "Ein Blick in die eigenen Dateien des Betriebs", "Der Besuch einer internationalen Messe", "Eine Anfrage bei der Industrie- und Handelskammer"], "ok": 1, "ex": "Wurde die Ware schon einmal bezogen, sind die Daten im Haus vorhanden. Interne Quellen sind schneller und kostenlos - externe Suche lohnt erst, wenn intern nichts zu finden ist."}, {"q": "Welches Ziel verfolgt die Bezugsquellenermittlung?", "opts": ["Die Bestellmenge rechnerisch zu optimieren - das trifft nicht zu", "Den Verkaufspreis der Ware festzulegen", "Geeignete Lieferer zu finden und auszuwaehlen", "Den Lagerbestand dauerhaft zu senken"], "ok": 2, "ex": "Sie ist die letzte Stufe der Beschaffungsplanung und beantwortet die Frage: Wo finde ich geeignete Lieferer fuer die benoetigte Ware?"}, {"q": "Warum ist die Pflege einer Liefererdatei wichtig?", "opts": ["Weil bei Bedarf sofort auf geprueft gute Lieferer zurueckgegriffen werden kann", "Weil sie handelsrechtlich zwingend vorgeschrieben ist was in dieser Form nicht gilt", "Weil sie den Einkaufspreis automatisch senkt", "Weil ohne sie keine Bestellung moeglich waere"], "ok": 0, "ex": "Faellt ein Lieferer aus, muss es schnell gehen. Eine gepflegte Datei mit Erfahrungswerten spart dann Tage - und schuetzt vor Fehlentscheidungen unter Zeitdruck."}], "intern": [{"q": "Was sind interne Bezugsquellen?", "opts": ["Lieferer aus dem eigenen Bundesland", "Angebote von Messen und Ausstellungen", "Informationen aus den eigenen Aufzeichnungen des Betriebs", "Auskuenfte der Industrie- und Handelskammer - das trifft nicht zu"], "ok": 2, "ex": "Intern heisst: im eigenen Haus vorhanden. Dazu gehoeren alle Dateien und Unterlagen, die aus frueheren Geschaeften stammen - Waren-, Liefer-, Konditionen- und Bezugsquellendatei."}, {"q": "Welche Angaben enthaelt die Warendatei?", "opts": ["Name, Anschrift und Bonitaet der Lieferer", "Artikelnummer, Bezeichnung, Warengruppe, Preis und Bestand", "Zahlungsziele und Skontosaetze der Lieferer - das trifft nicht zu", "Umsatzstatistiken der gesamten Branche"], "ok": 1, "ex": "Die Warendatei beschreibt die Ware selbst: Artikelnummer, Bezeichnung, Warengruppe, Preise, Bestaende. Angaben zum Lieferer stehen dagegen in der Liefererdatei."}, {"q": "Wo sind Zahlungsziel und Skontosatz eines Lieferers hinterlegt?", "opts": ["In der Warendatei", "In der Bezugsquellendatei", "In der Kundendatei", "In der Konditionendatei"], "ok": 3, "ex": "Die Konditionendatei sammelt alle Liefer- und Zahlungsbedingungen. So lassen sich die Konditionen verschiedener Lieferer schnell vergleichen."}, {"q": "Welche Aufgabe hat die Bezugsquellendatei?", "opts": ["Sie stellt die Verbindung zwischen Ware und Lieferer her", "Sie speichert die Umsatzzahlen der letzten Jahre", "Sie erfasst die Kundenwuensche des Verkaufspersonals - das trifft nicht zu", "Sie berechnet automatisch den Meldebestand"], "ok": 0, "ex": "Sie beantwortet die Frage: Wer liefert diesen Artikel? Damit verknuepft sie Warendatei und Liefererdatei - die elektronische Fassung eines Bezugsquellenverzeichnisses."}, {"q": "Was ist der Hauptvorteil interner Bezugsquellen?", "opts": ["Sie liefern stets die guenstigsten Preise am Markt", "Sie enthalten immer alle Lieferer einer Branche", "Sie sind sofort verfuegbar, kostenlos und durch Erfahrung geprueft", "Sie sind gesetzlich vorgeschrieben und daher zuverlaessig - das trifft nicht zu"], "ok": 2, "ex": "Kein Suchaufwand, keine Kosten, und die Lieferer sind aus der Praxis bekannt. Der Nachteil: Neue oder guenstigere Anbieter am Markt bleiben unentdeckt."}], "extern": [{"q": "Was kennzeichnet primaere Bezugsquellen?", "opts": ["Es werden vorhandene Statistiken und Verzeichnisse ausgewertet - das trifft nicht zu", "Die Informationen werden direkt am Beschaffungsmarkt selbst eingeholt", "Sie stammen ausschliesslich aus dem eigenen Betrieb", "Sie sind grundsaetzlich kostenlos verfuegbar"], "ok": 1, "ex": "Primaer heisst: unmittelbar und eigens fuer diesen Zweck erhoben - durch Messebesuche, Anfragen, Vertretergespraeche oder Betriebsbesichtigungen."}, {"q": "Welches Beispiel gehoert zu den sekundaeren Bezugsquellen?", "opts": ["Ein Branchenverzeichnis oder Einkaufsfuehrer", "Ein Gespraech mit einem Handelsvertreter", "Der Besuch einer Fachmesse", "Eine Betriebsbesichtigung beim Hersteller - das trifft nicht zu"], "ok": 0, "ex": "Sekundaere Quellen wurden bereits fuer andere Zwecke erstellt und werden nun ausgewertet: Branchenbuecher, Einkaufsfuehrer, Statistiken, Fachzeitschriften, Internetportale."}, {"q": "Welcher Vorteil spricht fuer den Messebesuch als Bezugsquelle?", "opts": ["Er verursacht keinerlei Kosten fuer den Betrieb", "Messeangebote sind unbefristet gueltig", "Die Preise sind auf Messen gesetzlich festgelegt was in dieser Form nicht gilt", "Viele Anbieter lassen sich an einem Ort vergleichen und Ware pruefen"], "ok": 3, "ex": "Auf einer Messe sieht man die Ware, spricht direkt mit Anbietern und vergleicht in kurzer Zeit viele Alternativen. Oft gibt es zudem befristete Messerabatte."}, {"q": "Warum sind sekundaere Bezugsquellen meist der erste Schritt der externen Suche?", "opts": ["Weil sie gesetzlich vorgeschrieben sind", "Weil sie stets vollstaendiger sind als primaere Quellen - das trifft nicht zu", "Weil sie schnell und mit geringem Aufwand einen Ueberblick verschaffen", "Weil sie verbindliche Preise enthalten"], "ok": 2, "ex": "Ein Blick ins Branchenverzeichnis oder Internet kostet Minuten. Erst danach lohnt der aufwendigere Schritt, gezielt Angebote einzuholen oder Messen zu besuchen."}, {"q": "Was ist ein Nachteil sekundaerer Bezugsquellen?", "opts": ["Sie sind fuer Einzelhaendler nicht zugaenglich - das trifft nicht zu", "Die Angaben koennen veraltet oder unvollstaendig sein", "Sie verursachen sehr hohe Reisekosten", "Sie liefern ausschliesslich Preisangaben"], "ok": 1, "ex": "Verzeichnisse und Statistiken bilden immer die Vergangenheit ab. Ob ein Lieferer heute noch liefert und zu welchen Konditionen, muss zusaetzlich geklaert werden."}], "auswahl": [{"q": "Welches Kriterium gehoert NICHT zur Lieferantenbewertung?", "opts": ["Preis und Konditionen", "Liefertreue und Lieferzeit", "Qualitaet und Reklamationsquote", "Die Farbe des Firmenlogos"], "ok": 3, "ex": "Bewertet werden Preis, Qualitaet, Termintreue, Service, Zuverlaessigkeit und zunehmend auch Umwelt- und Sozialstandards. Das Erscheinungsbild spielt keine Rolle."}, {"q": "Was versteht man unter der Bonitaet eines Lieferers?", "opts": ["Die Anzahl seiner Beschaeftigten was in dieser Form nicht gilt", "Die Qualitaet seiner Verpackung", "Seine Zahlungsfaehigkeit und wirtschaftliche Stabilitaet", "Die Groesse seines Lagers"], "ok": 2, "ex": "Bonitaet meint die wirtschaftliche Zuverlaessigkeit. Ein Lieferer kurz vor der Insolvenz kann Anzahlungen gefaehrden und faellt womoeglich mitten in der Saison aus."}, {"q": "Wie funktioniert eine Nutzwertanalyse?", "opts": ["Jedes Kriterium wird gewichtet und mit Punkten bewertet", "Es wird ausschliesslich der niedrigste Preis gewaehlt", "Der Lieferer mit der laengsten Geschaeftsbeziehung erhaelt den Zuschlag", "Es entscheidet das Los unter den Bewerbern"], "ok": 0, "ex": "Erst werden die Kriterien gewichtet, dann jeder Lieferer je Kriterium mit Punkten bewertet. Punkte mal Gewicht ergibt den Nutzwert - der hoechste gewinnt."}, {"q": "Warum muss die Gewichtung VOR der Bewertung festgelegt werden?", "opts": ["Weil die Software das so verlangt", "Weil die Gewichtung sonst nachtraeglich auf das Wunschergebnis zugeschnitten wird", "Weil sonst die Punktzahlen falsch berechnet werden", "Weil die Gewichtung immer 100 Prozent ergeben muss - diese Aussage ist unzutreffend"], "ok": 1, "ex": "Wer erst bewertet und dann gewichtet, kann jedes gewuenschte Ergebnis erzeugen. Die Reihenfolge sichert eine ehrliche und nachvollziehbare Entscheidung."}, {"q": "Was spricht dafuer, mehrere Lieferer fuer dieselbe Warengruppe zu haben?", "opts": ["Die Rabatte steigen dadurch automatisch", "Die Lagerkosten sinken dadurch deutlich - das trifft nicht zu", "Die Bestellabwicklung wird einfacher", "Geringere Abhaengigkeit und bessere Verhandlungsposition"], "ok": 3, "ex": "Wer Alternativen hat, kann bei Ausfall sofort wechseln und in Verhandlungen glaubwuerdig auftreten. Der Preis dafuer ist ein hoeherer Verwaltungsaufwand."}]};var QUIZ=[{"id": "q1", "frage": "An welcher Stelle der Beschaffungsplanung steht die Bezugsquellenermittlung?", "opts": ["Als letzte der fuenf Stufen", "Am Anfang, vor der Bedarfsplanung", "Zwischen Bedarfs- und Mengenplanung", "Sie gehoert nicht dazu"], "correct": 0, "loes": "Die Reihenfolge lautet: Bedarf, Menge, Zeit, Preis, Bezugsquellen. Zuletzt wird geklaert, von wem beschafft wird."}, {"id": "q2", "frage": "Was sind interne Bezugsquellen?", "opts": ["Lieferer aus der eigenen Region", "Kostenlose Angebote aus dem Internet - das trifft nicht zu", "Informationen aus den eigenen Dateien des Betriebs", "Auskuenfte von Fachverbaenden"], "correct": 2, "loes": "Intern heisst: im eigenen Haus vorhanden. Waren-, Liefer-, Konditionen- und Bezugsquellendatei entstehen aus frueheren Geschaeften."}, {"id": "q3", "frage": "Welche Datei enthaelt Name, Anschrift und Bonitaet der Lieferer?", "opts": ["Die Warendatei", "Die Liefererdatei", "Die Konditionendatei", "Die Bezugsquellendatei"], "correct": 1, "loes": "Die Liefererdatei beschreibt den Lieferer selbst. Die Warendatei beschreibt dagegen die Ware."}, {"id": "q4", "frage": "Wo findet man das Zahlungsziel eines Lieferers?", "opts": ["In der Warendatei", "In der Liefererdatei", "In der Bezugsquellendatei", "In der Konditionendatei"], "correct": 3, "loes": "Die Konditionendatei sammelt alle Liefer- und Zahlungsbedingungen - so lassen sich Konditionen schnell vergleichen."}, {"id": "q5", "frage": "Welches Beispiel ist eine primaere Bezugsquelle?", "opts": ["Der Besuch einer Fachmesse", "Ein Branchenverzeichnis", "Eine Umsatzstatistik des Verbands", "Die Gelben Seiten"], "correct": 0, "loes": "Primaere Quellen werden unmittelbar am Beschaffungsmarkt erhoben: Messen, Anfragen, Vertreterbesuche, Betriebsbesichtigungen."}, {"id": "q6", "frage": "Welches Beispiel ist eine sekundaere Bezugsquelle?", "opts": ["Ein Vertreterbesuch im Geschaeft", "Eine telefonische Anfrage beim Hersteller", "Ein Einkaufsfuehrer oder Branchenhandbuch", "Eine Betriebsbesichtigung"], "correct": 2, "loes": "Sekundaere Quellen wurden fuer andere Zwecke erstellt und werden nun ausgewertet: Verzeichnisse, Statistiken, Fachzeitschriften, Internetportale."}, {"id": "q7", "frage": "Was bedeutet Bonitaet?", "opts": ["Die Verpackungsqualitaet", "Die Zahlungsfaehigkeit und wirtschaftliche Stabilitaet", "Die Liefergeschwindigkeit", "Die Groesse des Sortiments - diese Aussage ist unzutreffend"], "correct": 1, "loes": "Ein Lieferer mit schlechter Bonitaet kann mitten in der Saison ausfallen. Deshalb gehoert die Bonitaet in jede Liefererdatei."}, {"id": "q8", "frage": "Warum sollte man interne Quellen zuerst pruefen?", "opts": ["Weil sie gesetzlich Vorrang haben", "Weil externe Quellen unzuverlaessig sind", "Weil sie stets die niedrigsten Preise bieten - diese Aussage ist unzutreffend", "Weil sie sofort verfuegbar, kostenlos und durch Erfahrung geprueft sind"], "correct": 3, "loes": "Kein Suchaufwand, keine Kosten, bekannte Lieferer. Erst wenn intern nichts Passendes vorliegt, lohnt die externe Suche."}, {"id": "q9", "frage": "Was ist ein Nachteil interner Bezugsquellen?", "opts": ["Neue oder guenstigere Anbieter am Markt bleiben unentdeckt", "Sie verursachen hohe Reisekosten", "Sie sind nur einmal jaehrlich abrufbar was in dieser Form nicht gilt", "Sie enthalten keine Artikelnummern"], "correct": 0, "loes": "Wer nur im eigenen Haus sucht, verpasst Marktentwicklungen. Deshalb sollte der Markt regelmaessig auch extern beobachtet werden."}, {"id": "q10", "frage": "Wie ermittelt man bei der Nutzwertanalyse den Nutzwert?", "opts": ["Punktzahl plus Gewichtung", "Gewichtung geteilt durch Punktzahl", "Punktzahl mal Gewichtung, dann alle Werte addieren", "Nur die hoechste Einzelpunktzahl zaehlt - das trifft nicht zu"], "correct": 2, "loes": "Jede Punktzahl wird mit ihrer Gewichtung multipliziert. Die Summe aller gewichteten Punkte ergibt den Nutzwert - der hoechste gewinnt."}, {"id": "q11", "frage": "Was spricht fuer mehrere Lieferer je Warengruppe?", "opts": ["Der Verwaltungsaufwand sinkt", "Geringere Abhaengigkeit und bessere Verhandlungsposition", "Die Lagerkosten sinken automatisch was in dieser Form nicht gilt", "Die Umsatzsteuer entfaellt"], "correct": 1, "loes": "Wer Alternativen hat, ist bei einem Ausfall handlungsfaehig und kann in Verhandlungen glaubwuerdig auftreten."}, {"id": "q12", "frage": "Welcher Anlass macht die Suche nach neuen Bezugsquellen noetig?", "opts": ["Ein Wechsel des Kassensystems", "Der Umbau des Verkaufsraums", "Eine Aenderung der Ladenoeffnungszeiten - das trifft nicht zu", "Die Insolvenz des bisherigen Hauptlieferers"], "correct": 3, "loes": "Faellt ein Lieferer aus, muss schnell Ersatz her. Weitere Anlaesse: Sortimentserweiterung, Unzufriedenheit, Wunsch nach besseren Konditionen."}];var ZU_DATA=[{"nr": 1, "text": "Enthaelt Artikelnummer, Bezeichnung, Warengruppe, Preis und Bestand.", "loesung": "Warendatei", "ex": "Sie beschreibt die Ware selbst - nicht den Lieferer."}, {"nr": 2, "text": "Enthaelt Name, Anschrift, Ansprechpartner und Bonitaet der Anbieter.", "loesung": "Liefererdatei", "ex": "Sie beschreibt den Geschaeftspartner - Grundlage jeder schnellen Reaktion bei Lieferausfall."}, {"nr": 3, "text": "Sammelt Zahlungsziele, Skontosaetze und Lieferbedingungen.", "loesung": "Konditionendatei", "ex": "Sie macht die Konditionen verschiedener Lieferer unmittelbar vergleichbar."}, {"nr": 4, "text": "Verknuepft Ware und Lieferer und beantwortet die Frage: Wer liefert was?", "loesung": "Bezugsquellendatei", "ex": "Die elektronische Fassung eines Bezugsquellenverzeichnisses."}, {"nr": 5, "text": "Der Einkaeufer besucht eine Fachmesse und spricht dort mit Anbietern.", "loesung": "Primaere Bezugsquelle", "ex": "Die Information wird unmittelbar am Beschaffungsmarkt eingeholt."}, {"nr": 6, "text": "Ein Handelsvertreter stellt im Geschaeft die neue Kollektion vor.", "loesung": "Primaere Bezugsquelle", "ex": "Direkter Kontakt zum Anbieter - ebenfalls unmittelbar erhoben."}, {"nr": 7, "text": "Der Einkaeufer schlaegt in einem Branchenhandbuch nach.", "loesung": "Sekundaere Bezugsquelle", "ex": "Das Verzeichnis wurde fuer andere Zwecke erstellt und wird nun ausgewertet."}, {"nr": 8, "text": "Eine Umsatzstatistik des Fachverbands wird ausgewertet.", "loesung": "Sekundaere Bezugsquelle", "ex": "Vorhandenes Material aus zweiter Hand - schnell verfuegbar, aber moeglicherweise veraltet."}, {"nr": 9, "text": "Die wirtschaftliche Zuverlaessigkeit und Zahlungsfaehigkeit eines Lieferers.", "loesung": "Bonitaet", "ex": "Ein wichtiges Auswahlkriterium - besonders bei Anzahlungen und langfristigen Vertraegen."}, {"nr": 10, "text": "Kriterien werden gewichtet, mit Punkten bewertet und zu einer Gesamtzahl verrechnet.", "loesung": "Nutzwertanalyse", "ex": "Macht Entscheidungen bei mehreren Kriterien nachvollziehbar und dokumentierbar."}, {"nr": 11, "text": "Mehrere Einzelhaendler schliessen sich zusammen, um gemeinsam guenstiger einzukaufen.", "loesung": "Einkaufskooperation", "ex": "Durch Buendelung der Mengen erreichen auch kleine Betriebe bessere Konditionen."}, {"nr": 12, "text": "Der Betrieb bezieht eine Warengruppe bewusst von zwei Lieferern statt von einem.", "loesung": "Risikostreuung", "ex": "Faellt einer aus, ist die Versorgung gesichert - und die Verhandlungsposition ist staerker."}];var ZU_OPTS=["Warendatei", "Liefererdatei", "Konditionendatei", "Bezugsquellendatei", "Primaere Bezugsquelle", "Sekundaere Bezugsquelle", "Bonitaet", "Nutzwertanalyse", "Einkaufskooperation", "Risikostreuung"];
+var RECHEN=[];var GLOSSAR={"bezugsquelle": {"t": "Bezugsquelle", "d": "Jede M\u00f6glichkeit, an eine Ware zu kommen \u2013 also jeder Lieferer und jede Information dar\u00fcber, wo eine Ware zu bekommen ist."}, "lieferer": {"t": "Lieferer", "d": "Wer Waren liefert. Auch <em>Lieferant</em> genannt. Im Einzelhandel meist Hersteller, Gro\u00dfh\u00e4ndler oder eine Einkaufszentrale."}, "bonitaet": {"t": "Bonit\u00e4t", "d": "Die wirtschaftliche Zuverl\u00e4ssigkeit und Zahlungsf\u00e4higkeit eines Gesch\u00e4ftspartners. Von lateinisch <em>bonitas</em> = G\u00fcte. Ein Lieferer mit schlechter Bonit\u00e4t kann mitten in der Saison ausfallen."}, "insolvenz": {"t": "Insolvenz", "d": "Zahlungsunf\u00e4higkeit \u2013 ein Unternehmen kann seine Rechnungen nicht mehr bezahlen. Es folgt ein gerichtliches Verfahren, das meist zur Schlie\u00dfung oder zum Verkauf f\u00fchrt."}, "sortiment": {"t": "Sortiment", "d": "Die Gesamtheit aller Waren, die ein Handelsbetrieb anbietet. Wird es erweitert, m\u00fcssen neue Bezugsquellen gefunden werden."}, "primaer": {"t": "Prim\u00e4re Bezugsquelle", "d": "Informationen, die <em>unmittelbar</em> am Beschaffungsmarkt eingeholt werden \u2013 durch Messebesuche, Anfragen, Vertretergespr\u00e4che oder Betriebsbesichtigungen. <em>Prim\u00e4r</em> hei\u00dft <em>urspr\u00fcnglich, aus erster Hand</em>."}, "sekundaer": {"t": "Sekund\u00e4re Bezugsquelle", "d": "Vorhandenes Material, das f\u00fcr andere Zwecke erstellt wurde und nun ausgewertet wird: Branchenb\u00fccher, Statistiken, Einkaufsf\u00fchrer, Internetportale. <em>Sekund\u00e4r</em> hei\u00dft <em>aus zweiter Hand</em>."}, "warendatei": {"t": "Warendatei", "d": "Eine Tabelle mit allen Angaben zur Ware selbst: Artikelnummer, Bezeichnung, Warengruppe, Preis, Bestand. Sie beschreibt <em>was</em>, nicht <em>von wem</em>."}, "liefererdatei": {"t": "Liefererdatei", "d": "Eine Tabelle mit allen Angaben zu den Anbietern: Liefernummer, Name, Anschrift, Ansprechpartner, Bonit\u00e4t und Erfahrungen aus fr\u00fcheren Lieferungen."}, "konditionendatei": {"t": "Konditionendatei", "d": "Hier stehen die Liefer- und Zahlungsbedingungen jedes Lieferers: Rabatte, Zahlungsziel, Skonto, Frachtregelung. So werden Konditionen unmittelbar vergleichbar."}, "bqdatei": {"t": "Bezugsquellendatei", "d": "Sie verkn\u00fcpft Warendatei und Liefererdatei und beantwortet die Frage: <em>Wer liefert diesen Artikel?</em> Die elektronische Fassung eines Bezugsquellenverzeichnisses."}, "nutzwert": {"t": "Nutzwertanalyse", "d": "Ein Bewertungsverfahren f\u00fcr Entscheidungen mit mehreren Kriterien: Jedes Kriterium erh\u00e4lt eine Gewichtung, jeder Anbieter eine Punktzahl. Punkte mal Gewicht ergibt den Nutzwert."}, "gewichtung": {"t": "Gewichtung", "d": "Wie wichtig ein Kriterium im Vergleich zu den anderen ist, angegeben in Prozent. Alle Gewichtungen zusammen ergeben 100 %."}, "kooperation": {"t": "Einkaufskooperation", "d": "Ein Zusammenschluss selbst\u00e4ndiger Einzelh\u00e4ndler, die gemeinsam einkaufen. Durch die gr\u00f6\u00dfere Bestellmenge erhalten auch kleine Betriebe gute Konditionen. Auch <em>Einkaufsverband</em> genannt."}, "einkaufszentrale": {"t": "Einkaufszentrale", "d": "Die gemeinsame Beschaffungsstelle einer Einkaufskooperation. Sie b\u00fcndelt die Bestellungen aller Mitglieder und verhandelt f\u00fcr sie mit den Herstellern."}, "beschaffungsmarkt": {"t": "Beschaffungsmarkt", "d": "Der Markt, auf dem ein Betrieb <em>einkauft</em> \u2013 im Gegensatz zum Absatzmarkt, auf dem er verkauft. Hier tritt der H\u00e4ndler als Nachfrager auf."}, "risikostreuung": {"t": "Risikostreuung", "d": "Das Risiko wird auf mehrere Schultern verteilt \u2013 hier: auf mehrere Lieferer. F\u00e4llt einer aus, liefern die anderen weiter."}, "termintreue": {"t": "Termintreue", "d": "Wie zuverl\u00e4ssig ein Lieferer die zugesagten Liefertermine einh\u00e4lt. Eines der wichtigsten Auswahlkriterien \u2013 versp\u00e4tete Ware bedeutet leere Regale."}, "kulanz": {"t": "Kulanz", "d": "Entgegenkommen \u00fcber die gesetzliche Pflicht hinaus \u2013 etwa wenn ein Lieferer unverkaufte Saisonware zur\u00fccknimmt, obwohl er es nicht m\u00fcsste."}};
+var TOTAL=QUIZ.length;var gAns=0;
+
+function showTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.remove('active');});
+  var p=document.getElementById('tab-'+id);if(p)p.classList.add('active');
+  var b=document.querySelector('[data-tab="'+id+'"]');if(b)b.classList.add('active');
+  setTimeout(function(){window.scrollTo({top:0,behavior:'instant'});},0);
+  buildAufgaben(id);buildRechen(id);
+  if(id==='auswahl')nwZeichne();
+  if(id==='zuordnung')buildZuordnung();
+  if(id==='begriffe')buildBegriffe();
+}
+function addScore(){
+  gAns=Math.min(gAns+1,TOTAL);
+  var f=document.getElementById('pb-fill'),l=document.getElementById('pb-pct');
+  if(f)f.style.width=Math.round(gAns/TOTAL*100)+'%';
+  if(l)l.textContent=gAns+' / '+TOTAL;
+}
+document.querySelectorAll('nav.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){showTab(this.getAttribute('data-tab'));});});
+document.querySelectorAll('[data-goto]').forEach(function(b){
+  b.addEventListener('click',function(){showTab(this.getAttribute('data-goto'));});});
+
+
+/* ============ NUTZWERTANALYSE ============ */
+var NW={"kriterien": ["Bezugspreis", "Lieferzeit", "Qualit\u00e4t", "Service"], "lieferer": [{"n": "Nordwind Gro\u00dfhandel", "p": [9, 4, 6, 5], "f": "#1565c0"}, {"n": "Sattler & Co.", "p": [5, 9, 8, 7], "f": "#e65100"}, {"n": "Vitrex Handels-KG", "p": [6, 6, 9, 9], "f": "#2e7d32"}]};
+function nwWerte(){
+  return [+document.getElementById('g0').value,+document.getElementById('g1').value,
+          +document.getElementById('g2').value,+document.getElementById('g3').value];
+}
+function nwZeichne(){
+  var box=document.getElementById('nw-box');if(!box)return;
+  var gw=nwWerte(),sum=gw.reduce(function(a,b){return a+b;},0);
+  for(var i=0;i<4;i++){
+    var el=document.getElementById('gv'+i);
+    if(el)el.textContent=sum>0?Math.round(gw[i]/sum*100)+' %':'0 %';
+  }
+  var erg=NW.lieferer.map(function(l){
+    var w=sum>0?l.p.reduce(function(a,p,i){return a+p*gw[i];},0)/sum:0;
+    return {n:l.n,w:w,f:l.f,p:l.p};
+  });
+  var max=Math.max.apply(null,erg.map(function(e){return e.w;}));
+  var o='';
+  erg.forEach(function(e){
+    var sieger=(Math.abs(e.w-max)<0.005);
+    o+='<div class="nwr'+(sieger?' sieg':'')+'">'
+      +'<div class="nwn">'+e.n+(sieger?' <span class="nwb">bester Nutzwert</span>':'')+'</div>'
+      +'<div class="nwbar"><div class="nwfill" style="width:'+(e.w/10*100).toFixed(1)+'%;background:'+e.f+';"></div>'
+      +'<span class="nwv">'+e.w.toFixed(2).replace('.',',')+'</span></div>'
+      +'<div class="nwd">'+NW.kriterien.map(function(k,i){
+          return k+' '+e.p[i]+' \u00d7 '+(sum>0?Math.round(gw[i]/sum*100):0)+' %';}).join(' \u00b7 ')+'</div>'
+      +'</div>';
+  });
+  box.innerHTML=o;
+  var s=document.getElementById('nw-sum');
+  if(s)s.textContent=sum;
+}
+function initNW(){
+  if(!document.getElementById('nw-box'))return;
+  ['g0','g1','g2','g3'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.addEventListener('input',nwZeichne);el.addEventListener('change',nwZeichne);}
+  });
+  document.querySelectorAll('.nwp').forEach(function(b){
+    b.addEventListener('click',function(){
+      ['g0','g1','g2','g3'].forEach(function(id,i){
+        document.getElementById(id).value=b.getAttribute('data-g').split(',')[i];});
+      nwZeichne();});
+  });
+  nwZeichne();
+}
+
+
+/* ============ FACHBEGRIFFE-QUIZ ============ */
+var BEGRIFFE=[{"k": "bezugsquelle", "f": "Was ist eine Bezugsquelle?", "o": ["Ein Beleg ueber den Wareneingang", "Jede Moeglichkeit, an eine benoetigte Ware zu kommen", "Der Ort, an dem die Ware gelagert wird - das trifft nicht zu", "Die Rechnung des Lieferers"], "c": 1, "l": "Gemeint ist jeder Lieferer und jede Information darueber, wo eine Ware zu bekommen ist."}, {"k": "lieferer", "f": "Wer wird als Lieferer bezeichnet?", "o": ["Der Fahrer, der die Ware anliefert was in dieser Form nicht gilt", "Der Kunde, der die Ware abholt", "Der Mitarbeiter im Wareneingang", "Wer Waren liefert, also Hersteller oder Grosshaendler"], "c": 3, "l": "Auch Lieferant genannt. Im Einzelhandel meist Hersteller, Grosshaendler oder eine Einkaufszentrale."}, {"k": "bonitaet", "f": "Was sagt die Bonitaet eines Lieferers aus?", "o": ["Seine wirtschaftliche Zuverlaessigkeit und Zahlungsfaehigkeit", "Die Qualitaet seiner Verpackung - diese Aussage ist unzutreffend", "Die Groesse seines Sortiments", "Die Zahl seiner Beschaeftigten"], "c": 0, "l": "Von lateinisch bonitas gleich Guete. Ein Lieferer mit schlechter Bonitaet kann mitten in der Saison ausfallen."}, {"k": "insolvenz", "f": "Was bedeutet Insolvenz?", "o": ["Eine voruebergehende Betriebsferienzeit", "Zahlungsunfaehigkeit des Unternehmens", "Eine Umstellung des Sortiments", "Ein Wechsel der Rechtsform"], "c": 1, "l": "Das Unternehmen kann seine Rechnungen nicht mehr bezahlen. Es folgt ein gerichtliches Verfahren, das meist zur Schliessung fuehrt."}, {"k": "sortiment", "f": "Was bezeichnet der Begriff Sortiment?", "o": ["Die Anordnung der Ware im Regal", "Die Sortierung der Ware nach Groessen", "Die Gesamtheit aller Waren, die ein Betrieb anbietet", "Die Auswahl der Lieferanten eines Betriebs - das trifft nicht zu"], "c": 2, "l": "Wird das Sortiment erweitert, muessen fuer die neuen Warengruppen auch neue Bezugsquellen gefunden werden."}, {"k": "primaer", "f": "Was kennzeichnet eine primaere Bezugsquelle?", "o": ["Sie stammt aus den eigenen Dateien des Betriebs - das trifft nicht zu", "Sie ist immer kostenlos verfuegbar", "Sie wird nur einmal jaehrlich ausgewertet", "Die Information wird unmittelbar am Beschaffungsmarkt eingeholt"], "c": 3, "l": "Primaer heisst urspruenglich, aus erster Hand: Messebesuche, Anfragen, Vertretergespraeche, Betriebsbesichtigungen."}, {"k": "sekundaer", "f": "Was ist eine sekundaere Bezugsquelle?", "o": ["Vorhandenes Material, das fuer andere Zwecke erstellt wurde", "Ein persoenliches Gespraech mit dem Hersteller - das trifft nicht zu", "Der Besuch einer Fachmesse", "Eine Betriebsbesichtigung beim Lieferer"], "c": 0, "l": "Sekundaer heisst aus zweiter Hand: Branchenbuecher, Statistiken, Einkaufsfuehrer, Internetportale."}, {"k": "warendatei", "f": "Welche Angaben stehen in der Warendatei?", "o": ["Name und Anschrift der Lieferer", "Artikelnummer, Bezeichnung, Warengruppe, Preis und Bestand", "Zahlungsziele und Skontosaetze", "Umsatzzahlen der gesamten Branche was in dieser Form nicht gilt"], "c": 1, "l": "Sie beschreibt die Ware selbst und beantwortet die Frage: Was ist das fuer ein Artikel?"}, {"k": "liefererdatei", "f": "Was enthaelt die Liefererdatei?", "o": ["Die Bestaende aller Artikel", "Die Verkaufspreise des Sortiments", "Name, Anschrift, Ansprechpartner und Bonitaet der Anbieter", "Die Rabattstaffeln der Warengruppen was in dieser Form nicht gilt"], "c": 2, "l": "Sie beschreibt den Geschaeftspartner und beantwortet die Frage: Wer ist dieser Lieferer?"}, {"k": "konditionendatei", "f": "Wozu dient die Konditionendatei?", "o": ["Sie erfasst die Wuensche der Stammkunden", "Sie berechnet den Meldebestand automatisch", "Sie speichert die Umsatzentwicklung der Vorjahre - das trifft nicht zu", "Sie sammelt Zahlungsziele, Skontosaetze und Lieferbedingungen"], "c": 3, "l": "Sie beantwortet die Frage: Zu welchen Bedingungen? So werden die Konditionen verschiedener Lieferer vergleichbar."}, {"k": "bqdatei", "f": "Welche Aufgabe hat die Bezugsquellendatei?", "o": ["Sie verknuepft Warendatei und Liefererdatei", "Sie ersetzt die jaehrliche Inventur", "Sie erfasst alle Kundenreklamationen", "Sie berechnet die optimale Bestellmenge - das trifft nicht zu"], "c": 0, "l": "Sie beantwortet die Frage: Wer liefert diesen Artikel? Damit ist sie die elektronische Fassung eines Bezugsquellenverzeichnisses."}, {"k": "nutzwert", "f": "Wie ermittelt man bei der Nutzwertanalyse den Nutzwert?", "o": ["Man addiert Punktzahl und Gewichtung", "Man multipliziert Punktzahl mit Gewichtung und addiert alle Werte", "Man teilt die Gewichtung durch die Punktzahl was in dieser Form nicht gilt", "Man nimmt nur die hoechste Einzelpunktzahl"], "c": 1, "l": "Jede Punktzahl wird mit ihrer Gewichtung multipliziert. Die Summe aller gewichteten Punkte ergibt den Nutzwert."}, {"k": "gewichtung", "f": "Was gibt die Gewichtung eines Kriteriums an?", "o": ["Wie viele Punkte ein Anbieter erhalten hat", "Wie viele Kriterien insgesamt geprueft werden - das trifft nicht zu", "Wie wichtig das Kriterium im Vergleich zu den anderen ist", "Wie schwer die bestellte Ware ist"], "c": 2, "l": "Angegeben in Prozent. Alle Gewichtungen zusammen ergeben 100 Prozent - und sie muessen vor der Bewertung feststehen."}, {"k": "kooperation", "f": "Was ist eine Einkaufskooperation?", "o": ["Ein Vertrag zwischen Haendler und einem einzigen Lieferer - das trifft nicht zu", "Der Zusammenschluss eines Haendlers mit seinen Kunden", "Eine Abteilung innerhalb des Einkaufs", "Ein Zusammenschluss selbstaendiger Haendler zum gemeinsamen Einkauf"], "c": 3, "l": "Auch Einkaufsverband genannt. Durch die groessere Bestellmenge erhalten auch kleine Betriebe gute Konditionen."}, {"k": "einkaufszentrale", "f": "Welche Aufgabe hat eine Einkaufszentrale?", "o": ["Sie buendelt die Bestellungen der Mitglieder und verhandelt mit den Herstellern", "Sie kontrolliert die Kassen der Mitgliedsbetriebe - diese Aussage ist unzutreffend", "Sie uebernimmt die Buchfuehrung der Mitglieder", "Sie legt die Verkaufspreise in den Filialen fest"], "c": 0, "l": "Sie ist die gemeinsame Beschaffungsstelle einer Einkaufskooperation und tritt gegenueber den Herstellern als Grossabnehmer auf."}, {"k": "beschaffungsmarkt", "f": "Was ist der Beschaffungsmarkt?", "o": ["Der Markt, auf dem der Betrieb seine Waren verkauft", "Der Markt, auf dem der Betrieb einkauft", "Ein Wochenmarkt in der Innenstadt", "Der Markt fuer gebrauchte Ladeneinrichtung"], "c": 1, "l": "Im Gegensatz zum Absatzmarkt, auf dem verkauft wird. Auf dem Beschaffungsmarkt tritt der Haendler als Nachfrager auf."}, {"k": "risikostreuung", "f": "Was versteht man unter Risikostreuung bei der Beschaffung?", "o": ["Die Ware wird gegen Transportschaeden versichert", "Der Lagerbestand wird auf mehrere Raeume verteilt - das trifft nicht zu", "Eine Warengruppe wird bewusst von mehreren Lieferern bezogen", "Die Bestellungen werden ueber das Jahr verteilt"], "c": 2, "l": "Faellt ein Lieferer aus, liefern die anderen weiter. Zugleich verbessert sich die Verhandlungsposition."}, {"k": "termintreue", "f": "Was bedeutet Termintreue?", "o": ["Die Pflicht des Kunden, Abholtermine einzuhalten - das trifft nicht zu", "Die Dauer der gesetzlichen Gewaehrleistung", "Die Puenktlichkeit der Mitarbeiter im Betrieb", "Wie zuverlaessig ein Lieferer zugesagte Liefertermine einhaelt"], "c": 3, "l": "Eines der wichtigsten Auswahlkriterien: Verspaetete Ware bedeutet leere Regale und verlorenen Umsatz."}, {"k": "kulanz", "f": "Was ist mit Kulanz gemeint?", "o": ["Entgegenkommen ueber die gesetzliche Pflicht hinaus", "Die gesetzliche Gewaehrleistungsfrist", "Ein Preisnachlass bei Barzahlung", "Die Pflicht zur Nachbesserung bei Maengeln - das trifft nicht zu"], "c": 0, "l": "Etwa wenn ein Lieferer unverkaufte Saisonware zuruecknimmt, obwohl er es nicht muesste."}];
+var bgA=0,bgC=0;
+function buildBegriffe(){
+  var c=document.getElementById('bg-container');
+  if(!c||c.children.length>0)return;
+  BEGRIFFE.forEach(function(q,idx){
+    var g=GLOSSAR[q.k]||{t:''};
+    var bl=document.createElement('div');bl.className='quiz-block';
+    var nr=document.createElement('div');nr.className='quiz-nr';
+    nr.textContent='Begriff '+(idx+1)+' von '+BEGRIFFE.length+'  \u00b7  '+g.t;
+    var fr=document.createElement('div');fr.className='quiz-frage';fr.textContent=q.f;
+    var od=document.createElement('div');od.className='mc-opts';
+    var fb=document.createElement('div');fb.className='fb-box';
+    bl.appendChild(nr);bl.appendChild(fr);bl.appendChild(od);bl.appendChild(fb);
+    c.appendChild(bl);
+    q.o.forEach(function(o,oi){
+      var b=document.createElement('button');b.className='mc-btn';b.textContent=o;
+      b.addEventListener('click',function(){
+        bl.querySelectorAll('.mc-btn').forEach(function(x){x.disabled=true;});
+        var ok=(oi===q.c);
+        b.classList.add(ok?'correct':'wrong');
+        if(!ok)od.querySelectorAll('.mc-btn')[q.c].classList.add('correct');
+        fb.textContent=ok?q.l:('Nicht ganz. '+q.l);
+        fb.className='fb-box show '+(ok?'correct':'wrong');
+        bgA++;if(ok)bgC++;bgFort();
+        if(bgA===BEGRIFFE.length)setTimeout(bgErgebnis,700);
+      });
+      od.appendChild(b);});
+  });
+}
+function bgFort(){
+  var f=document.getElementById('bg-fill'),l=document.getElementById('bg-pct');
+  if(f)f.style.width=Math.round(bgA/BEGRIFFE.length*100)+'%';
+  if(l)l.textContent=bgA+' / '+BEGRIFFE.length;
+}
+function bgErgebnis(){
+  var card=document.getElementById('bg-result');if(!card)return;
+  card.style.display='block';
+  var pct=Math.round(bgC/BEGRIFFE.length*100);
+  var txt;
+  if(pct>=92)txt='Sehr gut \u2013 die Fachbegriffe sitzen.';
+  else if(pct>=81)txt='Gut. Sieh dir die wenigen Fehler noch einmal an.';
+  else if(pct>=67)txt='Befriedigend. Tippe die unterstrichenen Begriffe im Text noch einmal an.';
+  else if(pct>=50)txt='Ausreichend. Geh die Begriffe in den Kapiteln noch einmal durch.';
+  else txt='Arbeite die Kapitel noch einmal durch und tippe dabei jeden unterstrichenen Begriff an.';
+  var s=document.getElementById('bg-score');
+  if(s)s.textContent=bgC+' von '+BEGRIFFE.length+' richtig ('+pct+' %)';
+  var t=document.getElementById('bg-txt');if(t)t.textContent=txt;
+  var bt=document.querySelector('[data-tab="begriffe"]');if(bt)bt.classList.add('done');
+  var nv=document.querySelector('nav.tabs');var nh=nv?nv.offsetHeight:40;
+  var r=card.getBoundingClientRect();
+  window.scrollTo({top:window.pageYOffset+r.top-nh-8,behavior:'smooth'});
+}
+
+/* ============ GLOSSAR ============ */
+function initGlossar(){
+  var tip=document.createElement('div');tip.className='gl-tip';
+  document.body.appendChild(tip);
+  var aktiv=null;
+  function schliesse(){tip.style.display='none';if(aktiv)aktiv.classList.remove('aktiv');aktiv=null;}
+  function zeige(el){
+    var g=GLOSSAR[el.getAttribute('data-gl')];if(!g)return;
+    tip.innerHTML='<strong>'+g.t+'</strong><span class="gl-x">\u2715</span><p>'+g.d+'</p>';
+    tip.style.display='block';
+    var tw=Math.min(310,window.innerWidth-24);
+    tip.style.width=tw+'px';
+    var r=el.getBoundingClientRect();
+    var left=r.left+r.width/2-tw/2;
+    if(left<12)left=12;
+    if(left+tw>window.innerWidth-12)left=window.innerWidth-tw-12;
+    tip.style.left=(left+window.pageXOffset)+'px';
+    var th=tip.offsetHeight;
+    tip.style.top=((r.top-th-12>8)?(r.top+window.pageYOffset-th-10):(r.bottom+window.pageYOffset+10))+'px';
+    el.classList.add('aktiv');aktiv=el;
+    var xb=tip.querySelector('.gl-x');
+    if(xb)xb.addEventListener('click',function(e){e.stopPropagation();schliesse();});
+  }
+  document.querySelectorAll('.gl').forEach(function(el){
+    el.setAttribute('role','button');el.setAttribute('tabindex','0');
+    el.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(aktiv===el){schliesse();return;}
+      schliesse();zeige(el);});
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();
+        if(aktiv===el){schliesse();}else{schliesse();zeige(el);}}});
+  });
+  tip.addEventListener('click',function(e){e.stopPropagation();});
+  document.addEventListener('click',schliesse);
+  window.addEventListener('resize',schliesse);
+  document.querySelectorAll('nav.tabs button').forEach(function(b){
+    b.addEventListener('click',schliesse);});
+}
+/* ============ AUFGABEN ============ */
+function buildAufgaben(tabId){
+  var c=document.getElementById('aufg-'+tabId);
+  if(!c||c.children.length>0)return;
+  var qs=AUFG[tabId];if(!qs)return;
+  qs.forEach(function(q,qi){
+    var bl=document.createElement('div');bl.className='aufg-block';
+    var nr=document.createElement('div');nr.className='aufg-nr';
+    nr.textContent='Aufgabe '+(qi+1)+' von '+qs.length;
+    var fr=document.createElement('div');fr.className='aufg-frage';fr.textContent=q.q;
+    var op=document.createElement('div');op.className='aufg-opts';
+    var fb=document.createElement('div');fb.className='aufg-fb';
+    q.opts.forEach(function(o,oi){
+      var b=document.createElement('button');b.className='aufg-btn';b.textContent=o;
+      b.addEventListener('click',function(){
+        op.querySelectorAll('.aufg-btn').forEach(function(x){x.disabled=true;});
+        var ok=(oi===q.ok);
+        b.classList.add(ok?'correct':'wrong');
+        if(!ok)op.querySelectorAll('.aufg-btn')[q.ok].classList.add('correct');
+        fb.textContent=(ok?'\u2713 Richtig! ':'\u2717 Nicht ganz. ')+q.ex;
+        fb.className='aufg-fb show '+(ok?'correct':'wrong');});
+      op.appendChild(b);});
+    bl.appendChild(nr);bl.appendChild(fr);bl.appendChild(op);bl.appendChild(fb);
+    c.appendChild(bl);});
+}
+function buildRechen(tabId){
+  var c=document.getElementById('rechen-'+tabId);
+  if(!c||c.children.length>0)return;
+  RECHEN.filter(function(f){return f.tab===tabId;}).forEach(function(f){
+    var bl=document.createElement('div');bl.className='rechen-block';
+    var ti=document.createElement('div');ti.className='rechen-title';ti.textContent=f.titel;
+    var kx=document.createElement('p');kx.className='rechen-kontext';kx.textContent=f.kontext;
+    bl.appendChild(ti);bl.appendChild(kx);
+    f.aufgaben.forEach(function(a,i){
+      var row=document.createElement('div');row.className='rechen-row';
+      var fr=document.createElement('div');fr.className='rechen-frage';
+      fr.textContent=(i+1)+'. '+a.frage;
+      var wr=document.createElement('div');wr.className='rechen-inline';
+      var inp=document.createElement('input');
+      inp.type='text';inp.className='rechen-inp';inp.placeholder='Ergebnis';
+      inp.setAttribute('inputmode','decimal');
+      var un=document.createElement('span');un.className='rechen-unit';un.textContent=a.einheit;
+      var bt=document.createElement('button');bt.className='rechen-check';bt.textContent='Pr\u00fcfen';
+      var fb=document.createElement('div');fb.className='rechen-fb';
+      bt.addEventListener('click',function(){
+        var v=inp.value.replace(/\./g,'').replace(',','.').replace(/[^0-9.\-]/g,'');
+        var n=parseFloat(v);
+        var ok=!isNaN(n)&&Math.abs(n-a.wert)<=a.tol;
+        inp.className='rechen-inp '+(ok?'ok':'nok');
+        fb.textContent=(ok?'\u2713 Richtig! ':'\u2717 L\u00f6sung: ')+a.loesung;
+        fb.className='rechen-fb show '+(ok?'ok':'nok');});
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter')bt.click();});
+      wr.appendChild(inp);wr.appendChild(un);wr.appendChild(bt);
+      row.appendChild(fr);row.appendChild(wr);row.appendChild(fb);
+      bl.appendChild(row);});
+    c.appendChild(bl);});
+}
+function buildZuordnung(){
+  var c=document.getElementById('zu-container');
+  if(!c||c.children.length>0)return;
+  ZU_DATA.forEach(function(it){
+    var bl=document.createElement('div');bl.className='zu-block';
+    var nr=document.createElement('div');nr.className='zu-nr';
+    nr.textContent='Beschreibung '+it.nr+' von '+ZU_DATA.length;
+    var tx=document.createElement('div');tx.className='zu-text';tx.textContent=it.text;
+    var se=document.createElement('select');se.className='zu-sel';
+    var o0=document.createElement('option');o0.value='';o0.textContent='-- Begriff w\u00e4hlen --';
+    se.appendChild(o0);
+    ZU_OPTS.forEach(function(o){
+      var op=document.createElement('option');op.value=o;op.textContent=o;se.appendChild(op);});
+    var fb=document.createElement('div');fb.className='zu-fb';
+    se.addEventListener('change',function(){
+      if(!se.value)return;
+      var ok=(se.value===it.loesung);
+      se.className='zu-sel '+(ok?'ok':'nok');
+      fb.textContent=ok?('\u2713 Richtig! '+it.ex):('\u2717 Richtig w\u00e4re: '+it.loesung+'. '+it.ex);
+      fb.className='zu-fb show '+(ok?'ok':'nok');});
+    bl.appendChild(nr);bl.appendChild(tx);bl.appendChild(se);bl.appendChild(fb);
+    c.appendChild(bl);});
+}
+var qA=0,qC=0;
+function buildQuiz(){
+  var c=document.getElementById('quiz-container');if(!c)return;
+  QUIZ.forEach(function(q,idx){
+    var bl=document.createElement('div');bl.className='quiz-block';
+    var nr=document.createElement('div');nr.className='quiz-nr';
+    nr.textContent='Frage '+(idx+1)+' von '+QUIZ.length;
+    var fr=document.createElement('div');fr.className='quiz-frage';fr.textContent=q.frage;
+    var od=document.createElement('div');od.className='mc-opts';
+    var fb=document.createElement('div');fb.className='fb-box';
+    bl.appendChild(nr);bl.appendChild(fr);bl.appendChild(od);bl.appendChild(fb);
+    c.appendChild(bl);
+    q.opts.forEach(function(o,oi){
+      var b=document.createElement('button');b.className='mc-btn';b.textContent=o;
+      b.addEventListener('click',function(){
+        bl.querySelectorAll('.mc-btn').forEach(function(x){x.disabled=true;});
+        var ok=(oi===q.correct);
+        b.classList.add(ok?'correct':'wrong');
+        if(!ok)od.querySelectorAll('.mc-btn')[q.correct].classList.add('correct');
+        fb.textContent=ok?q.loes:('Nicht ganz. '+q.loes);
+        fb.className='fb-box show '+(ok?'correct':'wrong');
+        qA++;if(ok)qC++;addScore();
+        if(qA===QUIZ.length)setTimeout(showResult,700);});
+      od.appendChild(b);});});
+}
+function showResult(){
+  var card=document.getElementById('result-card');if(card)card.style.display='block';
+  var pct=Math.round(qC/QUIZ.length*100);
+  var note,txt;
+  if(pct>=92){note='1';txt='Sehr gut! Du beherrschst die Bezugsquellenermittlung sicher.';}
+  else if(pct>=81){note='2';txt='Gut! Nur noch kleine L\u00fccken.';}
+  else if(pct>=67){note='3';txt='Befriedigend. Schau dir die Unterscheidung primaer und sekundaer noch einmal an.';}
+  else if(pct>=50){note='4';txt='Ausreichend. Arbeite die vier Dateien noch einmal durch.';}
+  else if(pct>=30){note='5';txt='Noch nicht ausreichend. Sieh dir die internen und externen Quellen noch einmal an.';}
+  else {note='6';txt='Starte am besten noch einmal bei den Grundlagen.';}
+  var s=document.getElementById('res-score');
+  if(s)s.textContent=qC+' von '+QUIZ.length+' richtig ('+pct+' %)';
+  var n=document.getElementById('res-note');if(n)n.textContent='Note '+note;
+  var t=document.getElementById('res-txt');if(t)t.textContent=txt;
+  var qt=document.querySelector('[data-tab="quiz"]');if(qt)qt.classList.add('done');
+  var nv=document.querySelector('nav.tabs');var nh=nv?nv.offsetHeight:40;
+  var r=card.getBoundingClientRect();
+  window.scrollTo({top:window.pageYOffset+r.top-nh-8,behavior:'smooth'});
+}
+document.addEventListener('DOMContentLoaded',function(){
+  buildQuiz();buildAufgaben('anlaesse');initNW();initGlossar();});
+})();
+</script>
+</body>
+</html>
