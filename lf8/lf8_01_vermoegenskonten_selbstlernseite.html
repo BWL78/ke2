@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Vermögenskonten und doppelte Buchung – Selbstlernseite LF 8</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1a1a2e;--bg:#f5f0e8;--card:#fff;--bd:#d4c8a8;--ac:#1e3a5f;--ac2:#2d6e7e;--ok:#2e7d32;--okl:#e8f5e9;--bad:#b3261e;--badl:#fdecea;--part:#8a5a00;--partl:#fdf6dc;--mut:#5b5b66;--sh:0 2px 8px rgba(26,26,46,.1)}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+header{background:var(--ac);color:#fff;padding:1.3rem 1rem .9rem;text-align:center}
+header .bc{font-family:'Trebuchet MS',sans-serif;font-size:.76rem;opacity:.8}
+header h1{font-size:1.45rem;font-weight:normal;margin:.2rem 0 .1rem}
+header p{font-family:'Trebuchet MS',sans-serif;font-size:.85rem;opacity:.9}
+.bar{max-width:760px;margin:.8rem auto 0;font-family:'Trebuchet MS',sans-serif;font-size:.78rem}
+.bar .tr{height:8px;background:rgba(255,255,255,.28);border-radius:5px;overflow:hidden;margin-top:.25rem}
+.bar .fl{height:100%;width:0;background:#ffd76a;transition:width .3s}
+nav.tabs{display:flex;gap:.3rem;justify-content:center;background:#fff;border-bottom:1px solid var(--bd);padding:.4rem .5rem;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+button{font-family:'Trebuchet MS',sans-serif;cursor:pointer}
+.tab{border:1px solid var(--bd);background:var(--bg);padding:.45rem .9rem;border-radius:20px;font-size:.88rem;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:780px;margin:0 auto;padding:1rem .8rem 3rem}
+.pills{display:flex;gap:.35rem;flex-wrap:wrap;margin:.2rem 0 1rem}
+.pill{border:1px solid var(--bd);background:#fff;padding:.35rem .7rem;border-radius:16px;font-size:.82rem;color:var(--ink)}
+.pill[aria-selected=true]{background:var(--ac2);border-color:var(--ac2);color:#fff}
+.pill .bd{display:inline-block;margin-left:.35rem;font-size:.72rem;background:var(--bg);color:var(--ink);border-radius:9px;padding:0 .4rem}
+.pill .bd.full{background:var(--ok);color:#fff}
+section[hidden],.sub[hidden],.panel[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:1rem 1.1rem;margin-bottom:1rem;box-shadow:var(--sh)}
+h2{font-size:1.25rem;font-weight:normal;color:var(--ac);margin-bottom:.5rem}
+h3{font-family:'Trebuchet MS',sans-serif;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ac2);margin:.9rem 0 .3rem}
+p{margin-bottom:.6rem}
+ul.l{margin:0 0 .6rem 1.2rem}
+.dlg{background:var(--bg);border-left:4px solid var(--ac2);padding:.6rem .8rem;margin:.5rem 0;border-radius:0 6px 6px 0}
+.dlg b{font-family:'Trebuchet MS',sans-serif;font-size:.85rem;color:var(--ac)}
+.merke{background:var(--partl);border:1px solid #e6cf80;border-radius:6px;padding:.6rem .8rem;margin:.7rem 0}
+.merke b.h{font-family:'Trebuchet MS',sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--part)}
+.info{background:#eaf2f8;border:1px solid #b9d3e6;border-radius:6px;padding:.6rem .8rem;margin:.7rem 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:.5rem 1rem;font-size:.88rem}
+.btn.sec{background:#fff;color:var(--ac);border:1px solid var(--ac)}
+.btn:disabled{opacity:.45;cursor:default}
+.gl .g{border-bottom:1px dotted var(--ac2);cursor:help}
+#gpop{position:absolute;z-index:50;max-width:290px;background:#1a1a2e;color:#fff;font-family:'Trebuchet MS',sans-serif;font-size:.82rem;line-height:1.4;padding:.5rem .65rem;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#gpop[hidden]{display:none}
+/* T-Konten */
+.tk{border:1px solid #889;background:#fff;font-family:'Trebuchet MS',sans-serif;font-size:.85rem;min-width:230px;flex:1}
+.tk .t{background:var(--ac);color:#fff;text-align:center;padding:.2rem;font-size:.82rem}
+.tk .c{display:grid;grid-template-columns:1fr 1fr}
+.tk .c>div{padding:.25rem .4rem;min-height:2.2rem}
+.tk .c>div:first-child{border-right:2px solid #333}
+.tk h6{font-size:.68rem;font-weight:normal;color:var(--mut);text-transform:uppercase;border-bottom:1px solid #889;margin-bottom:.15rem}
+.tk .e{display:flex;justify-content:space-between;gap:.4rem;padding:.05rem 0}
+.tk .e.new{background:#fff3c4;border-radius:3px}
+.tk .e.sb{font-weight:bold;color:var(--ac)}
+.tk .sm{border-top:2px double #333;margin-top:.2rem;padding-top:.1rem;font-weight:bold;display:flex;justify-content:flex-end}
+.tks{display:flex;gap:.7rem;flex-wrap:wrap;margin:.6rem 0}
+.row2{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}
+/* Tabellen */
+table.sch{border-collapse:collapse;width:100%;font-family:'Trebuchet MS',sans-serif;font-size:.82rem;margin:.5rem 0}
+table.sch th,table.sch td{border:1px solid var(--bd);padding:.3rem .45rem;text-align:left;vertical-align:top}
+table.sch th{background:var(--bg)}
+td.n,th.n{text-align:right}
+.ev{display:flex;flex-direction:column;gap:.35rem;margin:.5rem 0}
+.ev button{text-align:left;background:#fff;border:1px solid var(--bd);border-radius:6px;padding:.45rem .7rem;font-size:.86rem}
+.ev button[aria-pressed=true]{border-color:var(--ac2);background:#e4f0f3}
+.fbx{margin-top:.5rem;padding:.5rem .7rem;border-radius:6px;font-family:'Trebuchet MS',sans-serif;font-size:.86rem}
+.fbx.ok{background:var(--okl);border:1px solid #9ccf9f}.fbx.no{background:var(--badl);border:1px solid #e3a09b}
+.zn{display:flex;gap:.4rem;margin:.4rem 0;flex-wrap:wrap}
+/* Aufgaben */
+.task{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:.9rem 1rem;margin-bottom:.9rem;box-shadow:var(--sh)}
+.task.s-ok{border-color:#9ccf9f}.task.s-part{border-color:#e6cf80}.task.s-bad{border-color:#e3a09b}
+.th{display:flex;justify-content:space-between;font-family:'Trebuchet MS',sans-serif;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ac2);margin-bottom:.3rem}
+.q{margin-bottom:.5rem}
+.opt{display:flex;gap:.55rem;align-items:flex-start;padding:.4rem .55rem;border:1px solid var(--bd);border-radius:6px;margin:.3rem 0;cursor:pointer;font-size:.95rem}
+.opt input{margin-top:.3rem}
+.opt.right{background:var(--okl);border-color:#9ccf9f}.opt.wrong{background:var(--badl);border-color:#e3a09b}
+input[type=text],select{font:inherit;font-size:.92rem;padding:.3rem .4rem;border:1px solid #889;border-radius:5px;background:#fff;color:var(--ink);max-width:100%}
+input[type=text]{width:7.5rem;text-align:right}
+select.s{max-width:100%}
+.right{border-color:var(--ok)!important;background:var(--okl)!important}.wrong{border-color:var(--bad)!important;background:var(--badl)!important}
+.numrow{display:flex;gap:.4rem;align-items:center}
+.clsrow{display:flex;justify-content:space-between;gap:.6rem;align-items:center;border-bottom:1px solid var(--bg);padding:.3rem 0;flex-wrap:wrap}
+.bk{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:start;margin:.4rem 0}
+.bk h5,.kc h5{font-family:'Trebuchet MS',sans-serif;font-size:.7rem;text-transform:uppercase;color:var(--mut);margin-bottom:.2rem}
+.bk .an{align-self:center;font-weight:bold;padding-top:1rem}
+.bk .rw,.krow{display:flex;gap:.3rem;margin-bottom:.3rem;flex-wrap:wrap}
+.sline{display:flex;gap:.3rem;flex-wrap:wrap;margin:.3rem 0;padding:.35rem;background:var(--bg);border-radius:5px;align-items:center}
+.kt{border:1px solid #889;border-radius:5px;background:#fff;margin:.4rem 0;overflow:hidden}
+.kth{background:var(--ac);color:#fff;text-align:center;font-family:'Trebuchet MS',sans-serif;font-size:.85rem;padding:.2rem}
+.kcols{display:flex;flex-wrap:wrap}
+.kc{flex:1 1 300px;padding:.4rem .5rem}
+.kc:first-child{border-right:2px solid #333}
+.kab{display:flex;justify-content:space-between;padding:.25rem .4rem;background:var(--bg);border-radius:4px;margin-bottom:.3rem;font-family:'Trebuchet MS',sans-serif;font-size:.85rem}
+.ksum{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;justify-content:center;padding:.4rem;border-top:2px double #333;font-family:'Trebuchet MS',sans-serif;font-size:.85rem;align-items:center}
+.actions{margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.confirm{margin-top:.6rem;padding:.5rem .7rem;background:var(--partl);border-radius:6px;font-family:'Trebuchet MS',sans-serif;font-size:.86rem}
+.fb{margin-top:.6rem;padding:.55rem .75rem;border-radius:6px;font-family:'Trebuchet MS',sans-serif;font-size:.86rem}
+.fb.ok{background:var(--okl);border:1px solid #9ccf9f}.fb.part{background:var(--partl);border:1px solid #e6cf80}.fb.bad{background:var(--badl);border:1px solid #e3a09b}
+.fb .v{font-weight:bold;display:block;margin-bottom:.2rem}
+.tabcap{font-family:'Trebuchet MS',sans-serif;font-size:.82rem;color:var(--mut);margin:.2rem 0 .6rem}
+.note{text-align:center;padding:1.2rem}
+.note .big{font-size:4rem;line-height:1;color:var(--ac);font-weight:bold}
+.quelle{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:var(--mut);text-align:center;margin-top:1.5rem}
+.chip{border:1px solid var(--ac2);background:#fff;color:var(--ac2);border-radius:14px;padding:.15rem .6rem;font-size:.8rem;margin:.1rem}
+.go{background:#fff3c4;border:1px solid #e6cf80;border-radius:6px;padding:.6rem .8rem;text-align:center;margin-bottom:1rem;font-family:'Trebuchet MS',sans-serif}
+@media(max-width:560px){body{font-size:16px}.bk{grid-template-columns:1fr}.bk .an{padding-top:0}.kc:first-child{border-right:0;border-bottom:2px solid #333}input[type=text]{width:6.4rem}}
+@media print{nav,.pills,.btn,.go{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<div class="bc">Kaufleute im Einzelhandel · Lernfeld 8 · Geschäftsprozesse erfassen und kontrollieren</div>
+<h1>Vermögenskonten und die doppelte Buchung</h1>
+<p>Kapitel 2.3.2 und 2.3.3 · Konten führen, Geschäftsvorfälle auf zwei Konten buchen</p>
+<div class="bar"><span id="barTxt">0 / 0 P</span><div class="tr"><div class="fl" id="barFill"></div></div></div>
+</header>
+<nav class="tabs" role="tablist">
+<button class="tab" role="tab" data-tab="lernen" aria-selected="true">Lernen</button>
+<button class="tab" role="tab" data-tab="ueben" aria-selected="false">Üben</button>
+<button class="tab" role="tab" data-tab="begriffe" aria-selected="false">Begriffe</button>
+<button class="tab" role="tab" data-tab="ergebnis" aria-selected="false">Ergebnis</button>
+</nav>
+<main>
+
+<!-- ============ LERNEN ============ -->
+<section id="p-lernen" class="panel gl">
+<div class="pills" id="lp">
+<button class="pill" data-sub="l1" aria-selected="true">1 · Einstieg</button>
+<button class="pill" data-sub="l2" aria-selected="false">2 · Das Konto</button>
+<button class="pill" data-sub="l3" aria-selected="false">3 · Zwei Konten</button>
+<button class="pill" data-sub="l4" aria-selected="false">4 · Abschließen</button>
+<button class="pill" data-sub="l5" aria-selected="false">5 · Merke</button>
+</div>
+
+<div class="sub" id="l1">
+<div class="card">
+<h2>Gartencenter Lindner: Wer hat falsch gebucht?</h2>
+<p>Lena Fischer macht ihre Ausbildung zur Kauffrau im Einzelhandel im Gartencenter Lindner e. K. Heute sitzt sie mit ihrem Chef im Büro. Auf dem Bildschirm sieht sie zwei Listen: den Kontoauszug und die Liste der offenen Rechnungen.</p>
+<div class="dlg"><b>Herr Lindner:</b> „Das Garten- und Landschaftsbau Kunz hat heute 3.400 € auf unser Bankkonto überwiesen. Das steht auf dem Kontoauszug. Aber in der Liste der offenen Rechnungen steht Kunz immer noch mit 3.400 €. Wir haben also entweder Geld, das uns nicht gehört, oder eine Forderung, die es nicht mehr gibt.“</div>
+<div class="dlg"><b>Lena:</b> „Dann hat jemand nur eine Seite eingetragen?“</div>
+<div class="dlg"><b>Herr Lindner:</b> „Genau. Ein <span class="g" data-k="gv">Geschäftsvorfall</span> verändert nie nur eine Zahl, sondern mindestens zwei. Wer nur eine nachträgt, hat danach Zahlen, die nicht mehr zusammenpassen. Deshalb führen wir für jeden Vermögensposten ein eigenes Konto und buchen jeden Vorfall auf zwei Konten.“</div>
+<h3>Denk kurz nach</h3>
+<p>Welche beiden Posten haben sich durch die Überweisung von Kunz verändert, und wie?</p>
+<button class="btn sec" id="rv1">Antwort zeigen</button>
+<div class="fbx ok" id="rv1a" hidden>Das <b>Bankguthaben</b> ist um 3.400 € gestiegen (Zugang). Die <b>Forderung</b> gegen Kunz ist um 3.400 € gesunken (Abgang), weil Kunz die Rechnung bezahlt hat. Beide Konten müssen sich ändern.</div>
+</div>
+<div class="card info"><b>Das lernst du auf dieser Seite:</b>
+<ul class="l"><li>wie ein Konto für Vermögen aufgebaut ist und auf welcher Seite was steht</li><li>wie du jeden Geschäftsvorfall mit drei Fragen auf zwei Konten bringst</li><li>wie du ein Konto abschließt und den Schlussbestand ermittelst</li></ul>
+<p>Am Ende bekommst du eine Note. Die Konten füllst du am Bildschirm aus. Du musst nichts zeichnen.</p></div>
+</div>
+
+<div class="sub" id="l2" hidden>
+<div class="card">
+<h2>Ein Konto für jeden Vermögensposten</h2>
+<p>Zum Vermögen des Gartencenters gehören zum Beispiel der Kassenbestand, das Bankguthaben, offene Kundenrechnungen (<span class="g" data-k="ford">Forderungen</span>), die <span class="g" data-k="ga">Geschäftsausstattung</span> und der <span class="g" data-k="fp">Fuhrpark</span>. Für jeden dieser Posten gibt es ein eigenes Konto. Man nennt sie <span class="g" data-k="akt">Aktivkonten</span> oder Vermögenskonten.</p>
+<p>Ein Konto hat zwei Seiten. Links steht das <b>Soll</b>, rechts das <b>Haben</b>. Die Wörter sind nur Namen für links und rechts. Sie haben mit „sollen“ und „haben“ im Alltag nichts zu tun.</p>
+<div class="merke"><b class="h">Buchungsregel für Vermögenskonten</b>
+<table class="sch"><tr><th>Soll (links)</th><th>Haben (rechts)</th></tr><tr><td><span class="g" data-k="ab">Anfangsbestand</span><br><span class="g" data-k="zu">Zugänge</span> (Bestand steigt)</td><td><span class="g" data-k="abg">Abgänge</span> (Bestand sinkt)<br><span class="g" data-k="sb">Schlussbestand</span></td></tr></table></div>
+<h3>Probier es aus: das Konto Kasse</h3>
+<p>Das Konto Kasse startet mit 3.200 €. Entscheide bei jedem Vorfall: Steigt oder sinkt der Kassenbestand?</p>
+<div id="d1"></div>
+</div>
+</div>
+
+<div class="sub" id="l3" hidden>
+<div class="card">
+<h2>Jeder Geschäftsvorfall berührt zwei Konten</h2>
+<p>Um nie ein Konto zu vergessen, gehst du immer mit drei Fragen vor. Das nennt man <span class="g" data-k="us">Überlegungsschema</span>:</p>
+<ol class="l"><li>Welche Konten werden berührt?</li><li>Steigt oder sinkt der Bestand auf jedem Konto (Zugang oder Abgang)?</li><li>Auf welche Seite gehört die Buchung (Soll oder Haben)?</li></ol>
+<p>Wähle einen Geschäftsvorfall aus und sieh dir an, wie er auf beiden Konten landet. Das gelb markierte ist die neue Buchung. Im Namen des anderen Kontos steht das <span class="g" data-k="gk">Gegenkonto</span>.</p>
+<div class="ev" id="d3b"></div>
+<div id="d3out"></div>
+<div class="info"><b>Achtung, Falle:</b> Hier steht bei einem Konto „Zugang“ und beim anderen „Abgang“. Das gilt nur, solange wir <i>Vermögen gegen Vermögen tauschen</i> (zum Beispiel Bargeld gegen ein Regal). Sobald Schulden dazukommen, ist es anders. Das siehst du im nächsten Kapitel. Merke dir deshalb nicht „Zugang links, Abgang rechts auf dem anderen Konto“, sondern gehe jedes Konto einzeln durch.</div>
+</div>
+</div>
+
+<div class="sub" id="l4" hidden>
+<div class="card">
+<h2>Das Konto abschließen: Schlussbestand ermitteln</h2>
+<p>Am Ende der Periode willst du wissen, wie viel noch da ist. Dafür schließt du das Konto ab. Den Restbetrag nennt man <span class="g" data-k="saldo">Saldo</span>, das Abschließen <span class="g" data-k="sald">Saldieren</span>. Hier siehst du das Konto Bank in fünf Schritten. Klicke dich durch.</p>
+<div id="d4"></div>
+<div class="info"><b>Und danach?</b> Im neuen Zeitraum wird das Konto neu eröffnet. Der Schlussbestand von eben wird der neue <b>Anfangsbestand</b> und steht wieder links im Soll, also auf der <i>gegenüberliegenden</i> Seite des Schlussbestands.</div>
+</div>
+</div>
+
+<div class="sub" id="l5" hidden>
+<div class="card">
+<h2>Das Wichtigste auf einen Blick</h2>
+<ul class="l">
+<li>Für jeden Vermögensposten gibt es ein Aktivkonto. Soll ist links, Haben ist rechts.</li>
+<li><b>Anfangsbestand und Zugänge:</b> Soll. <b>Abgänge und Schlussbestand:</b> Haben.</li>
+<li>Jeder <span class="g" data-k="gv">Geschäftsvorfall</span> berührt mindestens zwei Konten. Der Betrag steht einmal im Soll und einmal im Haben.</li>
+<li>Gehe immer in drei Fragen vor: Welche Konten? Zugang oder Abgang? Soll oder Haben?</li>
+<li>Zum Abschluss: größere Seite addieren, Summe auf beide Seiten schreiben, Saldo auf der kleineren Seite eintragen.</li>
+<li>Keine Buchung ohne <span class="g" data-k="beleg">Beleg</span>.</li>
+</ul>
+<div class="merke"><b class="h">Grundprinzip der doppelten Buchführung</b><br>Summe der Sollbuchungen = Summe der Habenbuchungen</div>
+<p>Wenn du dich fit fühlst, gehe auf „Üben“. Fünf Bereiche, am Ende bekommst du deine Note.</p>
+<button class="btn" data-go="ueben">Zu den Aufgaben</button>
+</div>
+</div>
+</section>
+
+<!-- ============ ÜBEN ============ -->
+<section id="p-ueben" class="panel gl" hidden>
+<div class="pills" id="up"></div>
+<div id="u-go" class="go" hidden>Alle Aufgaben sind geprüft. <button class="btn" data-go="ergebnis">Zur Note</button></div>
+<div id="u-tasks"></div>
+<div id="u-d-intro" hidden></div>
+</section>
+
+<section id="p-begriffe" class="panel gl" hidden>
+<p class="tabcap">Acht Fragen zu den wichtigsten Begriffen. Du hast pro Frage einen Versuch.</p>
+<div id="b-tasks"></div>
+</section>
+
+<section id="p-ergebnis" class="panel" hidden>
+<div class="card note"><div class="big" id="e-note">–</div><div id="e-pts" style="font-family:'Trebuchet MS',sans-serif"></div><div id="e-pct" style="font-family:'Trebuchet MS',sans-serif;color:var(--mut)"></div><p id="e-msg" style="margin-top:.6rem"></p></div>
+<div class="card"><table class="sch" id="e-tbl"></table><div id="e-open"></div>
+<div class="actions"><button class="btn" onclick="window.print()">Ergebnis drucken</button><button class="btn sec" id="e-reset">Alles neu starten</button></div></div>
+<p class="tabcap">Bewertungsschlüssel: ab 92 % = 1, ab 81 % = 2, ab 67 % = 3, ab 50 % = 4, ab 30 % = 5, darunter 6.</p>
+</section>
+
+<p class="quelle">Grundlage: MVR Blickfeld Einzelhandel, Lernfeld 8, Kapitel 2.3.2 und 2.3.3 (S. 143 bis 149). Fälle und Zahlen sind frei erfunden.</p>
+</main>
+<div id="gpop" hidden></div>
+
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+function de(x,d=2){const p=Math.abs(x).toFixed(d).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (x<0?'-':'')+p.join(',');}
+const eur=x=>de(x)+' €';
+function parseDE(s){s=String(s).trim().replace(/€|eur/gi,'').replace(/\s/g,'');if(!s)return NaN;
+  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d+(,\d+)?$/.test(s))s=s.replace(',','.');
+  else if(!/^-?\d+(\.\d+)?$/.test(s))return NaN;
+  return parseFloat(s);}
+const eq=(a,b,t=0.005)=>Math.abs(a-b)<=t;
+function seed(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function shuffled(arr,key){const a=arr.map((x,i)=>[x,i]);let s=seed(key);for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1103515245)+12345)>>>0;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- Begriffe (Mouseover / Antippen) ---------- */
+const GL={gv:'Geschäftsvorfall: ein Vorgang im Betrieb, durch den sich Vermögen oder Schulden verändern, zum Beispiel ein Einkauf oder eine Zahlung.',
+ ford:'Forderung: Geld, das ein Kunde uns noch schuldet, weil er eine Rechnung noch nicht bezahlt hat.',
+ ga:'Geschäftsausstattung: alles, womit der Laden eingerichtet ist, zum Beispiel Regale, Theken, Kassen und Computer.',
+ fp:'Fuhrpark: alle Fahrzeuge des Betriebs, zum Beispiel Transporter und Anhänger.',
+ akt:'Aktivkonto: Konto für einen Vermögensposten. Der Name kommt von der Aktivseite der Bilanz, auf der das Vermögen steht.',
+ ab:'Anfangsbestand: so viel ist zu Beginn des Zeitraums auf dem Konto.',
+ zu:'Zugang: der Bestand wird größer, zum Beispiel weil Geld in die Kasse kommt.',
+ abg:'Abgang: der Bestand wird kleiner, zum Beispiel weil Geld aus der Kasse genommen wird.',
+ sb:'Schlussbestand: so viel ist am Ende des Zeitraums noch auf dem Konto.',
+ saldo:'Saldo: der Unterschied zwischen der Soll- und der Habenseite. Er gleicht beide Seiten betragsmäßig aus.',
+ sald:'Saldieren: den Saldo ermitteln und damit das Konto abschließen.',
+ gk:'Gegenkonto: das andere Konto, auf dem derselbe Geschäftsvorfall auf der gegenüberliegenden Seite gebucht wird.',
+ us:'Überlegungsschema: eine feste Reihenfolge von Fragen, mit der du jeden Geschäftsvorfall sicher auf die Konten bringst.',
+ beleg:'Beleg: ein Nachweis für den Geschäftsvorfall, zum Beispiel Rechnung, Quittung oder Kontoauszug.',
+ buchwert:'Buchwert: der Wert, mit dem ein Gegenstand zurzeit in der Buchführung steht.',
+ ueberw:'Überweisung: Geld wird von einem Bankkonto auf ein anderes Bankkonto übertragen.'};
+const GTERMS=[['Geschäftsvorfälle','gv'],['Geschäftsvorfall','gv'],['Forderungen','ford'],['Forderung','ford'],['Geschäftsausstattung','ga'],['Fuhrpark','fp'],['Aktivkonten','akt'],['Aktivkonto','akt'],['Anfangsbestand','ab'],['Zugänge','zu'],['Zugang','zu'],['Abgänge','abg'],['Abgang','abg'],['Schlussbestand','sb'],['Saldo','saldo'],['Saldieren','sald'],['Gegenkonto','gk'],['Überlegungsschema','us'],['Beleg','beleg'],['Buchwert','buchwert'],['Banküberweisung','ueberw'],['Überweisung','ueberw']];
+function wrapGlossary(root){
+  const re=new RegExp('('+GTERMS.map(t=>t[0]).join('|')+')','g');
+  const map={};GTERMS.forEach(t=>map[t[0]]=t[1]);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentNode;if(!n.nodeValue.trim())return 3;if(p.closest('.g,select,option,input,button,textarea,script,style,.nogl'))return 3;return 1;}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{re.lastIndex=0;if(!re.test(n.nodeValue))return;const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(re,(m,_,off)=>{f.appendChild(document.createTextNode(n.nodeValue.slice(last,off)));const s=document.createElement('span');s.className='g';s.dataset.k=map[m];s.textContent=m;f.appendChild(s);last=off+m.length;});f.appendChild(document.createTextNode(n.nodeValue.slice(last)));n.parentNode.replaceChild(f,n);});
+}
+const pop=$('#gpop');
+document.addEventListener('click',e=>{const g=e.target.closest('.g');if(!g||!GL[g.dataset.k]){pop.hidden=true;return;}
+  if(!pop.hidden&&pop.dataset.for===g.dataset.k+g.textContent&&pop._el===g){pop.hidden=true;return;}
+  pop.textContent=GL[g.dataset.k];pop.hidden=false;pop._el=g;pop.dataset.for=g.dataset.k+g.textContent;
+  const r=g.getBoundingClientRect();pop.style.left=Math.max(6,Math.min(window.scrollX+r.left,window.scrollX+document.documentElement.clientWidth-300))+'px';pop.style.top=(window.scrollY+r.bottom+6)+'px';});
+document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.closest('.g');if(g&&GL[g.dataset.k])g.title=GL[g.dataset.k];});
+
+/* ---------- Konten ---------- */
+const ACC={KA:'Kasse',BK:'Bank',FO:'Forderungen a. Lief. u. Leist.',GA:'Geschäftsausstattung',FP:'Fuhrpark',SB:'Schlussbestand (Saldo)'};
+const ACC_ORDER=['KA','BK','FO','GA','FP'];
+function tk(title,soll,haben,o={}){
+  const row=e=>`<div class="e${e[2]==='new'?' new':''}${e[2]==='sb'?' sb':''}"><span>${e[0]}</span><span>${e[1]==null?'':de(e[1])}</span></div>`;
+  const sum=o.sum!=null?`<div class="sm">${de(o.sum)}</div>`:'';
+  return `<div class="tk"><div class="t">${title}</div><div class="c"><div><h6>Soll</h6>${soll.map(row).join('')}${sum}</div><div><h6>Haben</h6>${haben.map(row).join('')}${sum}</div></div></div>`;
+}
+
+/* ---------- Demo 1: Kasse ---------- */
+(function(){
+  const EV=[['Kundin Weiß bezahlt eine offene Rechnung bar.',1250,'zu','Forderungen'],['Wir zahlen 900 € bar auf das Bankkonto ein.',900,'abg','Bank'],['Wir heben 1.500 € vom Bankkonto ab und legen das Geld in die Kasse.',1500,'zu','Bank'],['Wir kaufen einen Anhänger und bezahlen 2.150 € bar.',2150,'abg','Fuhrpark']];
+  let i=0;const S=[['Anfangsbestand',3200]],H=[];
+  const el=$('#d1');
+  function draw(done){const sumS=S.reduce((a,e)=>a+e[1],0),sumH=H.reduce((a,e)=>a+e[1],0);
+    let sS=S.slice(),hH=H.slice();
+    if(done){hH=H.concat([['Schlussbestand',sumS-sumH,'sb']]);}
+    el.querySelector('.kk').innerHTML=tk('Kasse',sS,hH,done?{sum:sumS}:{});}
+  el.innerHTML='<div class="kk"></div><div id="d1q"></div>';
+  function ask(){const q=$('#d1q');if(i>=EV.length){q.innerHTML=`<div class="fbx ok">Fertig. Du siehst: Alle Zugänge stehen im Soll, alle Abgänge im Haben. Die Summe links (${de(S.reduce((a,e)=>a+e[1],0))} €) minus die Summe rechts ergibt den Schlussbestand von ${de(S.reduce((a,e)=>a+e[1],0)-H.reduce((a,e)=>a+e[1],0))} €.</div>`;draw(true);return;}
+    const e=EV[i];q.innerHTML=`<p><b>Vorfall ${i+1}:</b> ${e[0]}</p><div class="actions"><button class="btn sec" data-a="zu">Der Kassenbestand steigt (Zugang)</button><button class="btn sec" data-a="abg">Der Kassenbestand sinkt (Abgang)</button></div><div id="d1f"></div>`;
+    wrapGlossary(q);
+    $$('button',q).forEach(b=>b.onclick=()=>{if(b.dataset.a===e[2]){const side=e[2]==='zu'?S:H;side.push([e[3]+' (Gegenkonto)',e[1],'new']);i++;draw(false);
+      $('#d1f').innerHTML='';const msg=e[2]==='zu'?'Zugang: Der Betrag steht im Soll.':'Abgang: Der Betrag steht im Haben.';const q2=$('#d1q');q2.insertAdjacentHTML('afterbegin',`<div class="fbx ok">${msg}</div>`);
+      setTimeout(()=>{S.forEach(x=>{if(x[2])x[2]=''});H.forEach(x=>{if(x[2])x[2]=''});ask();},1100);}
+      else{$('#d1f').innerHTML=`<div class="fbx no">Denk an das Geld in der Kasse: Kommt es hinein, steigt der Bestand. Wird es herausgenommen, sinkt er.</div>`;}});}
+  draw(false);ask();
+})();
+
+/* ---------- Demo 3: zwei Konten ---------- */
+(function(){
+  const EV=[
+   {t:'Kundin Weiß bezahlt eine offene Rechnung bar: 1.250 €',a:['KA',1250,'Zugang','Soll'],b:['FO',1250,'Abgang','Haben']},
+   {t:'Wir kaufen ein Regalsystem und überweisen 4.680 €',a:['GA',4680,'Zugang','Soll'],b:['BK',4680,'Abgang','Haben']},
+   {t:'Wir heben 1.500 € vom Bankkonto ab und legen das Geld in die Kasse',a:['KA',1500,'Zugang','Soll'],b:['BK',1500,'Abgang','Haben']},
+   {t:'Wir verkaufen eine alte Theke bar zum Buchwert von 600 €',a:['KA',600,'Zugang','Soll'],b:['GA',600,'Abgang','Haben']}];
+  const el=$('#d3b');
+  EV.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e.t;b.setAttribute('aria-pressed','false');b.onclick=()=>show(i);el.appendChild(b);});
+  function show(i){$$('button',el).forEach((b,j)=>b.setAttribute('aria-pressed',i===j?'true':'false'));const e=EV[i];
+    const rows=[e.a,e.b].map((x,k)=>`<tr><td>${k+1}. Frage: ${ACC[x[0]]}</td><td>${x[2]}</td><td>${x[3]}</td><td class="n">${de(x[1])} €</td></tr>`).join('');
+    const kto=x=>{const side=x[3]==='Soll';const ent=[[(x===e.a?ACC[e.b[0]]:ACC[e.a[0]])+' (Gegenkonto)',x[1],'new']];return tk(ACC[x[0]],side?ent:[],side?[]:ent);};
+    $('#d3out').innerHTML=`<table class="sch"><tr><th>Konto</th><th>Veränderung</th><th>Seite</th><th class="n">Betrag</th></tr>${rows}</table><div class="tks">${kto(e.a)}${kto(e.b)}</div><div class="fbx ok">Soll ${de(e.a[1])} € = Haben ${de(e.b[1])} €. Der Betrag steht einmal links und einmal rechts.</div>`;wrapGlossary($('#d3out'));}
+  show(0);
+})();
+
+/* ---------- Demo 4: Abschluss ---------- */
+(function(){
+  const S=[['Anfangsbestand',12000],['Forderungen a. L. u. L.',2800],['Kasse',900]],H=[['Geschäftsausstattung',3150],['Kasse',1500]];
+  const sumS=15700,sumH=4650,sb=11050;
+  const ST=[
+   ['Schritt 1: Schlussbestand eintragen','Du suchst die <b>kleinere</b> Seite. Das ist hier die Habenseite (4.650 € gegen 15.700 €). Dort kommt später der Schlussbestand hin. Bei Vermögenskonten steht er immer im Haben, weil niemand mehr herausnehmen kann, als vorher drin war.',()=>tk('Bank',S,H.concat([['Schlussbestand',null,'sb']]))],
+   ['Schritt 2: Die größere Seite addieren','Du addierst die Sollseite: 12.000 + 2.800 + 900 = <b>15.700 €</b>.',()=>tk('Bank',S,H.concat([['Schlussbestand',null,'sb']]),{})+`<p class="tabcap">Rechne links: 12.000 + 2.800 + 900 = 15.700</p>`],
+   ['Schritt 3: Die Summe auf beide Seiten schreiben','Die Summe 15.700 € steht unten auf <b>beiden</b> Seiten. Beide Seiten müssen am Ende gleich sein.',()=>tk('Bank',S,H.concat([['Schlussbestand',null,'sb']]),{sum:sumS})],
+   ['Schritt 4: Den Saldo ermitteln','Auf der Habenseite fehlt noch etwas, damit sie ebenfalls 15.700 € ergibt: 15.700 − (3.150 + 1.500) = <b>11.050 €</b>. Das ist der Saldo, hier der Schlussbestand. Er steht im Haben.',()=>tk('Bank',S,H.concat([['Schlussbestand',sb,'sb']]),{sum:sumS})],
+   ['Schritt 5: Abschlussstriche ziehen und neu eröffnen','Das Konto ist abgeschlossen. Im nächsten Zeitraum beginnt es mit 11.050 € im Soll.',()=>tk('Bank (abgeschlossen)',S,H.concat([['Schlussbestand',sb,'sb']]),{sum:sumS})+tk('Bank (neu eröffnet)',[['Anfangsbestand',sb,'new']],[])]];
+  const el=$('#d4');let k=0;
+  function draw(){const s=ST[k];el.innerHTML=`<div class="tks">${s[2]()}</div><div class="fbx ok"><b>${s[0]}</b><br>${s[1]}</div><div class="actions"><button class="btn sec" id="d4p" ${k?'':'disabled'}>Zurück</button><button class="btn" id="d4n" ${k===ST.length-1?'disabled':''}>Weiter</button></div>`;
+    $('#d4p').onclick=()=>{k--;draw();};$('#d4n').onclick=()=>{k++;draw();};wrapGlossary(el);}
+  draw();
+})();
+
+$('#rv1').onclick=()=>{$('#rv1a').hidden=false;$('#rv1').hidden=true;};
+
+/* ---------- Aufgaben ---------- */
+const SECS={a:'1 · Konten führen',b:'2 · Überlegungsschema',c:'3 · Buchen',d:'4 · Komplexaufgabe',e:'5 · Begriffe'};
+const ACCOPT=['<option value="">– Konto –</option>'].concat(ACC_ORDER.map(k=>`<option value="${k}">${ACC[k]}</option>`)).join('');
+const GKOPT=ACCOPT+`<option value="SB">${ACC.SB}</option>`;
+const T={};
+function MC(id,sec,no,q,right,wrongs,ex,pts=1){T[id]={sec,no,pts,type:'mc',q,o:[right].concat(wrongs),a:0,ex};}
+
+T.a1={sec:'a',no:'1.1',pts:2,type:'cls',q:'Gehört der Posten zum Vermögen des Gartencenters (Aktivkonto) oder nicht? Wähle aus.',opts:['Vermögen (Aktivkonto)','kein Vermögen'],items:[['Der Bargeldbestand in der Kasse',0],['Eine Rechnung, die ein Kunde noch nicht bezahlt hat',0],['Der Lieferwagen des Gartencenters',0],['Eine offene Rechnung, die wir bei einem Lieferer noch bezahlen müssen',1],['Ein Darlehen der Sparkasse',1]],
+ ex:'Vermögen sind Bargeld, Forderungen gegen Kunden und der Lieferwagen. Rechnungen, die wir noch zahlen müssen, und ein Darlehen sind Schulden. Dafür gibt es später eigene Konten.'};
+MC('a2','a','1.2','Auf welcher Seite steht bei einem Vermögenskonto der Anfangsbestand?','Auf der Sollseite (links), zusammen mit den Zugängen',['Auf der Habenseite (rechts), zusammen mit den Abgängen','Auf der Sollseite (links), zusammen mit den Abgängen','Auf der Habenseite (rechts), zusammen mit den Zugängen'],'Anfangsbestand und Zugänge stehen bei Vermögenskonten im Soll. Abgänge und Schlussbestand stehen im Haben.');
+T.a3={sec:'a',no:'1.3',pts:5,type:'konto',q:'Führe das Konto <b>Kasse</b>. Der Anfangsbestand beträgt 1.850,00 €. Bei jedem Vorfall zählt nur die Kasse. Wähle jeweils das Gegenkonto und trage den Betrag auf der richtigen Seite ein. Schließe das Konto danach ab.',
+ list:['Eine Kundin zahlt eine offene Rechnung bar: 480,00 €','Wir heben 1.200,00 € vom Bankkonto ab und legen das Geld in die Kasse','Wir zahlen 900,00 € bar auf das Bankkonto ein','Wir kaufen einen Drucker für das Büro und zahlen bar: 560,00 €'],
+ acct:'Kasse',ab:1850,soll:[['FO',480],['BK',1200]],haben:[['BK',900],['GA',560]],sbSide:'H',sb:2070,sumAmt:3530,
+ ex:'Soll: 1.850 + 480 + 1.200 = 3.530 €. Haben: 900 + 560 = 1.460 €. Schlussbestand: 3.530 − 1.460 = 2.070 € im Haben.'};
+T.a4={sec:'a',no:'1.4',pts:5,type:'konto',q:'Führe das Konto <b>Geschäftsausstattung</b>. Der Anfangsbestand beträgt 12.400,00 €. Schließe das Konto ab.',
+ list:['Wir kaufen einen Büroschrank und überweisen 3.150,00 €','Wir kaufen ein Kassentablet und zahlen bar: 420,00 €','Wir verkaufen eine alte Theke bar zum Buchwert von 650,00 €'],
+ acct:'Geschäftsausstattung',ab:12400,soll:[['BK',3150],['KA',420]],haben:[['KA',650]],sbSide:'H',sb:15320,sumAmt:15970,
+ ex:'Soll: 12.400 + 3.150 + 420 = 15.970 €. Haben: 650 €. Schlussbestand: 15.970 − 650 = 15.320 € im Haben.'};
+
+function SCH(id,no,q,a,b,ex){T[id]={sec:'b',no,pts:3,type:'schema',q,lines:[a,b],ex};}
+SCH('b1','2.1','Gärtnerei Kunz überweist eine offene Rechnung über 2.100,00 € auf unser Bankkonto.',['BK','Zugang','Soll'],['FO','Abgang','Haben'],'Das Bankguthaben steigt (Zugang, Soll). Die Forderung gegen Kunz sinkt (Abgang, Haben).');
+SCH('b2','2.2','Wir kaufen einen Schreibtisch für das Büro und zahlen 780,00 € bar.',['GA','Zugang','Soll'],['KA','Abgang','Haben'],'Die Geschäftsausstattung wird mehr (Zugang, Soll). Die Kasse wird weniger (Abgang, Haben).');
+SCH('b3','2.3','Wir verkaufen einen alten Rasentraktor aus dem Fuhrpark zum Buchwert von 3.400,00 € und bekommen das Geld auf das Bankkonto überwiesen.',['BK','Zugang','Soll'],['FP','Abgang','Haben'],'Das Bankguthaben steigt (Zugang, Soll). Der Fuhrpark wird kleiner (Abgang, Haben).');
+SCH('b4','2.4','Wir zahlen 2.000,00 € Bargeld auf unser Bankkonto ein.',['BK','Zugang','Soll'],['KA','Abgang','Haben'],'Das Bankguthaben steigt (Zugang, Soll). Die Kasse sinkt (Abgang, Haben).');
+
+function BKT(id,sec,no,q,s,h,ex,pts=2){T[id]={sec,no,pts,type:'bk',q,soll:[s],haben:[h],ex};}
+BKT('c1','c','3.1','Wir kaufen einen Büroschrank und überweisen 1.340,00 € an den Händler. Auf welchem Konto wird im Soll gebucht, auf welchem im Haben?',['GA',1340],['BK',1340],'Geschäftsausstattung im Soll (Zugang), Bank im Haben (Abgang).');
+BKT('c2','c','3.2','Ein Kunde zahlt eine offene Rechnung über 2.860,00 € bar.',['KA',2860],['FO',2860],'Kasse im Soll (Zugang), Forderungen im Haben (Abgang).');
+BKT('c3','c','3.3','Wir heben 2.500,00 € vom Bankkonto ab und legen das Geld in die Kasse.',['KA',2500],['BK',2500],'Kasse im Soll (Zugang), Bank im Haben (Abgang).');
+BKT('c4','c','3.4','Wir verkaufen ein altes Kassensystem bar zum Buchwert von 450,00 €.',['KA',450],['GA',450],'Kasse im Soll (Zugang), Geschäftsausstattung im Haben (Abgang).');
+
+BKT('d1','d','4.1','Vorfall 1: Eine Kundin, Frau Weiß, zahlt eine offene Rechnung über 1.250,00 € bar.',['KA',1250],['FO',1250],'Kasse im Soll, Forderungen im Haben.');
+BKT('d2','d','4.2','Vorfall 2: Garten- und Landschaftsbau Kunz überweist 3.400,00 € auf unser Bankkonto (Rechnung).',['BK',3400],['FO',3400],'Bank im Soll, Forderungen im Haben.');
+BKT('d3','d','4.3','Vorfall 3: Wir kaufen ein Regalsystem und überweisen 4.680,00 €.',['GA',4680],['BK',4680],'Geschäftsausstattung im Soll, Bank im Haben.');
+BKT('d4','d','4.4','Vorfall 4: Wir heben 1.500,00 € vom Bankkonto ab und legen das Geld in die Kasse.',['KA',1500],['BK',1500],'Kasse im Soll, Bank im Haben.');
+BKT('d5','d','4.5','Vorfall 5: Wir kaufen einen gebrauchten Anhänger und zahlen 2.150,00 € bar.',['FP',2150],['KA',2150],'Fuhrpark im Soll, Kasse im Haben.');
+BKT('d6','d','4.6','Vorfall 6: Wir verkaufen ein altes Kassenregal bar zum Buchwert von 600,00 €.',['KA',600],['GA',600],'Kasse im Soll, Geschäftsausstattung im Haben.');
+T.d7={sec:'d',no:'4.7',pts:4,type:'konto',q:'Führe das Konto <b>Kasse</b> mit allen sechs Vorfällen. Anfangsbestand: 2.400,00 €. Schließe das Konto ab.',acct:'Kasse',ab:2400,soll:[['FO',1250],['BK',1500],['GA',600]],haben:[['FP',2150]],sbSide:'H',sb:3600,sumAmt:5750,ex:'Soll: 2.400 + 1.250 + 1.500 + 600 = 5.750 €. Haben: 2.150 €. Schlussbestand: 3.600 €.',ref:'d'};
+T.d8={sec:'d',no:'4.8',pts:4,type:'konto',q:'Führe das Konto <b>Bank</b>. Anfangsbestand: 18.600,00 €. Schließe das Konto ab.',acct:'Bank',ab:18600,soll:[['FO',3400]],haben:[['GA',4680],['KA',1500]],sbSide:'H',sb:15820,sumAmt:22000,ex:'Soll: 18.600 + 3.400 = 22.000 €. Haben: 4.680 + 1.500 = 6.180 €. Schlussbestand: 22.000 − 6.180 = 15.820 €.',ref:'d'};
+T.d9={sec:'d',no:'4.9',pts:1,type:'num',q:'Die Schlussbestände von Forderungen (2.600 €), Geschäftsausstattung (28.880 €) und Fuhrpark (33.150 €) kennst du jetzt. Zusammen mit Kasse und Bank: Wie hoch ist die <b>Summe aller fünf Schlussbestände</b>?',unit:'€',a:84050,ex:'3.600 + 15.820 + 2.600 + 28.880 + 33.150 = 84.050 €.',ff:()=>{const k=ANSV('d7'),b=ANSV('d8');return (k==null||b==null)?null:k+b+2600+28880+33150;}};
+MC('d10','d','4.10','Die Summe der Anfangsbestände war ebenfalls 84.050 €. Warum?','Es wurde nur Vermögen gegen anderes Vermögen getauscht, nichts kam hinzu und nichts fiel weg',['Weil der Schlussbestand immer genauso hoch sein muss wie der Anfangsbestand','Weil jede Buchung zweimal im Soll steht','Weil Kasse und Bank am Ende immer gleich hoch sind'],'In allen sechs Vorfällen wurde Vermögen getauscht (zum Beispiel Bargeld gegen einen Anhänger). Die Summe des Vermögens ändert sich dabei nicht.');
+
+MC('e1','e','B.1','Was ist ein Geschäftsvorfall?','Ein Vorgang, durch den sich Vermögen oder Schulden verändern',['Jeder Vorgang im Betrieb, auch wenn sich weder Vermögen noch Schulden ändern','Ein Vorgang, bei dem immer Geld über Kasse oder Bank fließt','Nur der Verkauf von Waren an Kunden'],'Ein Geschäftsvorfall verändert Vermögen oder Schulden. Dabei muss nicht immer Geld fließen. Ein Kauf auf Rechnung ist auch einer.');
+MC('e2','e','B.2','Welcher Grundsatz gilt in der Buchführung?','Keine Buchung ohne Beleg',['Keine Buchung ohne Unterschrift des Chefs','Keine Buchung vor dem Monatsende','Keine Buchung ohne Kundennummer'],'Jede Buchung braucht einen Beleg, zum Beispiel Rechnung, Quittung oder Kontoauszug.');
+MC('e3','e','B.3','Was bedeutet „ein Konto saldieren“?','Den Unterschied zwischen beiden Kontoseiten ermitteln und damit das Konto ausgleichen',['Alle Buchungen löschen, damit das Konto wieder leer ist','Den Kontostand mit dem Kontoauszug der Bank vergleichen','Beide Kontoseiten zusammenzählen und durch zwei teilen'],'Beim Saldieren wird der Unterschied beider Seiten als Saldo auf der kleineren Seite eingetragen.');
+MC('e4','e','B.4','Was versteht man unter einem Gegenkonto?','Das Konto, auf dem derselbe Geschäftsvorfall auf der anderen Seite gebucht wird',['Das Konto, das die Bank für uns führt','Das Konto, auf dem ein Buchungsfehler zurückgenommen wird','Das Konto mit dem höchsten Bestand im Betrieb'],'Zu jeder Buchung im Soll gehört eine Buchung im Haben auf einem anderen Konto, dem Gegenkonto.');
+MC('e5','e','B.5','Wie viele Konten werden durch einen Geschäftsvorfall mindestens berührt?','Mindestens zwei',['Genau eins','Mindestens drei','Das hängt vom Betrag ab'],'Es sind immer mindestens zwei Konten: eines im Soll und eines im Haben.');
+MC('e6','e','B.6','Welche Frage stellst du im Überlegungsschema als Erstes?','Welche Konten werden berührt?',['Auf welcher Kontoseite wird gebucht?','Wie hoch ist der Gewinn?','Wer hat den Beleg ausgestellt?'],'Erst die Konten bestimmen, dann Zugang oder Abgang, dann die Seite.');
+MC('e7','e','B.7','Was zeigt der Schlussbestand eines Vermögenskontos?','Wie viel von diesem Vermögensposten am Ende noch vorhanden ist',['Wie viel von diesem Posten insgesamt eingekauft wurde','Wie viel Gewinn mit diesem Posten gemacht wurde','Wie viel von diesem Posten verkauft wurde'],'Der Schlussbestand ist der Rest, der am Ende des Zeitraums noch da ist.');
+MC('e8','e','B.8','Wo steht der Anfangsbestand nach der Neueröffnung eines Vermögenskontos?','Im Soll, also gegenüber dem alten Schlussbestand',['Im Haben, auf derselben Seite wie der alte Schlussbestand','Im Haben, gegenüber den Zugängen','Im Soll, auf derselben Seite wie die Abgänge'],'Der neue Anfangsbestand steht im Soll. Der Schlussbestand stand im Haben, also auf der Gegenseite.');
+
+/* ---------- Rendering ---------- */
+const RES={},ANS={};
+function ANSV(id){const a=ANS[id];if(!a)return null;return a.v!=null?a.v:null;}
+function renderTask(t,id){
+  let body='';
+  if(t.type==='mc'){const o=shuffled(t.o,id);t._order=o.map(x=>x[1]);body=`<div role="radiogroup">${o.map((x,i)=>`<label class="opt" data-i="${x[1]}"><input type="radio" name="${id}" value="${x[1]}"><span>${x[0]}</span></label>`).join('')}</div>`;}
+  else if(t.type==='num') body=`<div class="numrow"><input type="text" id="${id}-in" inputmode="decimal" autocomplete="off" aria-label="Antwort"><span>${t.unit}</span></div>`;
+  else if(t.type==='cls') body=t.items.map((it,i)=>`<div class="clsrow"><span>${it[0]}</span><select id="${id}-c${i}"><option value="">– wählen –</option>${t.opts.map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select></div>`).join('');
+  else if(t.type==='schema') body=[0,1].map(i=>`<div class="sline"><select id="${id}-k${i}">${ACCOPT}</select><select id="${id}-v${i}"><option value="">Veränderung</option><option>Zugang</option><option>Abgang</option></select><select id="${id}-s${i}"><option value="">Seite</option><option>Soll</option><option>Haben</option></select></div>`).join('');
+  else if(t.type==='bk'){const rw=(s)=>`<div class="rw"><select id="${id}-${s}0a">${ACCOPT}</select><input type="text" id="${id}-${s}0v" inputmode="decimal" autocomplete="off" placeholder="Betrag" aria-label="Betrag"></div>`;body=`<div class="bk"><div><h5>Soll</h5>${rw('s')}</div><div class="an">an</div><div><h5>Haben</h5>${rw('h')}</div></div>`;}
+  else if(t.type==='konto'){
+    const ns=t.soll.length+1,nh=t.haben.length+1;
+    const rows=(s,n)=>Array.from({length:n},(_,i)=>`<div class="krow" data-side="${s}"><select class="s" aria-label="Gegenkonto">${GKOPT}</select><input type="text" inputmode="decimal" autocomplete="off" placeholder="Betrag" aria-label="Betrag"></div>`).join('');
+    body=`${t.list?`<ol class="l" style="margin:.2rem 0 .5rem 1.2rem;font-size:.92rem">${t.list.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}<div class="kt"><div class="kth">Konto ${t.acct}</div><div class="kcols"><div class="kc"><h5>Soll</h5><div class="kab"><span>Anfangsbestand</span><span>${de(t.ab)}</span></div>${rows('S',ns)}</div><div class="kc"><h5>Haben</h5>${rows('H',nh)}</div></div><div class="ksum"><label>Summe Soll <input type="text" class="sumS" inputmode="decimal" autocomplete="off"></label><label>Summe Haben <input type="text" class="sumH" inputmode="decimal" autocomplete="off"></label></div></div>`;
+  }
+  return `<div class="task" data-task="${id}"><div class="th"><span>Aufgabe ${t.no}</span><span>${t.pts} ${t.pts===1?'Punkt':'Punkte'}</span></div><div class="q">${t.q}</div>${body}<div class="actions"><button class="btn" data-check="${id}">Prüfen</button></div><div class="confirm" hidden><p>Antwort wirklich prüfen? Danach kannst du bei dieser Aufgabe nichts mehr ändern.</p><div class="actions"><button class="btn" data-confirm="${id}">Ja, prüfen</button><button class="btn sec" data-cancel="${id}">Noch nicht</button></div></div><div class="fb" hidden></div></div>`;
+}
+/* Üben-Bereich: Pills */
+let curSec='a';
+function drawUeben(){
+  $('#up').innerHTML=['a','b','c','d'].map(s=>`<button class="pill" data-sec="${s}" aria-selected="${s===curSec}">${SECS[s]}<span class="bd" data-badge="${s}">0/0</span></button>`).join('');
+  const html=Object.keys(T).filter(k=>T[k].sec===curSec).map(k=>renderTask(T[k],k)).join('');
+  let intro='';
+  if(curSec==='d') intro=`<div class="card"><h3>Ausgangslage am 1. des Monats</h3><table class="sch"><tr><th>Konto</th><th class="n">Anfangsbestand</th></tr><tr><td>Kasse</td><td class="n">2.400,00 €</td></tr><tr><td>Bank</td><td class="n">18.600,00 €</td></tr><tr><td>Forderungen a. Lief. u. Leist.</td><td class="n">7.250,00 €</td></tr><tr><td>Geschäftsausstattung</td><td class="n">24.800,00 €</td></tr><tr><td>Fuhrpark</td><td class="n">31.000,00 €</td></tr><tr><td><b>Summe</b></td><td class="n"><b>84.050,00 €</b></td></tr></table><p>Im Laufe des Monats fallen sechs Geschäftsvorfälle an. Buche zuerst jeden Vorfall (Aufgaben 4.1 bis 4.6) und führe danach die Konten Kasse und Bank. Die Beträge stehen in den Aufgaben.</p></div>`;
+  $('#u-tasks').innerHTML=intro+html;
+  wrapGlossary($('#u-tasks'));restoreAll($('#u-tasks'));update();
+}
+function drawBegr(){$('#b-tasks').innerHTML=Object.keys(T).filter(k=>T[k].sec==='e').map(k=>renderTask(T[k],k)).join('');wrapGlossary($('#b-tasks'));restoreAll($('#b-tasks'));}
+const SNAP={};
+function freeze(el){$$('input[type=text]',el).forEach(i=>i.setAttribute('value',i.value));$$('select',el).forEach(s=>{$$('option',s).forEach(o=>{if(o.selected)o.setAttribute('selected','');else o.removeAttribute('selected');});});$$('input[type=radio]',el).forEach(r=>{if(r.checked)r.setAttribute('checked','');else r.removeAttribute('checked');});}
+function restoreAll(root){$$('[data-task]',root).forEach(el=>{const id=el.dataset.task;if(SNAP[id]){el.innerHTML=SNAP[id].html;el.className=SNAP[id].cls;}});}
+
+/* Prüfen */
+function readBk(id,s){return {a:$(`#${id}-${s}0a`).value,raw:$(`#${id}-${s}0v`).value};}
+function hasInput(id){const t=T[id],el=$(`[data-task="${id}"]`);
+  if(t.type==='mc')return $(`input[name="${id}"]:checked`,el)?'':'Bitte wähle eine Antwort aus.';
+  if(t.type==='num')return isFinite(parseDE($(`#${id}-in`).value))?'':'Bitte gib eine Zahl ein, z. B. 1.140,00.';
+  if(t.type==='cls')return $$('select',el).every(x=>x.value!=='')?'':'Bitte ordne alle Posten zu.';
+  if(t.type==='schema')return [0,1].every(i=>$(`#${id}-k${i}`).value&&$(`#${id}-v${i}`).value&&$(`#${id}-s${i}`).value)?'':'Bitte fülle beide Zeilen vollständig aus.';
+  if(t.type==='bk')return ($(`#${id}-s0a`).value||$(`#${id}-h0a`).value)?'':'Bitte trage mindestens ein Konto ein.';
+  return $$('.krow',el).some(r=>$('select',r).value||$('input',r).value.trim())?'':'Bitte trage mindestens eine Buchung ein.';}
+function solKonto(t){
+  const S=[['Anfangsbestand',t.ab]].concat(t.soll.map(e=>[ACC[e[0]],e[1]])),H=t.haben.map(e=>[ACC[e[0]],e[1]]).concat([['Schlussbestand',t.sb,'sb']]);
+  return `<div class="tks">${tk(t.acct,S,H,{sum:t.sumAmt})}</div>`;
+}
+function check(id){
+  const t=T[id],el=$(`[data-task="${id}"]`),fb=$('.fb',el);let got=0,ff=false,max=t.pts,detail='';
+  if(t.type==='mc'){const sel=$(`input[name="${id}"]:checked`,el);const v=+sel.value;ANS[id]={v};
+    $$('.opt',el).forEach(o=>{if(+o.dataset.i===t.a)o.classList.add('right');else if(+o.dataset.i===v)o.classList.add('wrong');});got=v===t.a?t.pts:0;}
+  else if(t.type==='num'){const inp=$(`#${id}-in`),v=parseDE(inp.value);ANS[id]={v};
+    if(eq(v,t.a))got=t.pts;else if(t.ff){const f=t.ff();if(f!=null&&!eq(f,t.a)&&eq(v,f)){got=t.pts;ff=true;}}
+    inp.classList.add(got?'right':'wrong');}
+  else if(t.type==='cls'){let n=0;t.items.forEach((it,i)=>{const s=$(`#${id}-c${i}`);const ok=+s.value===it[1];s.classList.add(ok?'right':'wrong');if(ok)n++;});got=Math.round(n/t.items.length*t.pts*2)/2;}
+  else if(t.type==='schema'){let n=0;const L=[0,1].map(i=>({k:$(`#${id}-k${i}`).value,v:$(`#${id}-v${i}`).value,s:$(`#${id}-s${i}`).value,i}));const used=new Set();
+    t.lines.forEach(x=>{const m=L.find(l=>l.k===x[0]&&!used.has(l.i));if(!m)return;used.add(m.i);$(`#${id}-k${m.i}`).classList.add('right');n++;
+      const vv=$(`#${id}-v${m.i}`),ss=$(`#${id}-s${m.i}`);if(m.v===x[1]){vv.classList.add('right');n++;}else vv.classList.add('wrong');if(m.s===x[2]){ss.classList.add('right');n++;}else ss.classList.add('wrong');});
+    L.forEach(l=>{if(!used.has(l.i))$(`#${id}-k${l.i}`).classList.add('wrong');});
+    got=Math.round(n/6*t.pts*2)/2;}
+  else if(t.type==='bk'){const S=readBk(id,'s'),H=readBk(id,'h');let sc=0;const n=t.soll.length+t.haben.length;
+    [[S,t.soll[0],'s'],[H,t.haben[0],'h']].forEach(([st,ex,sd])=>{const sa=$(`#${id}-${sd}0a`),sv=$(`#${id}-${sd}0v`),v=parseDE(st.raw);
+      if(st.a===ex[0]){sa.classList.add('right');sv.classList.add(eq(v,ex[1])?'right':'wrong');sc+=eq(v,ex[1])?1:0.5;}else{if(st.a||st.raw.trim()){sa.classList.add('wrong');sv.classList.add('wrong');}}});
+    got=Math.max(0,Math.round(sc/n*t.pts*2)/2);}
+  else if(t.type==='konto'){const r=gradeKonto(id,t,el);got=r.got;ff=r.ff;}
+  RES[id]={got,max};
+  const verdict=got===max?'ok':got>0?'part':'bad';el.classList.add('s-'+verdict);
+  const head={ok:ff?'Richtig, Folgefehler berücksichtigt.':'Richtig!',part:`Teilweise richtig (${String(got).replace('.',',')} von ${max} P).`,bad:'Leider falsch.'}[verdict];
+  let msg='';
+  if(verdict!=='ok'||ff){msg=`<p>${t.ex}</p>`;
+    if(t.type==='konto')msg=solKonto(t)+msg;
+    if(t.type==='num')msg=`<p><b>Lösung:</b> ${eur(t.a)}</p>`+msg;
+    if(t.type==='bk')msg=`<p><b>Lösung:</b> ${ACC[t.soll[0][0]]} ${de(t.soll[0][1])} € an ${ACC[t.haben[0][0]]} ${de(t.haben[0][1])} €</p>`+msg;
+    if(ff)msg=`<p>Du hast mit deinem eigenen Zwischenergebnis richtig weitergerechnet.</p>`+msg;}
+  fb.className='fb '+verdict;fb.hidden=false;fb.innerHTML=`<span class="v">${head}</span>${msg}`;
+  $$('input,select',el).forEach(x=>x.disabled=true);const b=$('[data-check]',el);b.disabled=true;b.textContent='Geprüft';
+  freeze(el);SNAP[id]={html:el.innerHTML,cls:el.className};update();
+}
+function gradeKonto(id,t,el){
+  const rd=s=>$$(`.krow[data-side="${s}"]`,el).map(r=>({r,sel:$('select',r).value,raw:$('input',r).value,v:parseDE($('input',r).value)})).filter(e=>e.sel||e.raw.trim());
+  const S=rd('S'),H=rd('H');let sc=0,ff=false;const n=t.soll.length+t.haben.length+2;
+  const mark=(e,ok)=>{$('select',e.r).classList.add(ok?'right':'wrong');$('input',e.r).classList.add(ok?'right':'wrong');};
+  const match=(exp,stu)=>{const used=new Set();exp.forEach(x=>{let m=stu.find(e=>e.sel===x[0]&&eq(e.v,x[1])&&!used.has(e));if(m){used.add(m);mark(m,true);sc+=1;return;}m=stu.find(e=>e.sel===x[0]&&!used.has(e));if(m){used.add(m);$('select',m.r).classList.add('right');$('input',m.r).classList.add('wrong');sc+=0.5;}});
+    stu.forEach(e=>{if(!used.has(e)&&e.sel!=='SB')mark(e,false);});};
+  const sS=S.filter(e=>e.sel!=='SB'),sH=H.filter(e=>e.sel!=='SB');
+  match(t.soll,sS);match(t.haben,sH);
+  const ownS=t.ab+sS.reduce((a,e)=>a+(isFinite(e.v)?e.v:0),0),ownH=sH.reduce((a,e)=>a+(isFinite(e.v)?e.v:0),0);
+  const sbRow=H.find(e=>e.sel==='SB'),sbWrong=S.find(e=>e.sel==='SB');
+  if(sbRow){const okSB=eq(sbRow.v,t.sb),okFF=!okSB&&eq(sbRow.v,ownS-ownH);mark(sbRow,okSB||okFF);if(okSB){sc+=1;}else if(okFF){sc+=1;ff=true;}}
+  if(sbWrong)mark(sbWrong,false);
+  ANS[id]={v:sbRow&&isFinite(sbRow.v)?sbRow.v:null};
+  const iS=$('.sumS',el),iH=$('.sumH',el),vS=parseDE(iS.value),vH=parseDE(iH.value);
+  const okSum=eq(vS,t.sumAmt)&&eq(vH,t.sumAmt),okSumFF=!okSum&&eq(vS,vH)&&eq(vS,Math.max(ownS,ownH));
+  iS.classList.add(okSum||okSumFF?'right':'wrong');iH.classList.add(okSum||okSumFF?'right':'wrong');
+  if(okSum)sc+=1;else if(okSumFF){sc+=1;ff=true;}
+  return {got:Math.max(0,Math.round(sc/n*t.pts*2)/2),ff};
+}
+function flash(fb,txt){fb.className='fb part';fb.hidden=false;fb.innerHTML=`<span class="v">${txt}</span>`;}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-check]');if(b&&!b.disabled){const id=b.dataset.check,el=$(`[data-task="${id}"]`),msg=hasInput(id);if(msg){flash($('.fb',el),msg);return;}$('.fb',el).hidden=true;b.hidden=true;$('.confirm',el).hidden=false;return;}
+  const y=e.target.closest('[data-confirm]');if(y){const id=y.dataset.confirm,el=$(`[data-task="${id}"]`);$('.confirm',el).hidden=true;$('[data-check]',el).hidden=false;check(id);return;}
+  const n=e.target.closest('[data-cancel]');if(n){const el=$(`[data-task="${n.dataset.cancel}"]`);$('.confirm',el).hidden=true;$('[data-check]',el).hidden=false;return;}
+  const sp=e.target.closest('[data-sec]');if(sp){curSec=sp.dataset.sec;drawUeben();return;}
+  const sb=e.target.closest('[data-sub]');if(sb){showSub(sb.dataset.sub);return;}
+  const gg=e.target.closest('[data-go]');if(gg){showTab(gg.dataset.go);return;}
+  const jp=e.target.closest('[data-jump]');if(jp){const id=jp.dataset.jump,s=T[id].sec;if(s==='e')showTab('begriffe');else{curSec=s;showTab('ueben');drawUeben();}setTimeout(()=>{const x=$(`[data-task="${id}"]`);x&&x.scrollIntoView({behavior:'smooth',block:'center'});},40);}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.task input[type=text]')){e.preventDefault();const b=$('[data-check]',e.target.closest('.task'));if(b&&!b.disabled&&!b.hidden)b.click();}});
+
+/* Navigation */
+function showTab(t){$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['lernen','ueben','begriffe','ergebnis'].forEach(p=>{$('#p-'+p).hidden=p!==t;});
+  if(t==='ueben')drawUeben();if(t==='begriffe')drawBegr();if(t==='ergebnis')renderResult();window.scrollTo({top:0});}
+function showSub(s){$$('#lp .pill').forEach(b=>b.setAttribute('aria-selected',b.dataset.sub===s));$$('.sub').forEach(x=>x.hidden=x.id!==s);}
+$$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* Fortschritt & Note */
+const TOTAL=Object.values(T).reduce((a,t)=>a+t.pts,0);
+const fm=n=>String(Math.round(n*10)/10).replace('.',',');
+const secMax=s=>Object.values(T).filter(t=>t.sec===s).reduce((a,t)=>a+t.pts,0);
+const secGot=s=>Object.keys(T).filter(k=>T[k].sec===s&&RES[k]).reduce((a,k)=>a+RES[k].got,0);
+function update(){
+  const got=Object.values(RES).reduce((a,r)=>a+r.got,0),done=Object.values(RES).reduce((a,r)=>a+r.max,0);
+  $('#barFill').style.width=(done/TOTAL*100)+'%';
+  $('#barTxt').textContent=`${fm(got)} von ${fm(done)} P erreicht · ${Object.keys(RES).length}/${Object.keys(T).length} Aufgaben`;
+  Object.keys(SECS).forEach(s=>{const b=$(`[data-badge="${s}"]`);if(!b)return;const ks=Object.keys(T).filter(k=>T[k].sec===s),d=ks.filter(k=>RES[k]).length;b.textContent=`${d}/${ks.length}`;b.classList.toggle('full',d===ks.length);});
+  $('#u-go').hidden=Object.keys(RES).length!==Object.keys(T).length;
+}
+function grade(p){return p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;}
+const GT={1:'sehr gut',2:'gut',3:'befriedigend',4:'ausreichend',5:'mangelhaft',6:'ungenügend'};
+function renderResult(){
+  const got=Object.values(RES).reduce((a,r)=>a+r.got,0),cnt=Object.keys(RES).length,all=Object.keys(T).length,p=got/TOTAL*100,g=grade(p);
+  $('#e-note').textContent=cnt?g:'–';$('#e-pts').textContent=`${fm(got)} von ${TOTAL} Punkten`;
+  $('#e-pct').textContent=cnt?`${p.toLocaleString('de-DE',{maximumFractionDigits:1})} % · Note ${g} (${GT[g]})`:'Noch keine Aufgabe geprüft.';
+  $('#e-msg').textContent=!cnt?'Bearbeite zuerst die Aufgaben im Bereich „Üben“.':cnt<all?`Du hast ${cnt} von ${all} Aufgaben bearbeitet. Die Note bezieht sich auf alle ${TOTAL} Punkte. Offene Aufgaben zählen als 0.`:g<=2?'Stark! Du buchst auf Vermögenskonten sicher.':g<=4?'Solide Basis. Sieh dir die Erklärungen zu deinen Fehlern noch einmal an.':'Gehe das Kapitel „Lernen“ noch einmal durch und übe die Konten erneut.';
+  let h='<tr><th>Bereich</th><th class="n">Aufgaben</th><th class="n">Punkte</th><th class="n">Anteil</th></tr>';
+  Object.keys(SECS).forEach(s=>{const ks=Object.keys(T).filter(k=>T[k].sec===s),d=ks.filter(k=>RES[k]).length,m=secMax(s),gg=secGot(s);h+=`<tr><td>${SECS[s]}</td><td class="n">${d}/${ks.length}</td><td class="n">${fm(gg)} / ${m}</td><td class="n">${Math.round(gg/m*100)} %</td></tr>`;});
+  h+=`<tr><th>Gesamt</th><th class="n">${cnt}/${all}</th><th class="n">${fm(got)} / ${TOTAL}</th><th class="n">${Math.round(p)} %</th></tr>`;$('#e-tbl').innerHTML=h;
+  const wr=Object.keys(RES).filter(k=>RES[k].got<RES[k].max);
+  $('#e-open').innerHTML=wr.length?`<h3>Noch einmal ansehen</h3><p>${wr.map(k=>`<button class="chip" data-jump="${k}">Aufgabe ${T[k].no}</button>`).join(' ')}</p>`:'';
+}
+$('#e-reset').onclick=()=>{if(confirm('Alle Antworten löschen und neu beginnen?'))location.reload();};
+wrapGlossary($('#p-lernen'));
+update();
+</script>
+</body>
+</html>
