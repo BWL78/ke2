@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Buchungssatz, Belege, Grundbuch und Hauptbuch – Selbstlernseite LF 8</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1a1a2e;--bg:#f5f0e8;--card:#fff;--bd:#d4c8a8;--ac:#1e3a5f;--ac2:#2d6e7e;--ok:#2e7d32;--okl:#e8f5e9;--bad:#b3261e;--badl:#fdecea;--part:#8a5a00;--partl:#fdf6dc;--mut:#5b5b66;--sh:0 2px 8px rgba(26,26,46,.1)}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+header{background:var(--ac);color:#fff;padding:1.3rem 1rem .9rem;text-align:center}
+header .bc{font-family:'Trebuchet MS',sans-serif;font-size:.76rem;opacity:.8}
+header h1{font-size:1.45rem;font-weight:normal;margin:.2rem 0 .1rem}
+header p{font-family:'Trebuchet MS',sans-serif;font-size:.85rem;opacity:.9}
+.bar{max-width:760px;margin:.8rem auto 0;font-family:'Trebuchet MS',sans-serif;font-size:.78rem}
+.bar .tr{height:8px;background:rgba(255,255,255,.28);border-radius:5px;overflow:hidden;margin-top:.25rem}
+.bar .fl{height:100%;width:0;background:#ffd76a;transition:width .3s}
+nav.tabs{display:flex;gap:.3rem;justify-content:center;background:#fff;border-bottom:1px solid var(--bd);padding:.4rem .5rem;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+button{font-family:'Trebuchet MS',sans-serif;cursor:pointer}
+.tab{border:1px solid var(--bd);background:var(--bg);padding:.45rem .9rem;border-radius:20px;font-size:.88rem;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:780px;margin:0 auto;padding:1rem .8rem 3rem}
+.pills{display:flex;gap:.35rem;flex-wrap:wrap;margin:.2rem 0 1rem}
+.pill{border:1px solid var(--bd);background:#fff;padding:.35rem .7rem;border-radius:16px;font-size:.82rem;color:var(--ink)}
+.pill[aria-selected=true]{background:var(--ac2);border-color:var(--ac2);color:#fff}
+.pill .bd{display:inline-block;margin-left:.35rem;font-size:.72rem;background:var(--bg);color:var(--ink);border-radius:9px;padding:0 .4rem}
+.pill .bd.full{background:var(--ok);color:#fff}
+section[hidden],.sub[hidden],.panel[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:1rem 1.1rem;margin-bottom:1rem;box-shadow:var(--sh)}
+h2{font-size:1.25rem;font-weight:normal;color:var(--ac);margin-bottom:.5rem}
+h3{font-family:'Trebuchet MS',sans-serif;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ac2);margin:.9rem 0 .3rem}
+p{margin-bottom:.6rem}
+ul.l{margin:0 0 .6rem 1.2rem}
+.dlg{background:var(--bg);border-left:4px solid var(--ac2);padding:.6rem .8rem;margin:.5rem 0;border-radius:0 6px 6px 0}
+.dlg b{font-family:'Trebuchet MS',sans-serif;font-size:.85rem;color:var(--ac)}
+.merke{background:var(--partl);border:1px solid #e6cf80;border-radius:6px;padding:.6rem .8rem;margin:.7rem 0}
+.merke b.h{font-family:'Trebuchet MS',sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--part)}
+.info{background:#eaf2f8;border:1px solid #b9d3e6;border-radius:6px;padding:.6rem .8rem;margin:.7rem 0}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:.5rem 1rem;font-size:.88rem}
+.btn.sec{background:#fff;color:var(--ac);border:1px solid var(--ac)}
+.btn:disabled{opacity:.45;cursor:default}
+.gl .g{border-bottom:1px dotted var(--ac2);cursor:help}
+#gpop{position:absolute;z-index:50;max-width:290px;background:#1a1a2e;color:#fff;font-family:'Trebuchet MS',sans-serif;font-size:.82rem;line-height:1.4;padding:.5rem .65rem;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#gpop[hidden]{display:none}
+/* T-Konten */
+.tk{border:1px solid #889;background:#fff;font-family:'Trebuchet MS',sans-serif;font-size:.85rem;min-width:230px;flex:1}
+.tk .t{background:var(--ac);color:#fff;text-align:center;padding:.2rem;font-size:.82rem}
+.tk .c{display:grid;grid-template-columns:1fr 1fr}
+.tk .c>div{padding:.25rem .4rem;min-height:2.2rem}
+.tk .c>div:first-child{border-right:2px solid #333}
+.tk h6{font-size:.68rem;font-weight:normal;color:var(--mut);text-transform:uppercase;border-bottom:1px solid #889;margin-bottom:.15rem}
+.tk .e{display:flex;justify-content:space-between;gap:.4rem;padding:.05rem 0}
+.tk .e.new{background:#fff3c4;border-radius:3px}
+.tk .e.sb{font-weight:bold;color:var(--ac)}
+.tk .sm{border-top:2px double #333;margin-top:.2rem;padding-top:.1rem;font-weight:bold;display:flex;justify-content:flex-end}
+.tks{display:flex;gap:.7rem;flex-wrap:wrap;margin:.6rem 0}
+.row2{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}
+/* Tabellen */
+table.sch{border-collapse:collapse;width:100%;font-family:'Trebuchet MS',sans-serif;font-size:.82rem;margin:.5rem 0}
+table.sch th,table.sch td{border:1px solid var(--bd);padding:.3rem .45rem;text-align:left;vertical-align:top}
+table.sch th{background:var(--bg)}
+td.n,th.n{text-align:right}
+.ev{display:flex;flex-direction:column;gap:.35rem;margin:.5rem 0}
+.ev button{text-align:left;background:#fff;border:1px solid var(--bd);border-radius:6px;padding:.45rem .7rem;font-size:.86rem}
+.ev button[aria-pressed=true]{border-color:var(--ac2);background:#e4f0f3}
+.fbx{margin-top:.5rem;padding:.5rem .7rem;border-radius:6px;font-family:'Trebuchet MS',sans-serif;font-size:.86rem}
+.fbx.ok{background:var(--okl);border:1px solid #9ccf9f}.fbx.no{background:var(--badl);border:1px solid #e3a09b}
+.zn{display:flex;gap:.4rem;margin:.4rem 0;flex-wrap:wrap}
+/* Aufgaben */
+.task{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:.9rem 1rem;margin-bottom:.9rem;box-shadow:var(--sh)}
+.task.s-ok{border-color:#9ccf9f}.task.s-part{border-color:#e6cf80}.task.s-bad{border-color:#e3a09b}
+.th{display:flex;justify-content:space-between;font-family:'Trebuchet MS',sans-serif;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ac2);margin-bottom:.3rem}
+.q{margin-bottom:.5rem}
+.opt{display:flex;gap:.55rem;align-items:flex-start;padding:.4rem .55rem;border:1px solid var(--bd);border-radius:6px;margin:.3rem 0;cursor:pointer;font-size:.95rem}
+.opt input{margin-top:.3rem}
+.opt.right{background:var(--okl);border-color:#9ccf9f}.opt.wrong{background:var(--badl);border-color:#e3a09b}
+input[type=text],select{font:inherit;font-size:.92rem;padding:.3rem .4rem;border:1px solid #889;border-radius:5px;background:#fff;color:var(--ink);max-width:100%}
+input[type=text]{width:7.5rem;text-align:right}
+select.s{max-width:100%}
+.right{border-color:var(--ok)!important;background:var(--okl)!important}.wrong{border-color:var(--bad)!important;background:var(--badl)!important}
+.numrow{display:flex;gap:.4rem;align-items:center}
+.clsrow{display:flex;justify-content:space-between;gap:.6rem;align-items:center;border-bottom:1px solid var(--bg);padding:.3rem 0;flex-wrap:wrap}
+.bk{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:start;margin:.4rem 0}
+.bk h5,.kc h5{font-family:'Trebuchet MS',sans-serif;font-size:.7rem;text-transform:uppercase;color:var(--mut);margin-bottom:.2rem}
+.bk .an{align-self:center;font-weight:bold;padding-top:1rem}
+.bk .rw,.krow{display:flex;gap:.3rem;margin-bottom:.3rem;flex-wrap:wrap}
+.sline{display:flex;gap:.3rem;flex-wrap:wrap;margin:.3rem 0;padding:.35rem;background:var(--bg);border-radius:5px;align-items:center}
+.kt{border:1px solid #889;border-radius:5px;background:#fff;margin:.4rem 0;overflow:hidden}
+.kth{background:var(--ac);color:#fff;text-align:center;font-family:'Trebuchet MS',sans-serif;font-size:.85rem;padding:.2rem}
+.kcols{display:flex;flex-wrap:wrap}
+.kc{flex:1 1 300px;padding:.4rem .5rem}
+.kc:first-child{border-right:2px solid #333}
+.kab{display:flex;justify-content:space-between;padding:.25rem .4rem;background:var(--bg);border-radius:4px;margin-bottom:.3rem;font-family:'Trebuchet MS',sans-serif;font-size:.85rem}
+.ksum{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;justify-content:center;padding:.4rem;border-top:2px double #333;font-family:'Trebuchet MS',sans-serif;font-size:.85rem;align-items:center}
+.actions{margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.confirm{margin-top:.6rem;padding:.5rem .7rem;background:var(--partl);border-radius:6px;font-family:'Trebuchet MS',sans-serif;font-size:.86rem}
+.fb{margin-top:.6rem;padding:.55rem .75rem;border-radius:6px;font-family:'Trebuchet MS',sans-serif;font-size:.86rem}
+.fb.ok{background:var(--okl);border:1px solid #9ccf9f}.fb.part{background:var(--partl);border:1px solid #e6cf80}.fb.bad{background:var(--badl);border:1px solid #e3a09b}
+.fb .v{font-weight:bold;display:block;margin-bottom:.2rem}
+.tabcap{font-family:'Trebuchet MS',sans-serif;font-size:.82rem;color:var(--mut);margin:.2rem 0 .6rem}
+.note{text-align:center;padding:1.2rem}
+.note .big{font-size:4rem;line-height:1;color:var(--ac);font-weight:bold}
+.quelle{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:var(--mut);text-align:center;margin-top:1.5rem}
+.chip{border:1px solid var(--ac2);background:#fff;color:var(--ac2);border-radius:14px;padding:.15rem .6rem;font-size:.8rem;margin:.1rem}
+.go{background:#fff3c4;border:1px solid #e6cf80;border-radius:6px;padding:.6rem .8rem;text-align:center;margin-bottom:1rem;font-family:'Trebuchet MS',sans-serif}
+.beleg{border:1px dashed #889;background:#fffef8;padding:.55rem .8rem;margin:.5rem 0;font-family:'Courier New',monospace;font-size:.82rem;color:#333}
+.beleg .bh{font-weight:bold;border-bottom:1px solid #bbb;margin-bottom:.3rem;padding-bottom:.15rem}
+.beleg .r{display:flex;justify-content:space-between;gap:.8rem}
+.stempel{border:2px solid #b3261e;color:#b3261e;border-radius:4px;padding:.3rem .5rem;margin-top:.5rem;font-family:'Trebuchet MS',sans-serif;font-size:.8rem;transform:rotate(-1deg);background:#fff}
+.bsatz{font-family:'Trebuchet MS',sans-serif;background:#fff;border:1px solid var(--bd);border-left:4px solid var(--ac);padding:.5rem .8rem;margin:.5rem 0}
+.bsatz .bl{display:flex;justify-content:space-between;gap:.8rem;padding:.1rem 0}.bsatz .bl.an{padding-left:1.6rem}
+tr.clk{cursor:pointer}tr.clk:hover td,tr.clk.sel td{background:#fff3c4}
+.gbrow{border-bottom:1px solid var(--bg);padding:.5rem 0}.gbrow .gh{font-size:.9rem;margin-bottom:.2rem}
+@media(max-width:560px){body{font-size:16px}.bk{grid-template-columns:1fr}.bk .an{padding-top:0}.kc:first-child{border-right:0;border-bottom:2px solid #333}input[type=text]{width:6.4rem}}
+@media print{nav,.pills,.btn,.go{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+<div class="bc">Kaufleute im Einzelhandel · Lernfeld 8 · Geschäftsprozesse erfassen und kontrollieren</div>
+<h1>Buchungssatz, Belege, Grundbuch und Hauptbuch</h1>
+<p>Kapitel 2.5 · Vom Beleg zur Buchung, einfache und zusammengesetzte Buchungssätze</p>
+<div class="bar"><span id="barTxt">0 / 0 P</span><div class="tr"><div class="fl" id="barFill"></div></div></div>
+</header>
+<nav class="tabs" role="tablist">
+<button class="tab" role="tab" data-tab="lernen" aria-selected="true">Lernen</button>
+<button class="tab" role="tab" data-tab="ueben" aria-selected="false">Üben</button>
+<button class="tab" role="tab" data-tab="begriffe" aria-selected="false">Begriffe</button>
+<button class="tab" role="tab" data-tab="ergebnis" aria-selected="false">Ergebnis</button>
+</nav>
+<main>
+
+<section id="p-lernen" class="panel gl">
+<div class="pills" id="lp">
+<button class="pill" data-sub="l1" aria-selected="true">1 · Einstieg</button>
+<button class="pill" data-sub="l2" aria-selected="false">2 · Buchungssatz</button>
+<button class="pill" data-sub="l3" aria-selected="false">3 · Belege</button>
+<button class="pill" data-sub="l4" aria-selected="false">4 · Grund- und Hauptbuch</button>
+<button class="pill" data-sub="l5" aria-selected="false">5 · Mehrere Konten</button>
+<button class="pill" data-sub="l6" aria-selected="false">6 · Merke</button>
+</div>
+
+<div class="sub" id="l1">
+<div class="card">
+<h2>Gartencenter Lindner: Die Steuerberaterin fragt nach</h2>
+<p>Einmal im Quartal kommt die Steuerberaterin Frau Brandt ins Gartencenter Lindner und sieht sich die Buchführung an. Heute sitzt Lena Fischer neben ihr. Frau Brandt zeigt auf eine Abbuchung vom Bankkonto: 1.000 € am 5. März.</p>
+<div class="dlg"><b>Frau Brandt:</b> „Zu dieser Abbuchung brauche ich zwei Dinge. Erstens den Beleg dazu. Zweitens die Stelle, an der sie gebucht wurde, und zwar möglichst mit einem Blick: auf welchen Konten und auf welchen Seiten.“</div>
+<div class="dlg"><b>Lena:</b> „Das müsste ich in den Konten einzeln suchen …“</div>
+<div class="dlg"><b>Herr Lindner:</b> „Dafür gibt es Ordnung. Jeder Vorfall hat einen Beleg. Aus dem Beleg wird ein <span class="g" data-k="bsatz">Buchungssatz</span>, der in ein Buch kommt, in dem alles der Reihe nach steht. Danach werden die Beträge auf die Konten übertragen. So kann man von jeder Stelle zu jeder anderen finden.“</div>
+<h3>Denk kurz nach</h3>
+<p>Warum reicht es nicht, die Beträge nur auf den Konten zu buchen?</p>
+<button class="btn sec" id="rv1">Antwort zeigen</button>
+<div class="fbx ok" id="rv1a" hidden>Auf den Konten sieht man den Bestand, aber nicht, <b>wann</b> und <b>warum</b> gebucht wurde. Dafür braucht man den Beleg (Nachweis), das Grundbuch (zeitliche Reihenfolge) und das Hauptbuch (die Konten). Zusammen kann jeder Dritte jede Buchung nachprüfen.</div>
+</div>
+<div class="card info"><b>Das lernst du auf dieser Seite:</b>
+<ul class="l"><li>wie du einen Buchungssatz nach dem Muster „Soll an Haben“ aufschreibst</li><li>wie ein Beleg bearbeitet und gebucht wird</li><li>was Grundbuch und Hauptbuch sind</li><li>wie du einen Buchungssatz mit mehr als zwei Konten bildest</li></ul>
+<p>Am Ende bekommst du wieder eine Note.</p></div>
+</div>
+
+<div class="sub" id="l2" hidden>
+<div class="card">
+<h2>Der Buchungssatz: Soll an Haben</h2>
+<p>Das Überlegungsschema war ausführlich, aber langsam. Für die Praxis genügt der <span class="g" data-k="bsatz">Buchungssatz</span>. Er nennt nur zwei Dinge: das Konto im Soll und das Konto im Haben. Er wird immer in dieser Reihenfolge gelesen:</p>
+<div class="merke"><b class="h">Muster</b><br><b>Konto im Soll</b> an <b>Konto im Haben</b>, Betrag<br>Beispiel: <i>Kasse an Bank 500,00 €</i> bedeutet: Soll Kasse 500 €, Haben Bank 500 €.</div>
+<p>Wie du auf den Buchungssatz kommst, weißt du schon: Welche Konten? Vermögen oder Schuld? Zugang oder Abgang? Soll oder Haben? Probiere es hier aus. Wähle einen Vorfall, dann die beiden Konten.</p>
+<div id="d2"></div>
+</div>
+</div>
+
+<div class="sub" id="l3" hidden>
+<div class="card">
+<h2>Der Weg eines Belegs</h2>
+<p>Ein <span class="g" data-k="beleg">Beleg</span> ist der Nachweis für einen Geschäftsvorfall, zum Beispiel eine Eingangsrechnung (ER), ein Kontoauszug (KB) oder eine Quittung (Q). Klicke dich durch die vier Schritte am Beispiel einer Eingangsrechnung.</p>
+<div id="d3"></div>
+</div>
+</div>
+
+<div class="sub" id="l4" hidden>
+<div class="card">
+<h2>Grundbuch und Hauptbuch</h2>
+<p>Jeder Buchungssatz wird zuerst im <span class="g" data-k="gb">Grundbuch</span> (auch <span class="g" data-k="jour">Journal</span> genannt) eingetragen. Dort steht alles <span class="g" data-k="chron">in zeitlicher Reihenfolge</span>, mit Datum, Belegnummer, Buchungssatz und Betrag. Danach wird jeder Betrag auf die betroffenen Konten übertragen. Alle Konten zusammen heißen <span class="g" data-k="hb">Hauptbuch</span>. Dort ist alles nach Sachen geordnet, also nach Konten.</p>
+<p>Wähle eine Buchung im Grundbuch und sieh dir an, wo sie im Hauptbuch landet.</p>
+<div id="d4"></div>
+</div>
+</div>
+
+<div class="sub" id="l5" hidden>
+<div class="card">
+<h2>Buchungssätze mit mehr als zwei Konten</h2>
+<p>Manchmal werden bei einem Vorfall mehr als zwei Konten berührt, zum Beispiel wenn eine Rechnung zum Teil bar und zum Teil per Überweisung bezahlt wird. Dann spricht man von einem <span class="g" data-k="zbs">zusammengesetzten Buchungssatz</span>. Auch hier gilt: <b>Die Summe der Sollbeträge ist gleich der Summe der Habenbeträge.</b></p>
+<div class="ev" id="d5b"></div>
+<div id="d5out"></div>
+</div>
+</div>
+
+<div class="sub" id="l6" hidden>
+<div class="card">
+<h2>Das Wichtigste auf einen Blick</h2>
+<ul class="l">
+<li><b>Buchungssatz:</b> Konto im Soll <b>an</b> Konto im Haben, mit dem Betrag.</li>
+<li><b>Keine Buchung ohne Beleg.</b> Der Beleg wird geprüft, geordnet und nummeriert, kontiert, gebucht und mit einem Buchungsvermerk versehen.</li>
+<li><b>Grundbuch:</b> Alle Buchungssätze in zeitlicher Reihenfolge, mit Datum und Belegnummer.</li>
+<li><b>Hauptbuch:</b> Alle Konten. Hier sieht man die Bestände nach Sachen geordnet.</li>
+<li><b>Zusammengesetzter Buchungssatz:</b> Mehr als zwei Konten. Summe Soll = Summe Haben.</li>
+<li>Buchungsbelege wie Rechnungen und Quittungen müssen 8 Jahre aufbewahrt werden. Bücher, Inventare und Jahresabschlüsse 10 Jahre.</li>
+</ul>
+<div class="merke"><b class="h">Reihenfolge</b><br>Beleg → Buchungssatz → Grundbuch → Hauptbuch (Konten)</div>
+<p>Wenn du dich fit fühlst, gehe auf „Üben“.</p>
+<button class="btn" data-go="ueben">Zu den Aufgaben</button>
+</div>
+</div>
+</section>
+
+<section id="p-ueben" class="panel gl" hidden>
+<div class="pills" id="up"></div>
+<div id="u-go" class="go" hidden>Alle Aufgaben sind geprüft. <button class="btn" data-go="ergebnis">Zur Note</button></div>
+<div id="u-tasks"></div>
+<div id="u-d-intro" hidden></div>
+</section>
+
+<section id="p-begriffe" class="panel gl" hidden>
+<p class="tabcap">Acht Fragen zu den wichtigsten Begriffen. Du hast pro Frage einen Versuch.</p>
+<div id="b-tasks"></div>
+</section>
+
+<section id="p-ergebnis" class="panel" hidden>
+<div class="card note"><div class="big" id="e-note">–</div><div id="e-pts" style="font-family:'Trebuchet MS',sans-serif"></div><div id="e-pct" style="font-family:'Trebuchet MS',sans-serif;color:var(--mut)"></div><p id="e-msg" style="margin-top:.6rem"></p></div>
+<div class="card"><table class="sch" id="e-tbl"></table><div id="e-open"></div>
+<div class="actions"><button class="btn" onclick="window.print()">Ergebnis drucken</button><button class="btn sec" id="e-reset">Alles neu starten</button></div></div>
+<p class="tabcap">Bewertungsschlüssel: ab 92 % = 1, ab 81 % = 2, ab 67 % = 3, ab 50 % = 4, ab 30 % = 5, darunter 6.</p>
+</section>
+
+<p class="quelle">Grundlage: MVR Blickfeld Einzelhandel, Lernfeld 8, Kapitel 2.5 (S. 154 bis 165). Fälle und Zahlen sind frei erfunden. Aufbewahrungsfristen: Stand 2026.</p>
+</main>
+<div id="gpop" hidden></div>
+
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+function de(x,d=2){const p=Math.abs(x).toFixed(d).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (x<0?'-':'')+p.join(',');}
+const eur=x=>de(x)+' €';
+function parseDE(s){s=String(s).trim().replace(/€|eur/gi,'').replace(/\s/g,'');if(!s)return NaN;
+  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d+(,\d+)?$/.test(s))s=s.replace(',','.');
+  else if(!/^-?\d+(\.\d+)?$/.test(s))return NaN;
+  return parseFloat(s);}
+const eq=(a,b,t=0.005)=>Math.abs(a-b)<=t;
+function seed(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function shuffled(arr,key){const a=arr.map((x,i)=>[x,i]);let s=seed(key);for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1103515245)+12345)>>>0;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- Begriffe (Mouseover / Antippen) ---------- */
+const GL={gv:'Geschäftsvorfall: ein Vorgang im Betrieb, durch den sich Vermögen oder Schulden verändern, zum Beispiel ein Einkauf oder eine Zahlung.',
+ ford:'Forderung: Geld, das ein Kunde uns noch schuldet, weil er eine Rechnung noch nicht bezahlt hat.',
+ ga:'Geschäftsausstattung: alles, womit der Laden eingerichtet ist, zum Beispiel Regale, Theken, Kassen und Computer.',
+ fp:'Fuhrpark: alle Fahrzeuge des Betriebs, zum Beispiel Transporter und Anhänger.',
+ akt:'Aktivkonto: Konto für einen Vermögensposten. Der Name kommt von der Aktivseite der Bilanz, auf der das Vermögen steht.',
+ ab:'Anfangsbestand: so viel ist zu Beginn des Zeitraums auf dem Konto.',
+ zu:'Zugang: der Bestand wird größer.',
+ abg:'Abgang: der Bestand wird kleiner.',
+ sb:'Schlussbestand: so viel ist am Ende des Zeitraums noch auf dem Konto.',
+ saldo:'Saldo: der Unterschied zwischen der Soll- und der Habenseite. Er gleicht beide Seiten betragsmäßig aus.',
+ sald:'Saldieren: den Saldo ermitteln und damit das Konto abschließen.',
+ gk:'Gegenkonto: das andere Konto, auf dem derselbe Geschäftsvorfall auf der gegenüberliegenden Seite gebucht wird.',
+ us:'Überlegungsschema: eine feste Reihenfolge von Fragen, mit der du jeden Geschäftsvorfall sicher auf die Konten bringst.',
+ beleg:'Beleg: ein Nachweis für den Geschäftsvorfall, zum Beispiel Rechnung, Quittung oder Kontoauszug.',
+ buchwert:'Buchwert: der Wert, mit dem ein Gegenstand zurzeit in der Buchführung steht.',
+ ueberw:'Überweisung: Geld wird von einem Bankkonto auf ein anderes Bankkonto übertragen.',
+ verb:'Verbindlichkeit: eine Schuld, die wir bei jemand anderem haben, zum Beispiel bei einem Lieferer oder bei der Bank.',
+ vlul:'Verbindlichkeiten aus Lieferungen und Leistungen: Schulden bei Lieferern, weil wir deren Rechnung noch nicht bezahlt haben.',
+ vkred:'Verbindlichkeiten gegenüber Kreditinstituten: Schulden bei einer Bank oder Sparkasse, zum Beispiel ein Darlehen.',
+ schk:'Schuldkonto: Konto für einen Schuldposten. Auf ihm wird seitenverkehrt zum Vermögenskonto gebucht.',
+ pass:'Passivkonto: anderer Name für ein Schuldkonto. Schulden stehen in der Bilanz auf der Passivseite.',
+ besk:'Bestandskonto: Sammelname für Vermögenskonten und Schuldkonten. Sie zeigen, wie viel zu einem Zeitpunkt vorhanden oder geschuldet ist.',
+ kred:'Kreditinstitut: eine Bank oder Sparkasse, die Geld verleiht.',
+ darl:'Darlehen: Geld, das man sich leiht und später zurückzahlen muss, meist mit Zinsen.',
+ tilg:'Tilgung: die Rückzahlung eines Darlehens oder eines Teils davon.',
+ lief:'Lieferer: die Firma, von der wir Waren oder Gegenstände kaufen.',
+ ziel:'Auf Ziel kaufen: Wir bekommen die Sache sofort, bezahlen aber erst später.',
+ rueck:'Rücksendung: Wir schicken eine Lieferung, die nicht in Ordnung ist, an den Lieferer zurück.',
+ lrech:'Liefererrechnung: die Rechnung, die wir von einem Lieferer bekommen.',
+ mang:'mangelhaft: hat einen Fehler oder ist beschädigt.',
+ bks:'Bankscheck: ein Zahlungsmittel. Die Bank zahlt den Betrag vom Bankkonto an den Empfänger.',
+ bsatz:'Buchungssatz: die kurze Schreibweise einer Buchung. Zuerst das Konto im Soll, dann „an“, dann das Konto im Haben.',
+ gb:'Grundbuch: das Buch, in dem alle Buchungssätze der Reihe nach nach dem Datum stehen.',
+ jour:'Journal: anderer Name für das Grundbuch.',
+ hb:'Hauptbuch: alle Konten des Betriebs zusammen. Dort ist alles nach Konten geordnet.',
+ chron:'chronologisch: in der Reihenfolge, in der es passiert ist, das Älteste zuerst.',
+ zbs:'Zusammengesetzter Buchungssatz: ein Buchungssatz mit mehr als zwei Konten.',
+ kont:'Kontieren: festlegen, auf welchen Konten und auf welchen Seiten ein Beleg gebucht wird.',
+ stempel:'Kontierungsstempel: ein Stempel auf dem Beleg mit Feldern für Soll-Konto, Haben-Konto und Belegnummer.',
+ eingr:'Eingangsrechnung: eine Rechnung, die wir von einem Lieferer bekommen.',
+ quitt:'Quittung: ein Beleg, der bestätigt, dass bar bezahlt wurde.',
+ kauszug:'Kontoauszug: eine Liste der Zahlungen auf dem Bankkonto, die die Bank uns schickt.',
+ vermerk:'Buchungsvermerk: Eintrag auf dem Beleg, wann und wo er gebucht wurde.',
+ sachl:'sachlich: den Inhalt betreffend, zum Beispiel ob wirklich geliefert wurde, was in der Rechnung steht.',
+ rechn:'rechnerisch: die Zahlen betreffend, zum Beispiel ob die Summe stimmt.'};
+const GTERMS=[['Verbindlichkeiten aus Lieferungen und Leistungen','vlul'],['Verbindlichkeiten gegenüber Kreditinstituten','vkred'],['Verbindlichkeiten','verb'],['Verbindlichkeit','verb'],['Geschäftsvorfälle','gv'],['Geschäftsvorfall','gv'],['Forderungen','ford'],['Forderung','ford'],['Geschäftsausstattung','ga'],['Fuhrpark','fp'],['Aktivkonten','akt'],['Aktivkonto','akt'],['Anfangsbestand','ab'],['Zugänge','zu'],['Zugang','zu'],['Abgänge','abg'],['Abgang','abg'],['Schlussbestand','sb'],['Saldo','saldo'],['Saldieren','sald'],['Gegenkonto','gk'],['Überlegungsschema','us'],['Beleg','beleg'],['Buchwert','buchwert'],['Banküberweisung','ueberw'],['Überweisung','ueberw'],['Schuldkonten','schk'],['Schuldkonto','schk'],['Passivkonten','pass'],['Passivkonto','pass'],['Bestandskonten','besk'],['Bestandskonto','besk'],['Kreditinstituten','kred'],['Kreditinstitute','kred'],['Kreditinstitut','kred'],['Darlehens','darl'],['Darlehen','darl'],['Tilgung','tilg'],['tilgen','tilg'],['Liefererrechnung','lrech'],['Lieferern','lief'],['Lieferer','lief'],['auf Ziel','ziel'],['Rücksendung','rueck'],['mangelhaften','mang'],['mangelhaft','mang'],['Bankscheck','bks'],['Buchungssätze','bsatz'],['Buchungssatz','bsatz'],['zusammengesetzten Buchungssatz','zbs'],['zusammengesetzter Buchungssatz','zbs'],['Grundbuch','gb'],['Journal','jour'],['Hauptbuch','hb'],['in zeitlicher Reihenfolge','chron'],['chronologisch','chron'],['kontieren','kont'],['Kontierungsstempel','stempel'],['Eingangsrechnung','eingr'],['Quittung','quitt'],['Kontoauszug','kauszug'],['Buchungsvermerk','vermerk'],['sachlich','sachl'],['rechnerisch','rechn']].sort((a,b)=>b[0].length-a[0].length);
+function wrapGlossary(root){
+  const re=new RegExp('('+GTERMS.map(t=>t[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g');
+  const map={};GTERMS.forEach(t=>map[t[0]]=t[1]);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentNode;if(!n.nodeValue.trim())return 3;if(p.closest('.g,select,option,input,button,textarea,script,style,.nogl'))return 3;return 1;}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{re.lastIndex=0;if(!re.test(n.nodeValue))return;const f=document.createDocumentFragment();let last=0;n.nodeValue.replace(re,(m,_,off)=>{f.appendChild(document.createTextNode(n.nodeValue.slice(last,off)));const s=document.createElement('span');s.className='g';s.dataset.k=map[m];s.textContent=m;f.appendChild(s);last=off+m.length;});f.appendChild(document.createTextNode(n.nodeValue.slice(last)));n.parentNode.replaceChild(f,n);});
+}
+const pop=$('#gpop');
+document.addEventListener('click',e=>{const g=e.target.closest('.g');if(!g||!GL[g.dataset.k]){pop.hidden=true;return;}
+  if(!pop.hidden&&pop.dataset.for===g.dataset.k+g.textContent&&pop._el===g){pop.hidden=true;return;}
+  pop.textContent=GL[g.dataset.k];pop.hidden=false;pop._el=g;pop.dataset.for=g.dataset.k+g.textContent;
+  const r=g.getBoundingClientRect();pop.style.left=Math.max(6,Math.min(window.scrollX+r.left,window.scrollX+document.documentElement.clientWidth-300))+'px';pop.style.top=(window.scrollY+r.bottom+6)+'px';});
+document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.closest('.g');if(g&&GL[g.dataset.k])g.title=GL[g.dataset.k];});
+
+/* ---------- Konten ---------- */
+const ACC={KA:'Kasse',BK:'Bank',FO:'Forderungen a. Lief. u. Leist.',GA:'Geschäftsausstattung',FP:'Fuhrpark',VB:'Verbindlichkeiten a. Lief. u. Leist.',DA:'Verbindlichkeiten ggü. Kreditinstituten',SB:'Schlussbestand (Saldo)'};
+const ACC_ORDER=['KA','BK','FO','GA','FP','VB','DA'];
+const ACCSHORT={KA:'Kasse',BK:'Bank',FO:'Forderungen a. L. u. L.',GA:'Geschäftsausstattung',FP:'Fuhrpark',VB:'Verbindlichkeiten a. L. u. L.',DA:'Verbindlichkeiten ggü. Kreditinstituten'};
+function tk(title,soll,haben,o={}){
+  const row=e=>`<div class="e${e[2]==='new'?' new':''}${e[2]==='sb'?' sb':''}"><span>${e[0]}</span><span>${e[1]==null?'':de(e[1])}</span></div>`;
+  const sum=o.sum!=null?`<div class="sm">${de(o.sum)}</div>`:'';
+  return `<div class="tk"><div class="t">${title}</div><div class="c"><div><h6>Soll</h6>${soll.map(row).join('')}${sum}</div><div><h6>Haben</h6>${haben.map(row).join('')}${sum}</div></div></div>`;
+}
+const optsAcc=()=>'<option value="">– Konto –</option>'+ACC_ORDER.map(k=>`<option value="${k}">${ACC[k]}</option>`).join('');
+function bsatz(S,H){return `<div class="bsatz">${S.map(x=>`<div class="bl"><span>${ACCSHORT[x[0]]}</span><span>${de(x[1])} €</span></div>`).join('')}${H.map(x=>`<div class="bl an"><span>an ${ACCSHORT[x[0]]}</span><span>${de(x[1])} €</span></div>`).join('')}</div>`;}
+function beleg(head,lines,extra){return `<div class="beleg"><div class="bh">${head}</div>${lines.map(l=>`<div class="r"><span>${l[0]}</span><span>${l[1]||''}</span></div>`).join('')}${extra||''}</div>`;}
+
+/* ---------- Demo 2: Buchungssatz-Baukasten ---------- */
+(function(){
+  const EV=[{t:'Barabhebung vom Bankkonto: 500 €',s:'KA',h:'BK',v:500,r:'Die Kasse steigt (Vermögen, Zugang, Soll). Die Bank sinkt (Vermögen, Abgang, Haben).'},
+   {t:'Kauf eines Regals auf Ziel: 2.400 €',s:'GA',h:'VB',v:2400,r:'Die Geschäftsausstattung steigt (Vermögen, Zugang, Soll). Die Verbindlichkeiten steigen (Schuld, Zugang, Haben).'},
+   {t:'Tilgung eines Darlehens per Banküberweisung: 1.000 €',s:'DA',h:'BK',v:1000,r:'Das Darlehen sinkt (Schuld, Abgang, Soll). Die Bank sinkt (Vermögen, Abgang, Haben).'},
+   {t:'Eine Kundin zahlt eine Rechnung bar: 380 €',s:'KA',h:'FO',v:380,r:'Die Kasse steigt (Vermögen, Zugang, Soll). Die Forderungen sinken (Vermögen, Abgang, Haben).'}];
+  const el=$('#d2');el.innerHTML='<div class="ev" id="d2e"></div><div id="d2o"></div>';
+  EV.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e.t;b.setAttribute('aria-pressed','false');b.onclick=()=>show(i);$('#d2e').appendChild(b);});
+  function show(i){$$('#d2e button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j?'true':'false'));const e=EV[i];
+    $('#d2o').innerHTML=`<div class="bk"><div><h5>Soll</h5><select id="d2s">${optsAcc()}</select></div><div class="an">an</div><div><h5>Haben</h5><select id="d2h">${optsAcc()}</select></div></div><div class="actions"><button class="btn" id="d2c">Prüfen</button></div><div id="d2f"></div>`;
+    $('#d2c').onclick=()=>{const s=$('#d2s').value,h=$('#d2h').value,f=$('#d2f');
+      if(s===e.s&&h===e.h){f.innerHTML=`<div class="fbx ok"><b>Richtig.</b> ${e.r}</div>${bsatz([[e.s,e.v]],[[e.h,e.v]])}`;}
+      else if(s===e.h&&h===e.s){f.innerHTML='<div class="fbx no">Die Konten stimmen, aber die Seiten sind vertauscht. Gehe jedes Konto einzeln durch: Vermögen oder Schuld? Zugang oder Abgang?</div>';}
+      else f.innerHTML='<div class="fbx no">Noch nicht ganz. Frag dich zuerst: Welche zwei Konten verändern sich bei diesem Vorfall?</div>';};}
+  show(0);
+})();
+
+/* ---------- Demo 3: Weg eines Belegs ---------- */
+(function(){
+  const ER=(x)=>beleg('Ladenbau Schmitt · Eingangsrechnung',[['Rechnungs-Nr. 2041 vom 2. März',''],['1 Regalsystem Typ M','4.680,00 EUR'],['Zahlbar innerhalb von 30 Tagen','']],x||'');
+  const ST=[
+   ['Schritt 1: Beleg prüfen','Zuerst wird der Beleg <b>sachlich</b> geprüft (wurde das wirklich bestellt und geliefert?) und <b>rechnerisch</b> (stimmen die Zahlen?).',()=>ER()],
+   ['Schritt 2: Ordnen und kontieren','Die Belege werden nach Art geordnet und durchnummeriert (hier: ER 14). Dann kommt der <b>Kontierungsstempel</b> drauf. Man trägt ein, welches Konto im Soll und welches im Haben gebucht wird. Das nennt man <b>kontieren</b>.',()=>ER('<div class="stempel"><div><b>ER 14</b></div><div>Soll: Geschäftsausstattung</div><div>Haben: Verbindlichkeiten a. L. u. L.</div></div>')],
+   ['Schritt 3: Im Grundbuch buchen','Jetzt wird im <b>Grundbuch</b> gebucht. Dort stehen Datum, die Belegnummer, der Buchungssatz und der Betrag.',()=>`<table class="sch"><tr><th>Datum</th><th>Beleg</th><th>Buchungssatz</th><th class="n">Betrag</th></tr><tr><td>02.03.</td><td>ER 14</td><td>Geschäftsausstattung<br>an Verbindlichkeiten a. L. u. L.</td><td class="n">4.680,00 €</td></tr></table>`],
+   ['Schritt 4: Buchungsvermerk und Ablage','Auf den Beleg kommt ein <b>Buchungsvermerk</b> mit Datum, Seite im Grundbuch und dem Zeichen der Buchhalterin. So findet man von der Buchung den Beleg und vom Beleg die Buchung. Danach wird der Beleg aufbewahrt: Buchungsbelege 8 Jahre.',()=>ER('<div class="stempel"><div><b>ER 14</b> · Soll: Geschäftsausstattung · Haben: Verbindlichkeiten a. L. u. L.</div><div>Gebucht: Grundbuch Seite 7 · 02.03. · LF</div></div>')]];
+  const el=$('#d3');let k=0;
+  function draw(){const s=ST[k];el.innerHTML=`<div>${s[2]()}</div><div class="fbx ok"><b>${s[0]}</b><br>${s[1]}</div><div class="actions"><button class="btn sec" id="d3p" ${k?'':'disabled'}>Zurück</button><button class="btn" id="d3n" ${k===ST.length-1?'disabled':''}>Weiter</button></div>`;
+    $('#d3p').onclick=()=>{k--;draw();};$('#d3n').onclick=()=>{k++;draw();};wrapGlossary(el);}
+  draw();
+})();
+
+/* ---------- Demo 4: Grundbuch -> Hauptbuch ---------- */
+(function(){
+  const EV=[{d:'02.03.',b:'ER 17',s:'GA',h:'VB',v:1860},{d:'04.03.',b:'KB 5',s:'KA',h:'BK',v:600},{d:'06.03.',b:'KB 6',s:'BK',h:'FO',v:1300},{d:'10.03.',b:'ER 18',s:'VB',h:'BK',v:900}];
+  const el=$('#d4');
+  el.innerHTML=`<h3>Grundbuch</h3><table class="sch" id="d4t"><tr><th>Datum</th><th>Beleg</th><th>Buchungssatz</th><th class="n">Betrag</th></tr>${EV.map((e,i)=>`<tr class="clk" data-i="${i}"><td>${e.d}</td><td>${e.b}</td><td>${ACCSHORT[e.s]}<br>an ${ACCSHORT[e.h]}</td><td class="n">${de(e.v)} €</td></tr>`).join('')}</table><p class="tabcap">Tippe auf eine Zeile des Grundbuchs.</p><h3>Hauptbuch</h3><div id="d4o"></div>`;
+  function show(i){$$('#d4t tr.clk').forEach((r,j)=>r.classList.toggle('sel',i===j));const e=EV[i];
+    const k=(a,o,side)=>{const ent=[[ACCSHORT[o]+' (Gegenkonto)',e.v,'new']];return tk(ACC[a],side?ent:[],side?[]:ent);};
+    $('#d4o').innerHTML=`<div class="tks">${k(e.s,e.h,true)}${k(e.h,e.s,false)}</div><div class="fbx ok">Aus dem Grundbuch (${e.d}, ${e.b}) wird eine Sollbuchung auf dem Konto ${ACCSHORT[e.s]} und eine Habenbuchung auf dem Konto ${ACCSHORT[e.h]}.</div>`;}
+  $$('#d4t tr.clk').forEach(r=>r.onclick=()=>show(+r.dataset.i));show(0);
+})();
+
+/* ---------- Demo 5: zusammengesetzter Buchungssatz ---------- */
+(function(){
+  const EV=[{t:'Kauf eines Transporters für 24.000 €: 4.000 € per Banküberweisung, der Rest wird später bezahlt',S:[['FP',24000]],H:[['BK',4000],['VB',20000]]},
+   {t:'Eine Kundin begleicht eine Rechnung über 3.000 €: 2.000 € überweist sie, 1.000 € zahlt sie bar',S:[['BK',2000],['KA',1000]],H:[['FO',3000]]},
+   {t:'Wir bezahlen eine Liefererrechnung über 5.000 €: 3.000 € per Banküberweisung, 2.000 € bar',S:[['VB',5000]],H:[['BK',3000],['KA',2000]]}];
+  const el=$('#d5b');
+  EV.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e.t;b.setAttribute('aria-pressed','false');b.onclick=()=>show(i);el.appendChild(b);});
+  function show(i){$$('button',el).forEach((b,j)=>b.setAttribute('aria-pressed',i===j?'true':'false'));const e=EV[i];
+    const sm=a=>a.reduce((x,y)=>x+y[1],0);
+    $('#d5out').innerHTML=bsatz(e.S,e.H)+`<div class="fbx ok">Summenprobe: Soll ${e.S.map(x=>de(x[1])).join(' + ')} = <b>${de(sm(e.S))} €</b>. Haben ${e.H.map(x=>de(x[1])).join(' + ')} = <b>${de(sm(e.H))} €</b>. Beide Summen sind gleich.</div>`;wrapGlossary($('#d5out'));}
+  show(0);
+})();
+
+$('#rv1').onclick=()=>{$('#rv1a').hidden=false;$('#rv1').hidden=true;};
+
+/* ---------- Aufgaben ---------- */
+const SECS={a:'1 · Buchungssatz',b:'2 · Belege',c:'3 · Grund- und Hauptbuch',d:'4 · Mehrere Konten',e:'5 · Begriffe'};
+const ACCOPT=['<option value="">– Konto –</option>'].concat(ACC_ORDER.map(k=>`<option value="${k}">${ACC[k]}</option>`)).join('');
+const GKOPT=ACCOPT+`<option value="SB">${ACC.SB}</option>`;
+const T={};
+function MC(id,sec,no,q,right,wrongs,ex,pts=1){T[id]={sec,no,pts,type:'mc',q,o:[right].concat(wrongs),a:0,ex};}
+function BKT(id,sec,no,q,s,h,ex,pts=2){T[id]={sec,no,pts,type:'bk',q,soll:typeof s[0]==='string'?[s]:s,haben:typeof h[0]==='string'?[h]:h,ex};}
+
+MC('a1','a','1.1','Wie liest man den Buchungssatz „Kasse an Bank 500,00 €“ richtig?','Soll: Kasse. Haben: Bank. Jeweils 500,00 €',['Soll: Bank. Haben: Kasse. Jeweils 500,00 €','Soll: Kasse und Bank. Haben: nichts','Haben: Kasse und Bank. Soll: nichts'],'Im Buchungssatz steht das Konto im Soll zuerst. Nach dem „an“ folgt das Konto im Haben.');
+T.a2={sec:'a',no:'1.2',pts:2,type:'cls',q:'Welcher Geschäftsvorfall gehört zu welchem Buchungssatz? Wähle aus.',opts:['Barabhebung vom Bankkonto','Kauf eines Regals auf Ziel','Barzahlung einer Kundenrechnung','Überweisung an einen Lieferer für eine gebuchte Rechnung'],items:[['Kasse an Bank',0],['Geschäftsausstattung an Verbindlichkeiten a. L. u. L.',1],['Kasse an Forderungen a. L. u. L.',2],['Verbindlichkeiten a. L. u. L. an Bank',3]],
+ ex:'Kasse an Bank: Geld wandert von der Bank in die Kasse. Geschäftsausstattung an Verbindlichkeiten: Kauf auf Ziel. Kasse an Forderungen: Eine Kundin zahlt bar. Verbindlichkeiten an Bank: Wir bezahlen einen Lieferer.'};
+BKT('a3','a','1.3','Wir heben 1.800,00 € vom Bankkonto ab und legen das Geld in die Kasse.',['KA',1800],['BK',1800],'Kasse im Soll (Zugang), Bank im Haben (Abgang).');
+BKT('a4','a','1.4','Wir kaufen einen Aktenschrank auf Ziel: 1.350,00 €.',['GA',1350],['VB',1350],'Geschäftsausstattung im Soll (Zugang), Verbindlichkeiten im Haben (Zugang).');
+BKT('a5','a','1.5','Eine Kundin überweist eine Rechnung über 2.240,00 € auf unser Bankkonto.',['BK',2240],['FO',2240],'Bank im Soll (Zugang), Forderungen im Haben (Abgang).');
+BKT('a6','a','1.6','Wir tilgen 4.500,00 € eines Darlehens durch Banküberweisung.',['DA',4500],['BK',4500],'Darlehen im Soll (Abgang), Bank im Haben (Abgang).');
+
+T.b1={sec:'b',no:'2.1',pts:3,type:'ord',q:'Bringe die Arbeitsschritte bei einem Beleg in die richtige Reihenfolge (1 bis 4).',items:['Beleg prüfen: Stimmt er sachlich und rechnerisch?','Beleg ordnen, durchnummerieren und mit dem Kontierungsstempel versehen','Buchungssatz mit der Belegnummer im Grundbuch eintragen','Buchungsvermerk auf den Beleg schreiben und den Beleg aufbewahren'],ex:'Erst prüfen, dann ordnen und kontieren, dann im Grundbuch buchen, zuletzt Vermerk und Ablage.'};
+BKT('b2','b','2.2','Bilde den Buchungssatz zu diesem Beleg:'+beleg('Ladenbau Schmitt · Eingangsrechnung ER 14',[['1 Regalsystem Typ M','4.680,00 EUR'],['Zahlbar innerhalb von 30 Tagen','']]),['GA',4680],['VB',4680],'Das Regalsystem ist ein Zugang bei der Geschäftsausstattung (Soll). Bezahlt wird später, also steigen die Verbindlichkeiten (Haben).');
+BKT('b3','b','2.3','Bilde den Buchungssatz zu diesem Beleg:'+beleg('Sparkasse · Kontoauszug KB 9',[['Gutschrift Überweisung Weiß Gartengestaltung, Rechnung 2031','+1.250,00 EUR']]),['BK',1250],['FO',1250],'Die Bank steigt (Soll). Die Forderung gegen Weiß Gartengestaltung sinkt (Haben).');
+BKT('b4','b','2.4','Bilde den Buchungssatz zu diesem Beleg:'+beleg('Büro Hartmann · Quittung Q 7',[['1 Drucker, bar bezahlt','560,00 EUR']]),['GA',560],['KA',560],'Der Drucker ist ein Zugang bei der Geschäftsausstattung (Soll). Die Kasse sinkt (Haben).');
+BKT('b5','b','2.5','Bilde den Buchungssatz zu diesem Beleg:'+beleg('Sparkasse · Kontoauszug KB 10',[['Belastung: Tilgung Darlehen Nr. 4471','−2.000,00 EUR']]),['DA',2000],['BK',2000],'Das Darlehen sinkt (Abgang, Soll). Die Bank sinkt (Abgang, Haben).');
+MC('b6','b','2.6','Wozu schreibt man die Belegnummer ins Grundbuch und einen Buchungsvermerk auf den Beleg?','Man findet von der Buchung den Beleg und vom Beleg die Buchung',['Damit der Beleg nicht mehr aufbewahrt werden muss','Damit der Beleg doppelt gebucht werden kann','Damit der Kunde den Beleg bekommt'],'Beleg und Buchung verweisen aufeinander. So kann jeder nachprüfen, ob richtig gebucht wurde.');
+
+T.c1={sec:'c',no:'3.1',pts:2,type:'cls',q:'Grundbuch oder Hauptbuch? Wähle aus.',opts:['Grundbuch','Hauptbuch'],items:[['Die Buchungen stehen in zeitlicher Reihenfolge',0],['Hier steht der Bestand eines einzelnen Kontos, zum Beispiel der Bank',1],['Hier stehen Datum, Belegnummer und Buchungssatz',0],['Hier sind die Buchungen nach Sachkonten geordnet',1]],ex:'Das Grundbuch ordnet nach der Zeit (Datum, Beleg, Buchungssatz). Das Hauptbuch ordnet nach Sachen, also nach den einzelnen Konten.'};
+T.c2={sec:'c',no:'3.2',pts:5,type:'gb',q:'Trage die Geschäftsvorfälle ins <b>Grundbuch</b> ein. Wähle das Konto im Soll und das Konto im Haben und trage den Betrag ein. ER = Eingangsrechnung, KB = Kontoauszug, Q = Quittung.',
+ rows:[{d:'03.03.',b:'ER 21',t:'Kauf eines Aktenschranks auf Ziel',s:'GA',h:'VB',v:1240},{d:'05.03.',b:'KB 8',t:'Barabhebung vom Bankkonto',s:'KA',h:'BK',v:1000},{d:'09.03.',b:'KB 9',t:'Eine Kundin überweist eine Rechnung auf unser Bankkonto',s:'BK',h:'FO',v:950},{d:'12.03.',b:'ER 22',t:'Zahlung einer Liefererrechnung per Banküberweisung',s:'VB',h:'BK',v:3100},{d:'17.03.',b:'Q 12',t:'Barverkauf einer alten Theke zum Buchwert',s:'KA',h:'GA',v:280}],
+ ex:'03.03. Geschäftsausstattung an Verbindlichkeiten 1.240. 05.03. Kasse an Bank 1.000. 09.03. Bank an Forderungen 950. 12.03. Verbindlichkeiten an Bank 3.100. 17.03. Kasse an Geschäftsausstattung 280.'};
+T.c3={sec:'c',no:'3.3',pts:4,type:'konto',q:'Übertrage die Buchungssätze aus dem Grundbuch (Aufgabe 3.2) auf das Hauptbuch-Konto <b>Bank</b>. Der Anfangsbestand beträgt 8.500,00 €. Schließe das Konto ab.',
+ list:['05.03. Kasse an Bank 1.000,00 €','09.03. Bank an Forderungen a. L. u. L. 950,00 €','12.03. Verbindlichkeiten a. L. u. L. an Bank 3.100,00 €'],
+ acct:'Bank',ab:8500,abSide:'S',sbSide:'H',soll:[['FO',950]],haben:[['KA',1000],['VB',3100]],sb:5350,sumAmt:9450,ex:'Soll: 8.500 + 950 = 9.450 €. Haben: 1.000 + 3.100 = 4.100 €. Schlussbestand: 9.450 − 4.100 = 5.350 € im Haben.'};
+T.c4={sec:'c',no:'3.4',pts:3,type:'konto',q:'Übertrage die Buchungen ebenso auf das Konto <b>Kasse</b>. Der Anfangsbestand beträgt 1.200,00 €. Schließe das Konto ab.',
+ list:['05.03. Kasse an Bank 1.000,00 €','17.03. Kasse an Geschäftsausstattung 280,00 €'],
+ acct:'Kasse',ab:1200,abSide:'S',sbSide:'H',soll:[['BK',1000],['GA',280]],haben:[],sb:2480,sumAmt:2480,ex:'Soll: 1.200 + 1.000 + 280 = 2.480 €. Auf der Habenseite gibt es keine Buchung. Der Schlussbestand beträgt 2.480 € im Haben.'};
+MC('c5','c','3.5','Was erkennt man im Hauptbuch, das man im Grundbuch nicht auf einen Blick sieht?','Den aktuellen Bestand jedes einzelnen Kontos',['In welcher zeitlichen Reihenfolge gebucht wurde','Welche Belegnummer ein Vorfall hat','Wer den Beleg ausgestellt hat'],'Das Hauptbuch ordnet nach Konten. Dadurch sieht man, wie viel Kasse, Bank oder Schulden zurzeit haben.');
+
+BKT('d1','d','4.1','Wir kaufen einen Büroschrank für 2.400,00 €. Wir zahlen 900,00 € bar, der Rest wird später bezahlt.',[['GA',2400]],[['KA',900],['VB',1500]],'Geschäftsausstattung 2.400 im Soll. Im Haben: Kasse 900 und Verbindlichkeiten 1.500. Summe Soll = Summe Haben = 2.400 €.',3);
+BKT('d2','d','4.2','Eine Kundin begleicht eine Rechnung über 3.500,00 €. 2.000,00 € überweist sie auf unser Bankkonto, 1.500,00 € zahlt sie bar.',[['BK',2000],['KA',1500]],[['FO',3500]],'Im Soll: Bank 2.000 und Kasse 1.500. Im Haben: Forderungen 3.500. Summe Soll = Summe Haben = 3.500 €.',3);
+BKT('d3','d','4.3','Wir kaufen einen gebrauchten Lieferwagen für 15.000,00 €. Wir zahlen 5.000,00 € per Banküberweisung, den Rest finanzieren wir durch ein neues Darlehen der Sparkasse.',[['FP',15000]],[['BK',5000],['DA',10000]],'Fuhrpark 15.000 im Soll. Im Haben: Bank 5.000 und Darlehen 10.000. Das Darlehen steigt (Schuld, Zugang, Haben).',3);
+BKT('d4','d','4.4','Wir verkaufen eine alte Theke zum Buchwert von 1.200,00 €. Der Käufer zahlt 700,00 € bar und überweist 500,00 € auf unser Bankkonto.',[['KA',700],['BK',500]],[['GA',1200]],'Im Soll: Kasse 700 und Bank 500. Im Haben: Geschäftsausstattung 1.200 (Abgang).',3);
+BKT('d5','d','4.5','Wir bezahlen eine Liefererrechnung über 6.000,00 €: 4.000,00 € per Banküberweisung und 2.000,00 € bar.',[['VB',6000]],[['BK',4000],['KA',2000]],'Verbindlichkeiten 6.000 im Soll (Abgang). Im Haben: Bank 4.000 und Kasse 2.000.',3);
+MC('d6','d','4.6','Was muss bei jedem zusammengesetzten Buchungssatz stimmen?','Die Summe der Sollbeträge ist gleich der Summe der Habenbeträge',['Es müssen genau drei Konten betroffen sein','Alle Konten stehen im Soll','Die Beträge auf allen Konten sind gleich hoch'],'Das Grundprinzip der doppelten Buchführung gilt immer: Summe Soll = Summe Haben.');
+
+MC('e1','e','B.1','Was ist ein Beleg?','Ein Nachweis über einen Geschäftsvorfall, zum Beispiel eine Rechnung oder ein Kontoauszug',['Ein Konto, auf dem Vorfälle gesammelt werden','Eine Liste aller Konten im Betrieb','Eine Zusammenfassung aller Buchungen am Jahresende'],'Jede Buchung braucht einen Beleg, der den Vorfall nachweist.');
+MC('e2','e','B.2','Was bedeutet „kontieren“?','Festlegen, auf welchen Konten und auf welchen Seiten ein Beleg gebucht wird',['Einen Beleg mit der Post verschicken','Einen Beleg bezahlen','Ein Konto abschließen'],'Beim Kontieren trägt man mit dem Kontierungsstempel Soll- und Haben-Konto auf den Beleg ein.');
+MC('e3','e','B.3','Was steht im Grundbuch?','Alle Buchungen in zeitlicher Reihenfolge',['Alle Buchungen sortiert nach Konten','Nur die Anfangsbestände','Nur die Schulden des Betriebs'],'Das Grundbuch ist chronologisch geordnet.');
+MC('e4','e','B.4','Was zeigt das Hauptbuch?','Die Buchungen sachlich geordnet auf den einzelnen Konten',['Die Buchungen in zeitlicher Reihenfolge','Nur die Belege ohne Buchungen','Die Namen aller Kunden'],'Das Hauptbuch besteht aus den Konten. Dort ist nach Sachen geordnet.');
+MC('e5','e','B.5','Wie heißt ein anderer Name für das Grundbuch?','Journal',['Kassenbuch','Kontenplan','Hauptbuch'],'Grundbuch und Journal sind dasselbe.');
+MC('e6','e','B.6','Wann spricht man von einem zusammengesetzten Buchungssatz?','Wenn mehr als zwei Konten betroffen sind',['Wenn zwei Buchungssätze am selben Tag gebucht werden','Wenn ein Buchungssatz aus zwei Belegen besteht','Wenn der Betrag über 1.000 € liegt'],'Bei einem zusammengesetzten Buchungssatz stehen mindestens drei Konten im Buchungssatz.');
+MC('e7','e','B.7','Wie lange müssen Buchungsbelege wie Rechnungen und Quittungen aufbewahrt werden?','8 Jahre',['1 Jahr','3 Jahre','20 Jahre'],'Seit dem 1. Januar 2025 beträgt die Frist für Buchungsbelege 8 Jahre. Vorher waren es 10 Jahre. Ältere Bücher nennen noch die alte Frist.');
+MC('e8','e','B.8','Welcher Grundsatz gilt in der Buchführung immer?','Keine Buchung ohne Beleg',['Keine Buchung ohne Unterschrift des Kunden','Keine Buchung ohne Bargeld','Keine Buchung ohne Anfangsbestand'],'Der Beleg ist der Nachweis. Ohne ihn kann niemand die Buchung nachprüfen.');
+
+/* ---------- Rendering ---------- */
+const RES={},ANS={};
+function ANSV(id){const a=ANS[id];if(!a)return null;return a.v!=null?a.v:null;}
+function renderTask(t,id){
+  let body='';
+  if(t.type==='mc'){const o=shuffled(t.o,id);t._order=o.map(x=>x[1]);body=`<div role="radiogroup">${o.map((x,i)=>`<label class="opt" data-i="${x[1]}"><input type="radio" name="${id}" value="${x[1]}"><span>${x[0]}</span></label>`).join('')}</div>`;}
+  else if(t.type==='num') body=`<div class="numrow"><input type="text" id="${id}-in" inputmode="decimal" autocomplete="off" aria-label="Antwort"><span>${t.unit}</span></div>`;
+  else if(t.type==='cls') body=t.items.map((it,i)=>`<div class="clsrow"><span>${it[0]}</span><select id="${id}-c${i}"><option value="">– wählen –</option>${t.opts.map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select></div>`).join('');
+  else if(t.type==='schema') body=[0,1].map(i=>`<div class="sline"><select id="${id}-k${i}">${ACCOPT}</select><select id="${id}-a${i}"><option value="">Kontoart</option><option>Vermögenskonto</option><option>Schuldkonto</option></select><select id="${id}-v${i}"><option value="">Veränderung</option><option>Zugang</option><option>Abgang</option></select><select id="${id}-s${i}"><option value="">Seite</option><option>Soll</option><option>Haben</option></select></div>`).join('');
+  else if(t.type==='bk'){const rw=(s,i)=>`<div class="rw"><select id="${id}-${s}${i}a">${ACCOPT}</select><input type="text" id="${id}-${s}${i}v" inputmode="decimal" autocomplete="off" placeholder="Betrag" aria-label="Betrag"></div>`;body=`<div class="bk"><div><h5>Soll</h5>${t.soll.map((_,i)=>rw('s',i)).join('')}</div><div class="an">an</div><div><h5>Haben</h5>${t.haben.map((_,i)=>rw('h',i)).join('')}</div></div>`;}
+  else if(t.type==='ord'){const o=shuffled(t.items.map((x,i)=>[x,i]),id);body=o.map(x=>`<div class="clsrow"><span>${x[0][0]}</span><select id="${id}-o${x[0][1]}"><option value="">Schritt</option>${t.items.map((_,k)=>`<option value="${k+1}">${k+1}</option>`).join('')}</select></div>`).join('');}
+  else if(t.type==='gb'){body=t.rows.map((x,i)=>`<div class="gbrow"><div class="gh"><b>${x.d}</b> · ${x.b} · ${x.t}</div><div class="bk"><div><h5>Soll</h5><select id="${id}-r${i}s">${ACCOPT}</select></div><div class="an">an</div><div><h5>Haben</h5><select id="${id}-r${i}h">${ACCOPT}</select></div></div><div class="numrow"><span>Betrag</span><input type="text" id="${id}-r${i}v" inputmode="decimal" autocomplete="off" aria-label="Betrag"><span>€</span></div></div>`).join('');}
+  else if(t.type==='konto'){
+    const ns=t.soll.length+1,nh=t.haben.length+1,abS=t.abSide==='S';
+    const rows=(s,n)=>Array.from({length:n},(_,i)=>`<div class="krow" data-side="${s}"><select class="s" aria-label="Gegenkonto">${GKOPT}</select><input type="text" inputmode="decimal" autocomplete="off" placeholder="Betrag" aria-label="Betrag"></div>`).join('');
+    const abRow=`<div class="kab"><span>Anfangsbestand</span><span>${de(t.ab)}</span></div>`;
+    body=`${t.list?`<ol class="l" style="margin:.2rem 0 .5rem 1.2rem;font-size:.92rem">${t.list.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}<div class="kt"><div class="kth">Konto ${t.acct}</div><div class="kcols"><div class="kc"><h5>Soll</h5>${abS?abRow:''}${rows('S',ns)}</div><div class="kc"><h5>Haben</h5>${abS?'':abRow}${rows('H',nh)}</div></div><div class="ksum"><label>Summe Soll <input type="text" class="sumS" inputmode="decimal" autocomplete="off"></label><label>Summe Haben <input type="text" class="sumH" inputmode="decimal" autocomplete="off"></label></div></div>`;
+  }
+  return `<div class="task" data-task="${id}"><div class="th"><span>Aufgabe ${t.no}</span><span>${t.pts} ${t.pts===1?'Punkt':'Punkte'}</span></div><div class="q">${t.q}</div>${body}<div class="actions"><button class="btn" data-check="${id}">Prüfen</button></div><div class="confirm" hidden><p>Antwort wirklich prüfen? Danach kannst du bei dieser Aufgabe nichts mehr ändern.</p><div class="actions"><button class="btn" data-confirm="${id}">Ja, prüfen</button><button class="btn sec" data-cancel="${id}">Noch nicht</button></div></div><div class="fb" hidden></div></div>`;
+}
+
+/* Üben-Bereich: Pills */
+let curSec='a';
+function drawUeben(){
+  $('#up').innerHTML=['a','b','c','d'].map(s=>`<button class="pill" data-sec="${s}" aria-selected="${s===curSec}">${SECS[s]}<span class="bd" data-badge="${s}">0/0</span></button>`).join('');
+  const html=Object.keys(T).filter(k=>T[k].sec===curSec).map(k=>renderTask(T[k],k)).join('');
+  let intro='';
+  $('#u-tasks').innerHTML=intro+html;
+  wrapGlossary($('#u-tasks'));restoreAll($('#u-tasks'));update();
+}
+function drawBegr(){$('#b-tasks').innerHTML=Object.keys(T).filter(k=>T[k].sec==='e').map(k=>renderTask(T[k],k)).join('');wrapGlossary($('#b-tasks'));restoreAll($('#b-tasks'));}
+const SNAP={};
+function freeze(el){$$('input[type=text]',el).forEach(i=>i.setAttribute('value',i.value));$$('select',el).forEach(s=>{$$('option',s).forEach(o=>{if(o.selected)o.setAttribute('selected','');else o.removeAttribute('selected');});});$$('input[type=radio]',el).forEach(r=>{if(r.checked)r.setAttribute('checked','');else r.removeAttribute('checked');});}
+function restoreAll(root){$$('[data-task]',root).forEach(el=>{const id=el.dataset.task;if(SNAP[id]){el.innerHTML=SNAP[id].html;el.className=SNAP[id].cls;}});}
+
+/* Prüfen */
+function readBk(id,s){return {a:$(`#${id}-${s}0a`).value,raw:$(`#${id}-${s}0v`).value};}
+function hasInput(id){const t=T[id],el=$(`[data-task="${id}"]`);
+  if(t.type==='mc')return $(`input[name="${id}"]:checked`,el)?'':'Bitte wähle eine Antwort aus.';
+  if(t.type==='num')return isFinite(parseDE($(`#${id}-in`).value))?'':'Bitte gib eine Zahl ein, z. B. 1.140,00.';
+  if(t.type==='cls')return $$('select',el).every(x=>x.value!=='')?'':'Bitte ordne alle Posten zu.';
+  if(t.type==='schema')return [0,1].every(i=>$(`#${id}-k${i}`).value&&$(`#${id}-a${i}`).value&&$(`#${id}-v${i}`).value&&$(`#${id}-s${i}`).value)?'':'Bitte fülle beide Zeilen vollständig aus.';
+  if(t.type==='bk')return $$('select',el).some(x=>x.value)?'':'Bitte trage mindestens ein Konto ein.';
+  if(t.type==='ord')return $$('select',el).every(x=>x.value!=='')?'':'Bitte nummeriere alle Schritte.';
+  if(t.type==='gb')return $$('select,input[type=text]',el).some(x=>x.value.trim())?'':'Bitte trage mindestens eine Buchung ein.';
+  return $$('.krow',el).some(r=>$('select',r).value||$('input',r).value.trim())?'':'Bitte trage mindestens eine Buchung ein.';}
+function solKonto(t){
+  const abS=t.abSide==='S',sbS=t.sbSide==='S';
+  const S=t.soll.map(e=>[ACC[e[0]],e[1]]),H=t.haben.map(e=>[ACC[e[0]],e[1]]);
+  (abS?S:H).unshift(['Anfangsbestand',t.ab]);(sbS?S:H).push(['Schlussbestand',t.sb,'sb']);
+  return `<div class="tks">${tk(t.acct,S,H,{sum:t.sumAmt})}</div>`;
+}
+function check(id){
+  const t=T[id],el=$(`[data-task="${id}"]`),fb=$('.fb',el);let got=0,ff=false,max=t.pts;
+  if(t.type==='mc'){const sel=$(`input[name="${id}"]:checked`,el);const v=+sel.value;ANS[id]={v};
+    $$('.opt',el).forEach(o=>{if(+o.dataset.i===t.a)o.classList.add('right');else if(+o.dataset.i===v)o.classList.add('wrong');});got=v===t.a?t.pts:0;}
+  else if(t.type==='num'){const inp=$(`#${id}-in`),v=parseDE(inp.value);ANS[id]={v};
+    if(eq(v,t.a))got=t.pts;else if(t.ff){const f=t.ff();if(f!=null&&!eq(f,t.a)&&eq(v,f)){got=t.pts;ff=true;}}
+    inp.classList.add(got?'right':'wrong');}
+  else if(t.type==='cls'){let n=0;t.items.forEach((it,i)=>{const s=$(`#${id}-c${i}`);const ok=+s.value===it[1];s.classList.add(ok?'right':'wrong');if(ok)n++;});got=Math.round(n/t.items.length*t.pts*2)/2;}
+  else if(t.type==='schema'){let n=0;const L=[0,1].map(i=>({k:$(`#${id}-k${i}`).value,a:$(`#${id}-a${i}`).value,v:$(`#${id}-v${i}`).value,s:$(`#${id}-s${i}`).value,i}));const used=new Set();
+    const mk=(sel,ok)=>{sel.classList.add(ok?'right':'wrong');if(ok)n++;};
+    t.lines.forEach(x=>{const m=L.find(l=>l.k===x[0]&&!used.has(l.i));if(!m)return;used.add(m.i);mk($(`#${id}-k${m.i}`),true);
+      mk($(`#${id}-a${m.i}`),m.a===x[1]);mk($(`#${id}-v${m.i}`),m.v===x[2]);mk($(`#${id}-s${m.i}`),m.s===x[3]);});
+    L.forEach(l=>{if(!used.has(l.i)){$(`#${id}-k${l.i}`).classList.add('wrong');['a','v','s'].forEach(c=>$(`#${id}-${c}${l.i}`).classList.add('wrong'));}});
+    got=Math.round(n/8*t.pts*2)/2;}
+  else if(t.type==='bk'){
+    const rowsOf=(s,n)=>Array.from({length:n},(_,i)=>{const a=$(`#${id}-${s}${i}a`),v=$(`#${id}-${s}${i}v`);return {a,v,sel:a.value,raw:v.value,val:parseDE(v.value)};});
+    const part=(exp,stu)=>{const used=new Set();let sc=0;exp.forEach(x=>{let m=stu.find(e=>e.sel===x[0]&&eq(e.val,x[1])&&!used.has(e));if(m){used.add(m);m.a.classList.add('right');m.v.classList.add('right');sc+=1;return;}m=stu.find(e=>e.sel===x[0]&&!used.has(e));if(m){used.add(m);m.a.classList.add('right');m.v.classList.add('wrong');sc+=.5;}});stu.forEach(e=>{if(!used.has(e)&&(e.sel||e.raw.trim())){e.a.classList.add('wrong');e.v.classList.add('wrong');}});return sc;};
+    const sc=part(t.soll,rowsOf('s',t.soll.length))+part(t.haben,rowsOf('h',t.haben.length));
+    got=Math.max(0,Math.round(sc/(t.soll.length+t.haben.length)*t.pts*2)/2);}
+  else if(t.type==='ord'){let n=0;t.items.forEach((_,i)=>{const s=$(`#${id}-o${i}`);const ok=s.value===String(i+1);s.classList.add(ok?'right':'wrong');if(ok)n++;});got=Math.round(n/t.items.length*t.pts*2)/2;}
+  else if(t.type==='gb'){let n=0;t.rows.forEach((x,i)=>{const s=$(`#${id}-r${i}s`),h=$(`#${id}-r${i}h`),v=$(`#${id}-r${i}v`);
+    [[s,s.value===x.s],[h,h.value===x.h],[v,eq(parseDE(v.value),x.v)]].forEach(([e,ok])=>{e.classList.add(ok?'right':'wrong');if(ok)n++;});});
+    got=Math.round(n/(3*t.rows.length)*t.pts*2)/2;}
+  else if(t.type==='konto'){const r=gradeKonto(id,t,el);got=r.got;ff=r.ff;}
+  RES[id]={got,max};
+  const verdict=got===max?'ok':got>0?'part':'bad';el.classList.add('s-'+verdict);
+  const head={ok:ff?'Richtig, Folgefehler berücksichtigt.':'Richtig!',part:`Teilweise richtig (${String(got).replace('.',',')} von ${max} P).`,bad:'Leider falsch.'}[verdict];
+  let msg='';
+  if(verdict!=='ok'||ff){msg=`<p>${t.ex}</p>`;
+    if(t.type==='konto')msg=solKonto(t)+msg;
+    if(t.type==='num')msg=`<p><b>Lösung:</b> ${eur(t.a)}</p>`+msg;
+    if(t.type==='bk')msg=`<p><b>Lösung:</b> ${t.soll.map(e=>ACC[e[0]]+' '+de(e[1])+' €').join(' und ')} an ${t.haben.map(e=>ACC[e[0]]+' '+de(e[1])+' €').join(' und ')}</p>`+msg;
+    if(ff)msg=`<p>Du hast mit deinem eigenen Zwischenergebnis richtig weitergerechnet.</p>`+msg;}
+  fb.className='fb '+verdict;fb.hidden=false;fb.innerHTML=`<span class="v">${head}</span>${msg}`;
+  $$('input,select',el).forEach(x=>x.disabled=true);const b=$('[data-check]',el);b.disabled=true;b.textContent='Geprüft';
+  freeze(el);SNAP[id]={html:el.innerHTML,cls:el.className};update();
+}
+function gradeKonto(id,t,el){
+  const abS=t.abSide==='S',sbS=t.sbSide==='S';
+  const rd=s=>$$(`.krow[data-side="${s}"]`,el).map(r=>({r,sel:$('select',r).value,raw:$('input',r).value,v:parseDE($('input',r).value)})).filter(e=>e.sel||e.raw.trim());
+  const S=rd('S'),H=rd('H');let sc=0,ff=false;const n=t.soll.length+t.haben.length+2;
+  const mark=(e,ok)=>{$('select',e.r).classList.add(ok?'right':'wrong');$('input',e.r).classList.add(ok?'right':'wrong');};
+  const match=(exp,stu)=>{const used=new Set();exp.forEach(x=>{let m=stu.find(e=>e.sel===x[0]&&eq(e.v,x[1])&&!used.has(e));if(m){used.add(m);mark(m,true);sc+=1;return;}m=stu.find(e=>e.sel===x[0]&&!used.has(e));if(m){used.add(m);$('select',m.r).classList.add('right');$('input',m.r).classList.add('wrong');sc+=0.5;}});
+    stu.forEach(e=>{if(!used.has(e)&&e.sel!=='SB')mark(e,false);});};
+  const sS=S.filter(e=>e.sel!=='SB'),sH=H.filter(e=>e.sel!=='SB');
+  match(t.soll,sS);match(t.haben,sH);
+  const num=e=>isFinite(e.v)?e.v:0;
+  const ownS=(abS?t.ab:0)+sS.reduce((a,e)=>a+num(e),0),ownH=(abS?0:t.ab)+sH.reduce((a,e)=>a+num(e),0);
+  const sbRow=(sbS?S:H).find(e=>e.sel==='SB'),sbWrong=(sbS?H:S).find(e=>e.sel==='SB');
+  if(sbRow){const okSB=eq(sbRow.v,t.sb),okFF=!okSB&&eq(sbRow.v,Math.abs(ownS-ownH));mark(sbRow,okSB||okFF);if(okSB){sc+=1;}else if(okFF){sc+=1;ff=true;}}
+  if(sbWrong)mark(sbWrong,false);
+  ANS[id]={v:sbRow&&isFinite(sbRow.v)?sbRow.v:null};
+  const iS=$('.sumS',el),iH=$('.sumH',el),vS=parseDE(iS.value),vH=parseDE(iH.value);
+  const okSum=eq(vS,t.sumAmt)&&eq(vH,t.sumAmt),okSumFF=!okSum&&eq(vS,vH)&&eq(vS,Math.max(ownS,ownH));
+  iS.classList.add(okSum||okSumFF?'right':'wrong');iH.classList.add(okSum||okSumFF?'right':'wrong');
+  if(okSum)sc+=1;else if(okSumFF){sc+=1;ff=true;}
+  return {got:Math.max(0,Math.round(sc/n*t.pts*2)/2),ff};
+}
+function flash(fb,txt){fb.className='fb part';fb.hidden=false;fb.innerHTML=`<span class="v">${txt}</span>`;}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-check]');if(b&&!b.disabled){const id=b.dataset.check,el=$(`[data-task="${id}"]`),msg=hasInput(id);if(msg){flash($('.fb',el),msg);return;}$('.fb',el).hidden=true;b.hidden=true;$('.confirm',el).hidden=false;return;}
+  const y=e.target.closest('[data-confirm]');if(y){const id=y.dataset.confirm,el=$(`[data-task="${id}"]`);$('.confirm',el).hidden=true;$('[data-check]',el).hidden=false;check(id);return;}
+  const n=e.target.closest('[data-cancel]');if(n){const el=$(`[data-task="${n.dataset.cancel}"]`);$('.confirm',el).hidden=true;$('[data-check]',el).hidden=false;return;}
+  const sp=e.target.closest('[data-sec]');if(sp){curSec=sp.dataset.sec;drawUeben();return;}
+  const sb=e.target.closest('[data-sub]');if(sb){showSub(sb.dataset.sub);return;}
+  const gg=e.target.closest('[data-go]');if(gg){showTab(gg.dataset.go);return;}
+  const jp=e.target.closest('[data-jump]');if(jp){const id=jp.dataset.jump,s=T[id].sec;if(s==='e')showTab('begriffe');else{curSec=s;showTab('ueben');drawUeben();}setTimeout(()=>{const x=$(`[data-task="${id}"]`);x&&x.scrollIntoView({behavior:'smooth',block:'center'});},40);}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.task input[type=text]')){e.preventDefault();const b=$('[data-check]',e.target.closest('.task'));if(b&&!b.disabled&&!b.hidden)b.click();}});
+
+/* Navigation */
+function showTab(t){$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['lernen','ueben','begriffe','ergebnis'].forEach(p=>{$('#p-'+p).hidden=p!==t;});
+  if(t==='ueben')drawUeben();if(t==='begriffe')drawBegr();if(t==='ergebnis')renderResult();window.scrollTo({top:0});}
+function showSub(s){$$('#lp .pill').forEach(b=>b.setAttribute('aria-selected',b.dataset.sub===s));$$('.sub').forEach(x=>x.hidden=x.id!==s);}
+$$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* Fortschritt & Note */
+const TOTAL=Object.values(T).reduce((a,t)=>a+t.pts,0);
+const fm=n=>String(Math.round(n*10)/10).replace('.',',');
+const secMax=s=>Object.values(T).filter(t=>t.sec===s).reduce((a,t)=>a+t.pts,0);
+const secGot=s=>Object.keys(T).filter(k=>T[k].sec===s&&RES[k]).reduce((a,k)=>a+RES[k].got,0);
+function update(){
+  const got=Object.values(RES).reduce((a,r)=>a+r.got,0),done=Object.values(RES).reduce((a,r)=>a+r.max,0);
+  $('#barFill').style.width=(done/TOTAL*100)+'%';
+  $('#barTxt').textContent=`${fm(got)} von ${fm(done)} P erreicht · ${Object.keys(RES).length}/${Object.keys(T).length} Aufgaben`;
+  Object.keys(SECS).forEach(s=>{const b=$(`[data-badge="${s}"]`);if(!b)return;const ks=Object.keys(T).filter(k=>T[k].sec===s),d=ks.filter(k=>RES[k]).length;b.textContent=`${d}/${ks.length}`;b.classList.toggle('full',d===ks.length);});
+  $('#u-go').hidden=Object.keys(RES).length!==Object.keys(T).length;
+}
+function grade(p){return p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;}
+const GT={1:'sehr gut',2:'gut',3:'befriedigend',4:'ausreichend',5:'mangelhaft',6:'ungenügend'};
+function renderResult(){
+  const got=Object.values(RES).reduce((a,r)=>a+r.got,0),cnt=Object.keys(RES).length,all=Object.keys(T).length,p=got/TOTAL*100,g=grade(p);
+  $('#e-note').textContent=cnt?g:'–';$('#e-pts').textContent=`${fm(got)} von ${TOTAL} Punkten`;
+  $('#e-pct').textContent=cnt?`${p.toLocaleString('de-DE',{maximumFractionDigits:1})} % · Note ${g} (${GT[g]})`:'Noch keine Aufgabe geprüft.';
+  $('#e-msg').textContent=!cnt?'Bearbeite zuerst die Aufgaben im Bereich „Üben“.':cnt<all?`Du hast ${cnt} von ${all} Aufgaben bearbeitet. Die Note bezieht sich auf alle ${TOTAL} Punkte. Offene Aufgaben zählen als 0.`:g<=2?'Stark! Du buchst Belege und Buchungssätze sicher.':g<=4?'Solide Basis. Sieh dir die Erklärungen zu deinen Fehlern noch einmal an.':'Gehe das Kapitel „Lernen“ noch einmal durch und übe die Konten erneut.';
+  let h='<tr><th>Bereich</th><th class="n">Aufgaben</th><th class="n">Punkte</th><th class="n">Anteil</th></tr>';
+  Object.keys(SECS).forEach(s=>{const ks=Object.keys(T).filter(k=>T[k].sec===s),d=ks.filter(k=>RES[k]).length,m=secMax(s),gg=secGot(s);h+=`<tr><td>${SECS[s]}</td><td class="n">${d}/${ks.length}</td><td class="n">${fm(gg)} / ${m}</td><td class="n">${Math.round(gg/m*100)} %</td></tr>`;});
+  h+=`<tr><th>Gesamt</th><th class="n">${cnt}/${all}</th><th class="n">${fm(got)} / ${TOTAL}</th><th class="n">${Math.round(p)} %</th></tr>`;$('#e-tbl').innerHTML=h;
+  const wr=Object.keys(RES).filter(k=>RES[k].got<RES[k].max);
+  $('#e-open').innerHTML=wr.length?`<h3>Noch einmal ansehen</h3><p>${wr.map(k=>`<button class="chip" data-jump="${k}">Aufgabe ${T[k].no}</button>`).join(' ')}</p>`:'';
+}
+$('#e-reset').onclick=()=>{if(confirm('Alle Antworten löschen und neu beginnen?'))location.reload();};
+wrapGlossary($('#p-lernen'));
+update();
+</script>
+</body>
+</html>
